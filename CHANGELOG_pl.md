@@ -60,15 +60,13 @@ oknie.
   obróconego elementu; jeden krok cofania).
 - **O programie** w osobnym oknie: wersja, licencja, pochodzenie, strona
   projektu, **Zgłoś problem** i **Sprawdź aktualizacje**.
-
 - **Krótkie przejazdy między cięciami bez zatrzymania (K40, beta)**:
   Ustawienia → Lasery… → Przejazdy między cięciami. K40 robi każdy przejazd
   między dwoma cięciami jako szybki przejazd, z zatrzymaniem i wyjściem z
-  trybu cięcia (przy każdym mostku zawiasu giętkiego głowica „odjeżdżała”:
-  test użytkownika 2026-11-21); przejazdy do ustawionej długości jadą z
+  trybu cięcia (przy każdym mostku zawiasu giętkiego głowica „odjeżdżała”);
+  przejazdy do ustawionej długości jadą z
   prędkością cięcia przy wyłączonym laserze. 0 (domyślnie): dane dla lasera
   jak dotąd.
-
 - **Paczka .deb** dla Debiana 12, Ubuntu 22.04, Minta 21 i nowszych
   (64-bit), w repozytorium APT https://deb.cyryllo.pl (kolejne wersje
   przychodzą z aktualizacją systemu; INSTALL_pl.md): Kerfly w /opt/kerfly z

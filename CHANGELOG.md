@@ -62,14 +62,12 @@ a window of its own.
   turned element; one undo step).
 - **About Kerfly** in a window of its own: version, licence, origin, the
   project's page, **Report a problem** and **Check for updates**.
-
 - **Short moves between cuts without stopping (K40, beta)**: Settings →
   Lasers… → Moves between cuts. A K40 makes every move between two cuts as a
   fast move, stopping and leaving the cutting mode (at each bridge of a living
-  hinge the head seemed to jump off: the user's test 2026-11-21); moves up to
+  hinge the head seemed to jump off); moves up to
   the length set are made at the cutting speed with the laser off. 0 (the
   default): the laser data as before.
-
 - **A .deb package** for Debian 12, Ubuntu 22.04, Mint 21 and newer (64-bit),
   in the APT repository https://deb.cyryllo.pl (later versions come with the
   system's updates; INSTALL.md): Kerfly in /opt/kerfly with the command
