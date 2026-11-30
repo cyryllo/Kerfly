@@ -470,7 +470,7 @@ class MainWindow(QMainWindow):
         for a in self.act_corners.values():
             sub.addAction(a)
         from kerfly.core import udev
-        if udev.applies():
+        if udev.applies() and not udev.from_package():        # the .deb brings the rule itself
             m.addSeparator()
             m.addAction(self.act_usb_access)
         m = mb.addMenu(_("&View"))
@@ -4886,6 +4886,11 @@ class MainWindow(QMainWindow):
     def allow_usb_access(self, after_error=False):
         """Linux: install the udev rule for the K40 board through pkexec (one password prompt)."""
         from kerfly.core import udev
+        if udev.from_package():
+            QMessageBox.information(self, _("USB access"),
+                                    _("The rule for the laser's USB port came with the Kerfly package. Unplug the "
+                                      "laser's USB cable, plug it in again, then connect."))
+            return
         if udev.installed() and not after_error:
             QMessageBox.information(self, _("USB access"),
                                     _("The rule for the laser's USB port is already installed. If Kerfly still "

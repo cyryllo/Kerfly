@@ -7,9 +7,10 @@ other_lang: pl/guide.html
 
 # Kerfly user guide
 
-Kerfly controls K40-class CO2 lasers with Lihuiyu (M2 Nano family) boards:
-it places your designs on the laser bed, lets you draw and edit them, and
-sends the job to the laser. This guide is for version 1.4.
+Kerfly controls K40-class CO2 lasers with Lihuiyu (M2 Nano family) boards
+and lasers with a GRBL board: it places your designs on the laser bed, lets
+you draw and edit them, and sends the job to the laser. This guide is for
+version 2.0.
 
 > Always keep a hand near the laser's power switch, and never leave a
 > running laser unattended.
@@ -39,6 +40,10 @@ sends the job to the laser. This guide is for version 1.4.
    - **Linux:** make `Kerfly-<version>-x86_64.AppImage` executable and run
      it. Allow the laser's USB port once: **Laser → Allow USB access for the
      laser…** (asks for your password), then plug the laser in again.
+   - **Debian, Ubuntu, Mint:** `sudo apt install kerfly` from the APT
+     repository https://deb.cyryllo.pl (how to add it: the installation
+     guide), or the `kerfly_<version>_amd64.deb` file. Kerfly is then in the
+     menu, and the laser's USB rule comes with the package.
    - **macOS** (preview): open the `.dmg` and drag Kerfly to Applications;
      the first start goes through **System Settings → Privacy & Security →
      Open Anyway** (the installation guide shows it). USB needs no driver.
@@ -46,6 +51,7 @@ sends the job to the laser. This guide is for version 1.4.
    terminal):
    - Windows installer: `"C:\Program Files\Kerfly\kerfly-console.exe" --self-test`
    - AppImage: `./Kerfly-<version>-x86_64.AppImage --self-test`
+   - .deb: `kerfly --self-test`
    - macOS: `/Applications/Kerfly.app/Contents/MacOS/Kerfly --self-test`
 
    Every line should say `OK`; `WARN` lines are optional parts or mean that
@@ -260,7 +266,7 @@ all of them; a group as one part; with only some selected, **Parts:
 Selected / All** in the dialog — All when a single part is selected) are laid out on the laser's bed, a set
 **gap** apart, turned by 90° where that fits better (switch **Turn by 90°**
 off for wood grain). **Method**: **Rectangles** packs the rectangles around
-the parts (fast); **Outlines** (beta) packs their real outlines, so parts go
+the parts (fast); **Outlines** packs their real outlines, so parts go
 into each other's gaps and into the holes cut in them (only cut lines make a
 hole: an engraving inside a part stays the part's), with the sparrow
 library; it searches for a tighter layout for the **search time** you set
@@ -716,7 +722,7 @@ Common problems:
 
 | Problem | What to do |
 |---|---|
-| "Laser is not initialized" | Press the plug button on the Laser tab (Ctrl+I). On Linux choose **Laser → Allow USB access for the laser…**; on Windows check the libusb driver |
+| "Laser is not initialized" | Press the plug button on the Laser tab (Ctrl+I). On Linux choose **Laser → Allow USB access for the laser…** (with the .deb the rule is there: unplug the laser and plug it in again); on Windows check the libusb driver |
 | The head is not where the program shows it | Press Home. This happens after Unlock rail, after moving the head by hand and after Stop |
 | An element is drawn red, Start does not work | The element sticks out of the bed: move it back |
 | SVG text is missing or not cut | Install Inkscape: it turns SVG text into paths |

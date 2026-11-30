@@ -38,6 +38,12 @@ def tag_of(version):
     return number + suffix
 
 
+def has_deb(version):
+    """The .deb is made from 2.0.0 on (packaging/linux/build-deb.sh)."""
+    m = re.match(r"^(\d+)", version)
+    return bool(m) and int(m.group(1)) >= 2
+
+
 def downloads_pl(version):
     return "\n".join([
         "### Pobieranie",
@@ -49,6 +55,12 @@ def downloads_pl(version):
         "portu USB lasera (Laser → Zezwól na dostęp do USB lasera…), zobacz "
         "[INSTALL_pl.md](https://github.com/cyryllo/Kerfly/blob/%s/INSTALL_pl.md#linux-appimage)."
         % (version, tag_of(version)),
+    ] + ([
+        "- **Debian 12+, Ubuntu 22.04+, Mint 21+:** z repozytorium https://deb.cyryllo.pl (kolejne wersje "
+        "przychodzą z aktualizacją systemu) albo plik `kerfly_%s_amd64.deb` (`sudo apt install "
+        "./kerfly_%s_amd64.deb`); reguła USB lasera jest w paczce, zobacz "
+        "[INSTALL_pl.md](https://github.com/cyryllo/Kerfly/blob/%s/INSTALL_pl.md#debian-ubuntu-mint-paczka-deb)."
+        % (version, version, tag_of(version))] if has_deb(version) else []) + [
         "- **macOS 11 lub nowszy:** `Kerfly-%s-macos-arm64.dmg` (Apple Silicon, M1 i nowsze) albo "
         "`Kerfly-%s-macos-x86_64.dmg` (Intel): otwórz i przeciągnij Kerfly do Programów. Bez podpisu Apple: za "
         "pierwszym razem zobacz [INSTALL_pl.md](https://github.com/cyryllo/Kerfly/blob/%s/INSTALL_pl.md#macos). "
@@ -67,6 +79,12 @@ def downloads_en(version):
         "once (Laser → Allow USB access for the laser…), see "
         "[INSTALL.md](https://github.com/cyryllo/Kerfly/blob/%s/INSTALL.md#linux-the-appimage)."
         % (version, tag_of(version)),
+    ] + ([
+        "- **Debian 12+, Ubuntu 22.04+, Mint 21+:** from the repository https://deb.cyryllo.pl (later versions "
+        "come with the system's updates) or the file `kerfly_%s_amd64.deb` (`sudo apt install "
+        "./kerfly_%s_amd64.deb`); the laser's USB rule comes with the package, see "
+        "[INSTALL.md](https://github.com/cyryllo/Kerfly/blob/%s/INSTALL.md#debian-ubuntu-mint-the-deb-package)."
+        % (version, version, tag_of(version))] if has_deb(version) else []) + [
         "- **macOS 11 or newer:** `Kerfly-%s-macos-arm64.dmg` (Apple Silicon, M1 and later) or "
         "`Kerfly-%s-macos-x86_64.dmg` (Intel): open it and drag Kerfly to Applications. Not signed by Apple: "
         "the first time see [INSTALL.md](https://github.com/cyryllo/Kerfly/blob/%s/INSTALL.md#macos). A preview, "

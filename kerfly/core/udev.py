@@ -45,6 +45,14 @@ def installed(dirs=RULE_DIRS):
     return False
 
 
+PACKAGE_RULE = "/usr/lib/udev/rules.d/99-kerfly-k40.rules"
+
+
+def from_package(path=PACKAGE_RULE):
+    """Kerfly was installed from its .deb, which brings the rule (Allow USB access is not needed)."""
+    return os.path.isfile(path)
+
+
 def manual_commands():
     """What to type in a terminal when pkexec is not there."""
     return ["echo '%s' | sudo tee %s" % (RULE, RULE_FILE),

@@ -7,13 +7,14 @@ Version numbers:
   10 when a new module is added);
 - the **third number** goes up for releases that only fix bugs.
 
-## 2.0.0 (unreleased)
+## 2.0.0 (2026-11-30)
 
 Lasers with a GRBL board besides the K40: G-code saved for any
 sender, or the laser run straight from Kerfly over its serial port, with
 speeds in mm/min. Parts nested on the bed, loose lines joined into
-polylines. In development on the `2.0` branch, with the fixes of the 1.x
-releases.
+polylines. Tools set up in windows with a preview, as in Vintyl. Also as a
+`.deb` package for Debian, Ubuntu and Mint, in the APT repository
+https://deb.cyryllo.pl.
 
 A new look: a cleaner ribbon, the options bar in two rows across the
 window, a flat left panel, dialogs with their action named, the simulation in
@@ -32,7 +33,7 @@ a window of its own.
   with a gap, turned by 90° where that fits better (can be switched off);
   what does not fit goes on next sheets, each a group in the element list,
   sheets 2 and on unticked. The box generators use the same packing.
-  **Method: Outlines** (beta) packs the parts' real outlines instead of their
+  **Method: Outlines** packs the parts' real outlines instead of their
   rectangles, with the sparrow library: parts go into each other's gaps and
   into the holes cut in them (only cut lines make a hole), searching for the
   search time set (for each sheet, in a window with Cancel).
@@ -68,6 +69,13 @@ a window of its own.
   hinge the head seemed to jump off: the user's test 2026-11-21); moves up to
   the length set are made at the cutting speed with the laser off. 0 (the
   default): the laser data as before.
+
+- **A .deb package** for Debian 12, Ubuntu 22.04, Mint 21 and newer (64-bit),
+  in the APT repository https://deb.cyryllo.pl (later versions come with the
+  system's updates; INSTALL.md): Kerfly in /opt/kerfly with the command
+  `kerfly`, the menu entry, the icons, the `.kerfly` file type and the K40's
+  USB rule (Laser → Allow USB access for the laser… is then not needed and
+  not shown).
 
 ### Changed
 
@@ -125,7 +133,7 @@ a window of its own.
   job grey, what is burnt red): Play, the time, the speed, Next layer, the
   layer being lasered; it starts at 5× (faster for a long job). Left open while the design changes, it works the job
   out again and stays at its place in time; New and Open close it.
-- **The tools' windows** (the user's choice, as in Vintyl): Fill,
+- **The tools' windows** (as in Vintyl): Fill,
   Living hinge, Offset, Text and Text on a path are set up in a window with a
   preview of the shape that follows every change, the kinds as tiles with
   pictures (19 fill patterns, 3 kinds of hinge cuts, round / sharp corners),
@@ -133,7 +141,8 @@ a window of its own.
   Remove button where there is something to remove; nothing changes on the
   bed before the action (one undo step). A tool opens its window on a click on
   a shape, or at once for the shapes selected; the Text tool on a click on the
-  bed; a double-click on a text opens it again. The options bar keeps the
+  bed; a double-click on a text, or on a shape with a hinge or a fill, opens
+  its window again. The options bar keeps the
   quick things (position, size, rotation, layer, corners, bridges) and has
   buttons for the windows of the shape shown.
 - **The options bar never scrolls sideways**: in a narrow window its fields go
@@ -153,35 +162,6 @@ a window of its own.
   (not a quarter turn) was off the bed when the rectangle round it stuck out,
   though its lines were on the bed; now its lines count, and the job starts
   at their corner.
-- **Shared material library**: a laser that starts sharing another one's
-  library brings its own materials into it (they seemed lost: the shared
-  library showed only the examples when its laser had no file of its own
-  yet); names the shared library already has stay as they are, and the
-  laser's own file is kept for when it stops sharing.
-- **Nest on the bed: the progress window** cut its text at the left
-  ("…king for a tight layout") with some system fonts: it is as wide as its
-  longest text now.
-- **A double-click on a shape with a living hinge or a fill** opens its
-  Living hinge or Fill window again (it opened its nodes; they stay under
-  Edit nodes).
-- **A shape with a living hinge or a fill pattern resized** (handles,
-  W / H in the bar) had its cuts or pattern stretched with it (the hinge's
-  rows far apart). Now the shape takes the new size and its hinge or pattern
-  is made again, keeping its own lengths and gaps.
-- **Ctrl+Z while drawing with the pen or a polyline** took back the step
-  before the drawing (a shape drawn earlier went), and after it nothing could
-  be drawn any more (the unfinished line, deleted with the redrawn bed, broke
-  every mouse move and tool change). Now Ctrl+Z takes back the last node, as
-  Backspace, and a redraw of the bed while drawing leaves the tools working.
-- **Text on a path window**: its preview drew the path a text's height away
-  from the text (on the bed it was right).
-- **A turned shape drawn red** on the bed when the rectangle round it stuck
-  out though its lines were on the bed (the job's check already counted its
-  lines).
-- **GRBL homing speed** removed from the laser's settings: the board keeps
-  its own (`$25`); Kerfly no longer writes it on connect (beta 2 and 3 did when
-  it was set: check `$25` in LaserGRBL if your board homes at another speed
-  than before).
 - **Living hinge** (the hinge tool, the test card, the rounded box): the
   plywood did not bend, as a solid border ran along the outline. Now the
   short cuts reach the outline at the ends of every second row, the long ones
@@ -192,12 +172,8 @@ a window of its own.
   (a circle drawn after the square it sits in, grouped or not, was cut after
   the square, which could drop out first); otherwise the element list's order
   stays.
-- **Nest on the bed by outlines** spread the parts down the bed's left edge
-  (2.0.0b2): a sheet's parts are now packed again across, together into its
-  upper left corner.
 - **Running from source** (`start_kerfly.sh`, `start_kerfly.bat`): optional
-  libraries added in an update are installed at the next start too (with
-  2.0.0b1 from source, spyrrow was missing and Nest by outlines greyed out).
+  libraries added in an update are installed at the next start too.
 
 ## 1.8.1 (2026-11-21)
 

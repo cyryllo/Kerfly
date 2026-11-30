@@ -4,19 +4,9 @@
 
 **Strona i instrukcja obsługi:** [cyryllo.github.io/Kerfly/pl](https://cyryllo.github.io/Kerfly/pl/) · **Pobierz:** [najnowsze wydanie](https://github.com/cyryllo/Kerfly/releases/latest) · **English:** [README.md](README.md)
 
-> [!WARNING]
-> **To jest gałąź `2.0`: wersja rozwojowa.** Wprowadza lasery GRBL (G-code,
-> sterowanie przez port szeregowy), układanie części na stole i łączenie
-> linii w polilinie, może zawierać błędy i niedokończone funkcje. Do
-> codziennej pracy używaj najnowszego stabilnego wydania 1.x
-> ([pobierz](https://github.com/cyryllo/Kerfly/releases/latest), źródła na
-> [gałęzi `main`](https://github.com/cyryllo/Kerfly/tree/main)). Wersje
-> testowe 2.0 wychodzą jako pre-release (AppImage albo uruchomienie ze źródeł
-> przez `start_kerfly.bat` / `start_kerfly.sh`); Kerfly nie proponuje ich jako
-> aktualizacji.
-
 Kerfly to darmowy program do sterowania laserami CO2 klasy K40 z płytami
-Lihuiyu (rodzina M2 Nano). Działa na Windows 10 / 11, Linuksie i macOS.
+Lihuiyu (rodzina M2 Nano) i laserami z płytą GRBL (diodowymi i CO2). Działa
+na Windows 10 / 11, Linuksie i macOS.
 
 ![Główne okno Kerfly](docs/screenshot_pl.png)
 
@@ -35,6 +25,16 @@ Pobierz paczkę dla swojego systemu z
   [INSTALL_pl.md](INSTALL_pl.md#linux-appimage)). **Ustawienia → Dodaj
   Kerfly do menu aplikacji…** dodaje go do menu i otwiera projekty `.kerfly`
   dwuklikiem.
+- **Debian 12, Ubuntu 22.04, Mint 21 i nowsze:** zainstaluj z repozytorium
+  APT; kolejne wersje przychodzą wtedy z aktualizacją systemu, a reguła USB
+  lasera jest w paczce:
+
+      curl -fsSLo /tmp/cyryllo-archive-keyring.deb https://deb.cyryllo.pl/cyryllo-archive-keyring.deb
+      sudo apt install /tmp/cyryllo-archive-keyring.deb
+      sudo apt update && sudo apt install kerfly
+
+  Albo pobierz `kerfly_<wersja>_amd64.deb` z wydania
+  ([INSTALL_pl.md](INSTALL_pl.md#debian-ubuntu-mint-paczka-deb)). Pozostałe programy: https://deb.cyryllo.pl
 - **macOS 11 lub nowszy** (wersja wstępna, jeszcze nie sprawdzona z
   laserem): otwórz `Kerfly-<wersja>-macos-arm64.dmg` (procesor Apple) albo
   `-macos-x86_64.dmg` (Intel) i przeciągnij Kerfly do Aplikacji. Nie jest
@@ -53,17 +53,24 @@ obsługi](https://cyryllo.github.io/Kerfly/pl/guide.html).
   odsuwanie kształtów, kolejność zadania, cofanie i ponawianie wszystkiego;
   menu pod prawym przyciskiem dla elementu pod kursorem. Pliki o tej samej
   nazwie odróżnisz po folderze (np. folder na każdego klienta).
+- **Układanie części na stole.** Części ułożone tak ciasno, jak pozwalają
+  ich prostokąty (szybko), albo po prawdziwych obrysach: małe części wchodzą
+  w szczeliny i otwory dużych. Co się nie mieści, trafia na kolejne arkusze.
 - **Rysowanie i edycja.** Prostokąt (także z zaokrąglonymi rogami), elipsa,
   wielokąt, linia, łamana, pióro (krzywe), rysowanie odręczne i tekst dowolną
   zainstalowaną czcionką, także wzdłuż linii, krzywej albo okręgu. Edycja
-  węzłów narysowanych kształtów i otwartych plików SVG i DXF.
-- **Wzory i zawiasy.** Narzędzie **Wypełnienie** wypełnia zamknięte kształty
-  grawerowanymi wzorami (linie, fale, plaster miodu, koncentryczny…), a ich obrys
-  nadal jest cięty. Narzędzie **Zawias giętki** nacina zawiasy, dzięki którym
-  sklejka się wygina.
+  węzłów narysowanych kształtów i otwartych plików SVG i DXF; łączenie
+  luźnych linii w polilinie (Ctrl+J).
+- **Narzędzia w oknach z podglądem.** **Wypełnienie** (19 grawerowanych
+  wzorów: linie, fale, plaster miodu, koncentryczny…), **Zawias giętki**
+  (nacięcia, dzięki którym sklejka się wygina), **Odsunięcie**, **Tekst** i
+  **Tekst na ścieżce** ustawia się w oknie, które pokazuje kształt tak, jak
+  wyjdzie, a rodzaje jako kafelki z obrazkami; na stole nic się nie zmienia,
+  zanim klikniesz czynność.
 - **Generatory.** Gotowe projekty z kilku liczb: test materiału, pudełko na
   wczepy (ułożone tak, żeby mieściły się na stole, arkusz po arkuszu, z
-  podglądem 3D), test kerfu, koło zębate, puzzle, linijka, kod QR, gumowe
+  podglądem 3D; przegródki, wysuwane wieczko i okrągłe pudełko z zawiasem
+  giętkim w wersji beta), test kerfu, koło zębate, puzzle, linijka, kod QR, gumowe
   pieczątki, prostokątne (z edytorem tekstu: pogrubienie, kursywa, rozmiary)
   i okrągłe (odwrócone i odbite), i karta testowa lasera.
 - **Warstwy jak w LightBurnie.** Grawer rastrowy, obrys i cięcie, każda z
@@ -73,6 +80,11 @@ obsługi](https://cyryllo.github.io/Kerfly/pl/guide.html).
 - **Pliki.** SVG, DXF, G-code i obrazy (PNG, JPG, BMP, TIFF, GIF, WebP) do
   graweru rastrowego. Projekt (`.kerfly`) trzyma układ, warstwy, kształty i
   kopie plików źródłowych w jednym pliku.
+- **Lasery K40 i GRBL.** K40 przez USB jak w K40 Whisperer, laser z płytą
+  GRBL przez port szeregowy (prędkości w mm/min, moc dla każdej warstwy,
+  nadmuch powietrza) albo G-code zapisany dla dowolnego programu
+  wysyłającego (LaserGRBL…). Każdy laser ma własne ustawienia, własną bazę
+  materiałów i swój róg bazowania (dowolny z czterech).
 - **Praca z laserem.** Połączenie, bazowanie, przesuwanie głowicy, objazd
   konturu, symulacja i czas zadania, pauza i wznowienie, stop. Projekt
   zostaje na swoim miejscu na stole i głowica do niego podjeżdża, albo
@@ -86,7 +98,7 @@ obsługi](https://cyryllo.github.io/Kerfly/pl/guide.html).
   francuski (Ustawienia → Zaawansowane → Język); jasny albo ciemny motyw
   (Ustawienia → Widok). Pomoc → Skróty klawiszowe pokazuje wszystkie klawisze.
 
-**Kerfly 1.8 jest wersją stabilną, gotową do codziennej pracy.** Zmiany są w [CHANGELOG_pl.md](CHANGELOG_pl.md), plany w
+**Kerfly 2.0 jest wersją stabilną, gotową do codziennej pracy.** Zmiany są w [CHANGELOG_pl.md](CHANGELOG_pl.md), plany w
 [ROADMAP.md](ROADMAP.md) (po angielsku).
 
 ## Rysowanie i edycja: mysz i klawisze
@@ -98,13 +110,13 @@ obsługi](https://cyryllo.github.io/Kerfly/pl/guide.html).
 | Przyciąganie | Do narożników, środków, połówek i linii innych elementów, do stołu i do siatki (**Widok → Przyciągaj do obiektów**, Ctrl+;) |
 | Chwilowo bez przyciągania | **Przytrzymaj Alt** przy rysowaniu, przeciąganiu albo przesuwaniu węzła |
 | Kwadrat / koło, linie co 45° | Przytrzymaj Shift przy rysowaniu |
-| Łamana | Klikaj narożniki. Kliknij pierwszy punkt, żeby zamknąć; dwuklik albo Enter kończy otwartą linię; Backspace usuwa ostatni narożnik; Esc anuluje |
-| Pióro (B) | Klik daje narożnik, wciśnięcie i przeciągnięcie daje gładką krzywą. Kliknij pierwszy punkt, żeby zamknąć; dwuklik albo Enter kończy; Backspace usuwa ostatni węzeł |
+| Łamana | Klikaj narożniki. Kliknij pierwszy punkt, żeby zamknąć; dwuklik albo Enter kończy otwartą linię; Backspace albo Ctrl+Z usuwa ostatni narożnik; Esc anuluje |
+| Pióro (B) | Klik daje narożnik, wciśnięcie i przeciągnięcie daje gładką krzywą. Kliknij pierwszy punkt, żeby zamknąć; dwuklik albo Enter kończy; Backspace albo Ctrl+Z usuwa ostatni węzeł |
 | Odręcznie (F) | Rysuj z wciśniętym przyciskiem; skończ blisko początku, żeby zamknąć kształt |
 | Miarka (M) | Przeciągnij między dwoma punktami: odległość, szerokość, wysokość, kąt |
 | Edycja węzłów (N) | Przeciągaj węzły i okrągłe uchwyty krzywych (Ctrl: jeden uchwyt osobno). Shift+klik zaznacza więcej. Dwuklik na boku dodaje węzeł, na węźle go usuwa. Klawisze: I wstaw, D usuń, L linia, C krzywa, O gładki, S symetryczny, Z zamknij / otwórz, B rozdziel |
 | Edycja otwartego SVG / DXF | Rozgrupuj go: każda linia staje się osobnym kształtem, a obraz dzieli się na osobne części; klik przesuwa, dwuklik edytuje węzły |
-| Edycja węzłów dowolnego elementu | Dwuklik na nim |
+| Edycja węzłów dowolnego elementu | Dwuklik na nim (tekst, zawias albo wypełnienie: otwiera jego okno; węzły: Edytuj węzły na wstążce) |
 | Kopiuj, wytnij, wklej | Ctrl+C / Ctrl+X / Ctrl+V (pod kursorem), Ctrl+Alt+V w miejscu, Ctrl+A zaznacz wszystko, Esc odznacz |
 | Grupuj / Rozgrupuj | Ctrl+G / Ctrl+Shift+G (jak w Inkscape). Klik w jeden element grupy zaznacza całą grupę |
 | Obrót, odbicie, łączenie (jak w Inkscape) | Ctrl+[ / Ctrl+] obrót o 90°; H / V odbicie; Ctrl++ suma, Ctrl+- różnica, Ctrl+* część wspólna, Ctrl+^ wykluczenie |

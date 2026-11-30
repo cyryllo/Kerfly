@@ -7,9 +7,9 @@ other_lang: guide.html
 
 # Instrukcja obsługi Kerfly
 
-Kerfly steruje laserami CO2 klasy K40 z płytami Lihuiyu (rodzina M2 Nano):
-układa projekty na stole lasera, pozwala je rysować i edytować oraz wysyła
-zadanie do lasera. Instrukcja dotyczy wersji 1.4.
+Kerfly steruje laserami CO2 klasy K40 z płytami Lihuiyu (rodzina M2 Nano) i
+laserami z płytą GRBL: układa projekty na stole lasera, pozwala je rysować i
+edytować oraz wysyła zadanie do lasera. Instrukcja dotyczy wersji 2.0.
 
 > Zawsze trzymaj rękę przy wyłączniku lasera i nigdy nie zostawiaj
 > pracującego lasera bez nadzoru.
@@ -40,6 +40,10 @@ zadanie do lasera. Instrukcja dotyczy wersji 1.4.
      uruchamiania i uruchom go. Raz zezwól na dostęp do portu USB lasera:
      **Laser → Zezwól na dostęp do USB lasera…** (zapyta o hasło), potem
      podłącz laser ponownie.
+   - **Debian, Ubuntu, Mint:** `sudo apt install kerfly` z repozytorium APT
+     https://deb.cyryllo.pl (jak je dodać: instrukcja instalacji) albo plik
+     `kerfly_<wersja>_amd64.deb`. Kerfly jest wtedy w menu, a reguła USB
+     lasera jest w paczce.
    - **macOS** (wersja wstępna): otwórz plik `.dmg` i przeciągnij Kerfly do
      Aplikacji; pierwsze uruchomienie przez **Ustawienia systemowe →
      Prywatność i ochrona → Otwórz mimo to** (opisuje to instrukcja
@@ -47,6 +51,7 @@ zadanie do lasera. Instrukcja dotyczy wersji 1.4.
 2. Sprawdź instalację autotestem (w wierszu poleceń / terminalu):
    - z instalatora Windows: `"C:\Program Files\Kerfly\kerfly-console.exe" --self-test`
    - AppImage: `./Kerfly-<wersja>-x86_64.AppImage --self-test`
+   - paczka .deb: `kerfly --self-test`
    - macOS: `/Applications/Kerfly.app/Contents/MacOS/Kerfly --self-test`
 
    Każda linia powinna mieć `OK`; linie `WARN` dotyczą rzeczy opcjonalnych
@@ -269,7 +274,7 @@ część z nich, w oknie **Części: Zaznaczone / Wszystkie** — Wszystkie, gdy
 zaznaczona jest jedna) są rozkładane na stole lasera
 z zadanym **odstępem**, obracane o 90°, gdy tak lepiej się mieszczą (wyłącz
 **Obracaj o 90°** np. ze względu na słoje drewna). **Metoda**: **Prostokąty**
-układa prostokąty wokół części (szybko); **Obrysy** (beta) układa ich
+układa prostokąty wokół części (szybko); **Obrysy** układa ich
 prawdziwe obrysy, więc części trafiają we wnęki innych i w wycięte w nich
 otwory (otwór robią tylko linie cięcia: grawer wewnątrz części należy do
 niej), biblioteką sparrow; szuka ciaśniejszego układu przez zadany **czas
@@ -740,7 +745,7 @@ Częste problemy:
 
 | Problem | Co zrobić |
 |---|---|
-| „Laser nie jest połączony” | Naciśnij przycisk z wtyczką na zakładce Laser (Ctrl+I). W Linuksie wybierz **Laser → Zezwól na dostęp do USB lasera…**, w Windows sprawdź sterownik libusb |
+| „Laser nie jest połączony” | Naciśnij przycisk z wtyczką na zakładce Laser (Ctrl+I). W Linuksie wybierz **Laser → Zezwól na dostęp do USB lasera…** (przy paczce .deb reguła już jest: odłącz laser i podłącz ponownie), w Windows sprawdź sterownik libusb |
 | Głowica jest gdzie indziej, niż pokazuje program | Naciśnij Bazowanie. Tak bywa po odblokowaniu osi, ręcznym przesunięciu głowicy i po Stop |
 | Element jest czerwony, Start nie działa | Element wystaje poza stół: przesuń go z powrotem |
 | Brakuje tekstu z SVG albo nie jest cięty | Zainstaluj Inkscape: zamienia tekst SVG na ścieżki |

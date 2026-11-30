@@ -4,19 +4,9 @@
 
 **Website and user guide:** [cyryllo.github.io/Kerfly](https://cyryllo.github.io/Kerfly/) · **Download:** [latest release](https://github.com/cyryllo/Kerfly/releases/latest) · **Po polsku:** [README_pl.md](README_pl.md)
 
-> [!WARNING]
-> **This is the `2.0` branch: the development version.** It brings GRBL lasers
-> (G-code, control over the serial port), nesting on the bed and joining lines
-> into polylines, and may have bugs and unfinished features. For everyday work
-> use the latest stable 1.x release
-> ([download](https://github.com/cyryllo/Kerfly/releases/latest), source on the
-> [`main` branch](https://github.com/cyryllo/Kerfly/tree/main)). Test versions
-> of 2.0 come out as pre-releases (an AppImage, or run from source with
-> `start_kerfly.bat` / `start_kerfly.sh`); Kerfly does not offer them as an
-> update.
-
 Kerfly is free laser control software for K40-class CO2 lasers with Lihuiyu
-(M2 Nano family) controller boards. It runs on Windows 10 / 11, Linux and macOS.
+(M2 Nano family) controller boards and for lasers with a GRBL board (diode
+and CO2). It runs on Windows 10 / 11, Linux and macOS.
 
 ![Kerfly main window](docs/screenshot.png)
 
@@ -34,6 +24,16 @@ Download the package for your system from the
   laser…** (asks for your password; see [INSTALL.md](INSTALL.md#linux-the-appimage)).
   **Settings → Add Kerfly to the applications menu…** puts it in your menu and
   opens `.kerfly` projects with a double click.
+- **Debian 12, Ubuntu 22.04, Mint 21 and newer:** install it from the APT
+  repository; later versions then come with the system's updates, and the
+  laser's USB rule comes with the package:
+
+      curl -fsSLo /tmp/cyryllo-archive-keyring.deb https://deb.cyryllo.pl/cyryllo-archive-keyring.deb
+      sudo apt install /tmp/cyryllo-archive-keyring.deb
+      sudo apt update && sudo apt install kerfly
+
+  Or download `kerfly_<version>_amd64.deb` from the release
+  ([INSTALL.md](INSTALL.md#debian-ubuntu-mint-the-deb-package)). Other programs: https://deb.cyryllo.pl
 - **macOS 11 or newer** (preview, not yet tested with a laser): open
   `Kerfly-<version>-macos-arm64.dmg` (Apple Silicon) or `-macos-x86_64.dmg`
   (Intel) and drag Kerfly to Applications. It is not signed by Apple; how to
@@ -51,16 +51,21 @@ the [user guide](https://cyryllo.github.io/Kerfly/guide.html).
   choose the order of the job, undo and redo everything; a right-click menu
   for the element under the pointer. Files of the same name are told apart
   by their folder (one folder per customer).
+- **Nest on the bed.** Parts packed on the bed as tightly as their
+  rectangles allow (fast), or by their real outlines: small parts go into the
+  gaps and holes of big ones. What does not fit goes onto the next sheets.
 - **Draw and edit.** Rectangle (with rounded corners), ellipse, polygon,
   line, polyline, pen curves, freehand and text in any installed font, also
   along a line, curve or circle. Edit the nodes of drawn shapes and of opened
-  SVG and DXF files.
-- **Patterns and hinges.** The **Fill** tool fills closed shapes with
-  engraved patterns (lines, waves, honeycomb, concentric, ...) while their
-  outline is still cut. The **Living hinge** tool cuts hinges that let
-  plywood bend.
+  SVG and DXF files; join loose lines into polylines (Ctrl+J).
+- **Tools in windows, with a preview.** **Fill** (19 engraved patterns:
+  lines, waves, honeycomb, concentric, ...), **Living hinge** (cuts that let
+  plywood bend), **Offset**, **Text** and **Text on a path** are set up in a
+  window that shows your shape as it will come out, the kinds as tiles with
+  pictures; nothing changes on the bed until you click the action.
 - **Generators.** Ready designs from a few numbers: material test, finger-joint
-  box (laid out to fit the bed, sheet by sheet, with a 3D preview), kerf
+  box (laid out to fit the bed, sheet by sheet, with a 3D preview; dividers,
+  a sliding lid and a rounded box with a living hinge in beta), kerf
   test, gear, puzzle, ruler, QR code, rubber stamps, rectangular (with a text
   editor: bold, italic, sizes) and round (inverted and mirrored), and a test
   card for the laser.
@@ -71,6 +76,11 @@ the [user guide](https://cyryllo.github.io/Kerfly/guide.html).
 - **Files.** SVG, DXF, G-code, and pictures (PNG, JPG, BMP, TIFF, GIF, WebP)
   for raster engraving. A project (`.kerfly`) keeps the layout, layers,
   shapes and copies of the source files in one file.
+- **K40 and GRBL lasers.** A K40 over USB as in K40 Whisperer, or a laser
+  with a GRBL board over its serial port (speeds in mm/min, a power for each
+  layer, air assist), or G-code saved for any sender (LaserGRBL, ...). Each
+  laser has its own settings, its own material library and its home corner
+  (any of the four).
 - **Run the laser.** Connect, home, jog, trace the outline, simulate and
   time the job, pause and resume, stop. The design stays where it is on the
   bed and the head drives to it, or the design follows the head: your
@@ -83,7 +93,7 @@ the [user guide](https://cyryllo.github.io/Kerfly/guide.html).
   (Settings → Advanced → Language); a light or dark theme (Settings → View).
   Help → Keyboard shortcuts lists every key.
 
-**Kerfly 1.8 is stable and ready for everyday work.** Changes are in [CHANGELOG.md](CHANGELOG.md), plans in
+**Kerfly 2.0 is stable and ready for everyday work.** Changes are in [CHANGELOG.md](CHANGELOG.md), plans in
 [ROADMAP.md](ROADMAP.md).
 
 ## Drawing and editing: mouse and keys
@@ -95,13 +105,13 @@ the [user guide](https://cyryllo.github.io/Kerfly/guide.html).
 | Snapping | Snaps to corners, centres, middles and lines of other elements, to the bed and to the grid (View → Snap to objects, Ctrl+;) |
 | Snap nothing for a moment | **Hold Alt** while drawing, dragging or moving a node |
 | Square / circle, 45° lines | Hold Shift while drawing |
-| Polyline | Click the corners. Click the first point to close; double-click or Enter for an open line; Backspace removes the last corner; Esc cancels |
-| Pen (B) | Click for a corner, press and drag for a smooth curve. Click the first point to close; double-click or Enter to finish; Backspace removes the last node |
+| Polyline | Click the corners. Click the first point to close; double-click or Enter for an open line; Backspace or Ctrl+Z removes the last corner; Esc cancels |
+| Pen (B) | Click for a corner, press and drag for a smooth curve. Click the first point to close; double-click or Enter to finish; Backspace or Ctrl+Z removes the last node |
 | Freehand (F) | Draw with the button held; end near the start to close |
 | Measure (M) | Drag between two points: distance, width, height, angle |
 | Edit nodes (N) | Drag nodes and round curve handles (Ctrl: one handle alone). Shift+click selects more. Double-click a side to add a node, a node to remove it. Keys: I insert, D delete, L line, C curve, O smooth, S symmetric, Z close / open, B break |
 | Edit an opened SVG / DXF | Ungroup it: every line becomes its own shape and the picture splits into its separate parts; click to move, double-click to edit nodes |
-| Edit nodes of any element | Double-click it |
+| Edit nodes of any element | Double-click it (a text, a hinge or a fill opens its window; the nodes: Edit nodes on the ribbon) |
 | Copy, cut, paste | Ctrl+C / Ctrl+X / Ctrl+V (at the mouse pointer), Ctrl+Alt+V in place, Ctrl+A select all, Esc select nothing |
 | Group / Ungroup | Ctrl+G / Ctrl+Shift+G (as in Inkscape). Clicking one member selects the whole group |
 | Rotate, mirror, combine (as in Inkscape) | Ctrl+[ / Ctrl+] rotate 90°; H / V mirror; Ctrl++ union, Ctrl+- difference, Ctrl+* intersection, Ctrl+^ exclusion |

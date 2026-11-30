@@ -193,20 +193,35 @@ strings in tables that are translated later, then run `python tools/i18n.py`.
 ## Packages and releases
 
 `.github/workflows/release.yml` builds the Windows installer (PyInstaller +
-Inno Setup, `packaging/kerfly.spec`, `packaging/windows/kerfly.iss`) and the
-Linux AppImage (`packaging/linux/`), runs `--self-test` on both, and on a
-version tag (`vX.Y.Z`) publishes them as a GitHub release with notes from
-[CHANGELOG.md](CHANGELOG.md) (`tools/release_notes.py`). To try the packages
-without a release: Actions → packages → Run workflow.
+Inno Setup, `packaging/kerfly.spec`, `packaging/windows/kerfly.iss`), the
+Linux AppImage and `.deb` (`packaging/linux/build-appimage.sh`,
+`build-deb.sh`: the same PyInstaller program in `/opt/kerfly`, with the menu
+entry, icons, `.kerfly` type and the K40 udev rule) and the macOS disk images,
+runs `--self-test` and `--release-test` on them (the `.deb` installed on the
+runner), and on a version tag (`vX.Y.Z`) publishes them as a GitHub release
+with notes from [CHANGELOG.md](CHANGELOG.md) (`tools/release_notes.py`). To try
+the packages without a release: Actions → packages → Run workflow.
 
-**Betas of the 2.0 line** are tagged without "v" and without the last ".0"
-(`2.0b3` for version 2.0.0b3 in `kerfly/__init__.py`). Such a tag builds only
-the AppImage (with its `--self-test` and `--release-test`) and publishes it as a
+**The APT repository.** After a release, its `.deb` goes into the shared
+repository https://deb.cyryllo.pl (not an own one):
+`~/Projekty/apt-selfhost/build-repo.sh --github cyryllo/Kerfly@vX.Y.Z` (gpg asks
+the owner for the key's password in a window). Its rules (only amd64 / all,
+the version always grows, no own source entry or key in the package) are in
+`~/Projekty/apt-selfhost/INSTRUKCJA-DLA-PROJEKTOW.md`. A development version
+gets the Debian version `2.0.0~rc1` (sorted before `2.0.0`); pre-releases are
+not put into the repository. Before a release, try the package in clean
+containers: `docker run --rm -v $PWD/dist:/d debian:12 bash -c "apt-get update
+&& apt-get install -y /d/kerfly_*_amd64.deb"` (also `ubuntu:22.04`,
+`debian:13`).
+
+**Betas and release candidates** are tagged without "v" and without the last ".0"
+(`2.0b3` for version 2.0.0b3 in `kerfly/__init__.py`, `2.0rc1` for 2.0.0rc1). Such a tag builds only
+the AppImage and the `.deb` (with their `--self-test` and `--release-test`) and publishes them as a
 GitHub **pre-release**: the development-version warning, then the beta's own
 text, Polish first: `packaging/release-notes/<version>.pl.md` and
 `<version>.md`, only what changed since the previous beta, ending with a link to
 the full changelog. Write both files before tagging; check the text with
-`python tools/release_notes.py current`. The update check of 1.x ignores
+`python tools/release_notes.py current`. The update check ignores
 pre-releases.
 
 **When GitHub cannot build the AppImage** (its Ubuntu runners could not reach
@@ -225,27 +240,17 @@ shows the Polish one first, then the English one (`tools/release_notes.py`). Cha
 
 ## Branches
 
-- **`main`**: the 1.x line, always releasable. Fixes only (1.8.1, 1.8.2, …);
-  every fix release is tagged here, as before.
-- **`2.0`**: the next big version, with the new features of the
-  [roadmap](ROADMAP.md) (GRBL lasers, nesting, join into a polyline, …).
-  Its version is 2.0.0 from the start, so test builds tell themselves apart
-  from the 1.x releases (the update check of a 2.0 build offers no 1.x
-  release).
-- A fix goes to `main` first (and is released from there), then
-  `git checkout 2.0 && git merge main` brings it into 2.0 (a conflict in
-  `kerfly/__init__.py` or the changelogs keeps 2.0's version and adds the
-  fix's lines). When 2.0 is released, `2.0` is merged into `main` (then take
-  the development-version warning off the top of README.md and README_pl.md).
-- The website is built from `main` only, so it shows the new features once
-  2.0 is out; tests run on both branches.
-- For now 2.0 test versions are published **as GitHub pre-releases with only an
-  AppImage**; on Windows (and Linux) they can also be run from the source
-  archive with `start_kerfly.bat` / `start_kerfly.sh`. No Windows installer or
-  macOS package yet. `tools/release_notes.py` puts a development-version
-  warning at the top of their release text (a version with letters after the
-  number, e.g. `2.0.0a1`). Kerfly's update check skips pre-releases, so 1.x
-  users are not offered them.
+- **`main`**: the released line, always releasable: 2.x since 2.0.0
+  (2026-11-30). Fixes (2.0.1, …) and new features are released from here with
+  a `vX.Y.Z` tag.
+- The **`2.0`** branch was the development of 2.0 (GRBL lasers, nesting, the new
+  look; its betas and release candidates as GitHub pre-releases, tagged
+  `2.0b3`, `2.0rc1`, …) and was merged into `main` for 2.0.0. The 1.x line ends
+  with 1.8.1 (`v1.8.1`).
+- A bigger change can again get its own branch, merged into `main` when it is
+  ready; its test versions are pre-releases (a tag without "v", see above).
+  Kerfly's update check skips pre-releases.
+- The website is built from `main`; tests run on every branch.
 
 ## Project layout
 

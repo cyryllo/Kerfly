@@ -1,10 +1,11 @@
-# Build the Windows installer, the Linux AppImage and the macOS disk images,
+# Build the Windows installer, the Linux AppImage and .deb, and the macOS disk images,
 # test them with --self-test and --release-test, and on a version tag (vX.Y.Z)
 # publish them as a GitHub release with the notes of that version from
 # CHANGELOG.md. A tag macos-vX.Y.Z builds only the macOS disk images and adds
 # them to the existing release vX.Y.Z. A beta's tag (2.0b3: no "v", it starts
-# with a digit) builds only the AppImage and publishes it as a pre-release with
+# with a digit) builds only the AppImage and .deb and publishes them as a pre-release with
 # the beta's own notes (packaging/release-notes/, tools/release_notes.py).
+# After a release, the .deb goes into https://deb.cyryllo.pl by hand (DEVELOPMENT.md).
 # To try the packages without a release: Actions -> packages -> Run workflow,
 # on any branch (the files are kept as workflow artifacts).
 name: packages
@@ -125,10 +126,25 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: dist/Kerfly-*-x86_64.AppImage --appimage-extract-and-run --release-test
+      - name: .deb (the same program, for https://deb.cyryllo.pl)
+        env:
+          PYTHON: python
+        run: packaging/linux/build-deb.sh
+      - name: Check of the .deb (installed, its fields, its self-test)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          dpkg-deb -I dist/kerfly_*_amd64.deb
+          dpkg-deb -c dist/kerfly_*_amd64.deb | grep -E "usr/bin/kerfly|kerfly.desktop|99-kerfly-k40.rules|256x256/apps/kerfly.png"
+          sudo apt-get install -y ./dist/kerfly_*_amd64.deb
+          kerfly --self-test
+          kerfly --release-test
       - uses: actions/upload-artifact@v7
         with:
           name: linux
-          path: dist/Kerfly-*-x86_64.AppImage
+          path: |
+            dist/Kerfly-*-x86_64.AppImage
+            dist/kerfly_*_amd64.deb
           if-no-files-found: error
 
   macos:

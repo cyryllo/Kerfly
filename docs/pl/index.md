@@ -4,7 +4,7 @@ lang: pl
 title: Kerfly po polsku
 other_lang: index.html
 wide: true
-description: Kerfly to darmowy program do sterowania laserami CO2 K40 z płytami Lihuiyu M2 Nano. Rysuj, układaj i tnij w Windows, Linuksie i macOS.
+description: Kerfly to darmowy program do sterowania laserami CO2 K40 z płytami Lihuiyu M2 Nano i laserami GRBL. Rysuj, układaj i tnij w Windows, Linuksie i macOS.
 ---
 {% assign img = '/img/pl/' | relative_url %}
 
@@ -12,7 +12,7 @@ description: Kerfly to darmowy program do sterowania laserami CO2 K40 z płytami
   <img src="{{ '/assets/logo.svg' | relative_url }}" alt="Logo Kerfly">
   <div>
     <h1>Kerfly</h1>
-    <p>Darmowy program do sterowania laserami K40. Rysujesz, układasz i tniesz w jednym oknie.</p>
+    <p>Darmowy program do sterowania laserami K40 i GRBL. Rysujesz, układasz i tniesz w jednym oknie.</p>
     <p class="badges"><span>Windows</span><span>Linux</span><span>macOS</span><span>Darmowy i otwarty</span><span>Po polsku</span></p>
   </div>
 </div>
@@ -25,14 +25,24 @@ description: Kerfly to darmowy program do sterowania laserami CO2 K40 z płytami
 
 <div class="shot"><a href="{{ '/screenshot_pl.png' | relative_url }}"><img src="{{ '/screenshot_pl.png' | relative_url }}" alt="Główne okno Kerfly z rysunkiem na stole lasera"></a></div>
 
-<p class="lead">Kerfly steruje laserami CO2 klasy K40 z <strong>płytami Lihuiyu</strong> (rodzina M2 Nano: M1, M2, M3, B1, …), czyli popularnymi niebiesko-białymi laserami biurkowymi sprzedawanymi pod wieloma nazwami. Wszystko, od pierwszego szkicu do wyciętej części, robisz w jednym nowoczesnym oknie: rysujesz, otwierasz pliki, układasz je na stole, ustawiasz warstwy, sprawdzasz zadanie i wysyłasz je do lasera.</p>
+<p class="lead">Kerfly steruje laserami CO2 klasy K40 z <strong>płytami Lihuiyu</strong> (rodzina M2 Nano: M1, M2, M3, B1, …), czyli popularnymi niebiesko-białymi laserami biurkowymi sprzedawanymi pod wieloma nazwami, oraz laserami z <strong>płytą GRBL</strong> (diodowymi i CO2). Wszystko, od pierwszego szkicu do wyciętej części, robisz w jednym nowoczesnym oknie: rysujesz, otwierasz pliki, układasz je na stole, ustawiasz warstwy, sprawdzasz zadanie i wysyłasz je do lasera.</p>
 
 <div class="stats">
   <div><strong>10</strong><span>generatorów: pudełka, testy, pieczątki, QR, …</span></div>
-  <div><strong>8</strong><span>wzorów wypełnień do graweru</span></div>
+  <div><strong>19</strong><span>wzorów wypełnień do graweru</span></div>
   <div><strong>3</strong><span>rodzaje zawiasów giętkich</span></div>
   <div><strong>3</strong><span>rodzaje warstw: raster, obrys, cięcie</span></div>
   <div><strong>1:1</strong><span>dane dla lasera sprawdzane bajt po bajcie</span></div>
+</div>
+
+## Nowości w Kerfly 2.0
+
+<div class="features">
+  <div class="feature"><h3>Lasery GRBL</h3><p>Oprócz K40 lasery z płytą GRBL: sterowanie prosto z Kerfly przez port szeregowy (prędkości w mm/min, moc dla każdej warstwy, nadmuch powietrza) albo G-code zapisany dla LaserGRBL i innych programów.</p></div>
+  <div class="feature"><h3>Układanie na stole</h3><p>Części ułożone tak ciasno, jak pozwalają ich prostokąty, albo po prawdziwych obrysach: małe części wchodzą w szczeliny i otwory dużych. Co się nie mieści, trafia na kolejne arkusze.</p></div>
+  <div class="feature"><h3>Narzędzia w oknach</h3><p>Wypełnienie, Zawias giętki, Odsunięcie, Tekst i Tekst na ścieżce ustawiasz w oknie z podglądem kształtu, a rodzaje wybierasz z kafelków z obrazkami.</p></div>
+  <div class="feature"><h3>Nowy wygląd</h3><p>Wstążka z grupami, pasek opcji przez całe okno, płaski panel boczny; cztery rogi bazowania i własna baza materiałów dla każdego lasera; łączenie luźnych linii w polilinie.</p></div>
+  <div class="feature"><h3>Paczka .deb</h3><p>Dla Debiana, Ubuntu i Minta, z repozytorium APT <a href="https://deb.cyryllo.pl">deb.cyryllo.pl</a>: aktualizacje przychodzą razem z systemowymi, a reguła USB lasera jest w paczce.</p></div>
 </div>
 
 ## Co potrafi Kerfly
@@ -81,7 +91,7 @@ description: Kerfly to darmowy program do sterowania laserami CO2 K40 z płytami
   <div class="shot-col"><a href="{{ img }}site-fill.png"><img loading="lazy" src="{{ img }}site-fill.png" alt="Kształty wypełnione plastrem miodu, falami, cegłami, okręgami i rombami"></a></div>
   <div class="text-col">
     <h3>Wypełnienia wzorami</h3>
-    <p>Wypełnij dowolny zamknięty kształt grawerowanymi liniami we wzór, a jego obrys nadal zostanie wycięty: linie, krzyżowe, fale, zygzak, okręgi, plaster miodu, romby, cegły, spirala, promienie, łuski, kafelki Truchet i inne: 19 wzorów. Ustawiasz wielkość, kąt i wolny margines; bierzesz wiaderko i klikasz kształty.</p>
+    <p>Wypełnij dowolny zamknięty kształt grawerowanymi liniami we wzór, a jego obrys nadal zostanie wycięty: linie, krzyżowe, fale, zygzak, okręgi, plaster miodu, romby, cegły, spirala, promienie, łuski, kafelki Truchet i inne: 19 wzorów. Wzór wybierasz z kafelka z obrazkiem, a wielkość, kąt i wolny margines ustawiasz w oknie Wypełnienie, które pokazuje wypełniony kształt, zanim cokolwiek zmieni się na stole.</p>
     <p>Podkładka z wyciętym brzegiem i wygrawerowanym plastrem miodu w środku to dwa kliknięcia.</p>
   </div>
 </div>
@@ -196,6 +206,11 @@ Kerfly steruje prawdziwą maszyną z laserem, więc „chyba działa” to za ma
     <p>Nadaj prawo uruchamiania i uruchom. Raz zezwól na dostęp do portu USB lasera przez <em>Laser → Zezwól na dostęp do USB lasera…</em> (zapyta o hasło).</p>
   </div>
   <div class="platform">
+    <h3>Debian, Ubuntu, Mint</h3>
+    <p><code>sudo apt install kerfly</code></p>
+    <p>Z repozytorium APT <a href="https://deb.cyryllo.pl">deb.cyryllo.pl</a> (<a href="{{ site.repo }}/blob/main/INSTALL_pl.md#debian-ubuntu-mint-paczka-deb">jak je dodać</a>): aktualizacje przychodzą razem z systemowymi, reguła USB lasera jest w paczce. Albo plik <code>kerfly_…_amd64.deb</code> z wydania.</p>
+  </div>
+  <div class="platform">
     <h3>macOS 11+ <span class="tag">wstępna</span></h3>
     <p><code>…-macos-arm64.dmg</code> / <code>…-macos-x86_64.dmg</code></p>
     <p>Procesor Apple albo Intel. Przeciągnij Kerfly do Aplikacji; pierwsze uruchomienie wymaga <em>Otwórz mimo to</em> (<a href="{{ site.repo }}/blob/main/INSTALL_pl.md#macos">jak</a>). Jeszcze nie sprawdzony z laserem: daj znać, jak działa.</p>
@@ -224,17 +239,19 @@ Kerfly steruje prawdziwą maszyną z laserem, więc „chyba działa” to za ma
 <details><summary>Z jakimi laserami działa Kerfly?</summary><p>Z laserami CO2 klasy K40 z płytami sterującymi Lihuiyu z rodziny M2 Nano (M1, M2, M3, B1 i inne): nazwa jest nadrukowana na płycie, np. LASER-M2. Inne sterowniki (Ruida, GRBL) nie są obsługiwane; lasery GRBL są w planach.</p></details>
 <details><summary>Czy to naprawdę za darmo?</summary><p>Tak: wolne oprogramowanie na licencji GPL-3.0, bez konta, bez reklam, bez ograniczeń. Kod źródłowy jest na <a href="{{ site.repo }}">GitHubie</a>.</p></details>
 <details><summary>Czy potrzebuję Inkscape albo innych programów?</summary><p>Nie. Kerfly sam otwiera pliki SVG. Inkscape jest opcjonalny i potrzebny tylko do tekstu w SVG, który ma być cięty albo grawerowany jako linie.</p></details>
-<details><summary>Czy potrzebuję sterownika USB?</summary><p>Na Windows instaluje go instalator, gdy zaznaczysz pole. Na Linuksie wystarczy jedno kliknięcie w Kerfly (Laser → Zezwól na dostęp do USB). macOS nie potrzebuje niczego.</p></details>
+<details><summary>Czy potrzebuję sterownika USB?</summary><p>Na Windows instaluje go instalator, gdy zaznaczysz pole. Na Linuksie paczka .deb ma regułę w sobie, a przy AppImage wystarczy jedno kliknięcie w Kerfly (Laser → Zezwól na dostęp do USB). macOS nie potrzebuje niczego.</p></details>
 <details><summary>Czy Kerfly jest po polsku?</summary><p>Tak, i do tego po angielsku, niemiecku, hiszpańsku i francusku; używa języka systemu, a zmienisz go w Ustawienia → Zaawansowane.</p></details>
 <details><summary>Coś nie działa. Co robić?</summary><p>Wybierz w Kerfly Pomoc → Zgłoś problem: program zapisze raport diagnostyczny i otworzy <a href="{{ site.repo }}/issues/new/choose">formularz zgłoszenia</a>. Możesz pisać po polsku.</p></details>
 </div>
 
 ## Stan projektu
 
-**Kerfly 1.8 jest wersją stabilną, gotową do codziennej pracy** z laserem.
-Następna będzie wersja 2.0: lasery GRBL, układanie części na stole i nowy
-wygląd, teraz testowana jako kandydat do wydania (pre-release na GitHubie).
-Później paczka dla Debiana z własnym repozytorium APT.
+**Kerfly 2.0 jest wersją stabilną, gotową do codziennej pracy** z laserem:
+lasery K40 i GRBL, układanie części na stole, narzędzia w oknach z
+podglądem. Funkcje oznaczone jeszcze jako *beta* (przegródki w pudełku,
+wysuwane wieczko, okrągłe pudełko z zawiasem, port USB dla każdego lasera,
+krótkie przejazdy bez zatrzymania) działają, ale czekają na więcej testów na
+prawdziwych maszynach.
 Zobacz [plan]({{ site.repo }}/blob/main/ROADMAP.md) (po angielsku) i
 [listę zmian]({{ site.repo }}/blob/main/CHANGELOG_pl.md).
 

@@ -2,7 +2,8 @@
 
 Opis programu po polsku jest w [README_pl.md](README_pl.md).
 
-Kerfly ma gotowe paczki dla Windows, Linuksa i macOS. Pobierz tę dla swojego systemu ze
+Kerfly ma gotowe paczki dla Windows, Linuksa (AppImage i paczka .deb dla
+Debiana, Ubuntu i Minta) i macOS. Pobierz tę dla swojego systemu ze
 [strony wydań](https://github.com/cyryllo/Kerfly/releases/latest). Nic więcej
 nie jest potrzebne.
 
@@ -22,6 +23,30 @@ nie jest potrzebne.
 5. **„Otwieraj projekty Kerfly (.kerfly) w Kerfly”** jest zaznaczone: dwuklik
    na projekcie otwiera go w Kerfly.
 6. Uruchom Kerfly z menu Start (albo ikoną na pulpicie, jeśli ją wybrałeś).
+
+## Debian, Ubuntu, Mint: paczka .deb
+
+Na Debianie 12, Ubuntu 22.04, Mint 21 i nowszych (64-bit) najprościej
+zainstalować Kerfly z repozytorium. Kolejne wersje przychodzą wtedy ze
+zwykłą aktualizacją systemu:
+
+    curl -fsSLo /tmp/cyryllo-archive-keyring.deb https://deb.cyryllo.pl/cyryllo-archive-keyring.deb
+    sudo apt install /tmp/cyryllo-archive-keyring.deb
+    sudo apt update && sudo apt install kerfly
+
+Pierwsze polecenie pobiera klucz repozytorium, drugie go instaluje (razem z
+wpisem źródła), trzecie instaluje Kerfly. Pozostałe programy z tego
+repozytorium: https://deb.cyryllo.pl
+
+Bez repozytorium: pobierz **`kerfly_<wersja>_amd64.deb`** ze strony wydań i
+zainstaluj go poleceniem `sudo apt install ./kerfly_<wersja>_amd64.deb` (albo
+dwuklikiem w menedżerze paczek).
+
+Paczka dodaje Kerfly do menu programów, kojarzy z nim pliki `.kerfly` i
+instaluje regułę udev dla portu USB lasera K40: **Zezwól na dostęp do USB
+lasera…** nie jest potrzebne. Jeśli laser był podłączony w czasie
+instalacji, odłącz jego kabel USB i podłącz go ponownie. Kerfly uruchamia
+się z menu albo poleceniem `kerfly`; odinstalowanie: `sudo apt remove kerfly`.
 
 ## Linux: AppImage
 

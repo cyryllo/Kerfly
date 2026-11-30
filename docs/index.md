@@ -3,7 +3,7 @@ layout: default
 lang: en
 other_lang: pl/
 wide: true
-description: Kerfly is free laser control software for K40 CO2 lasers with Lihuiyu M2 Nano boards. Draw, place and cut on Windows, Linux and macOS.
+description: Kerfly is free laser control software for K40 CO2 lasers with Lihuiyu M2 Nano boards and for GRBL lasers. Draw, place and cut on Windows, Linux and macOS.
 ---
 {% assign img = '/img/en/' | relative_url %}
 
@@ -11,7 +11,7 @@ description: Kerfly is free laser control software for K40 CO2 lasers with Lihui
   <img src="{{ '/assets/logo.svg' | relative_url }}" alt="Kerfly logo">
   <div>
     <h1>Kerfly</h1>
-    <p>Free laser control software for K40 lasers. Draw, lay out and cut in one window.</p>
+    <p>Free laser control software for K40 and GRBL lasers. Draw, lay out and cut in one window.</p>
     <p class="badges"><span>Windows</span><span>Linux</span><span>macOS</span><span>Free &amp; open source</span><span>5 languages</span></p>
   </div>
 </div>
@@ -24,14 +24,24 @@ description: Kerfly is free laser control software for K40 CO2 lasers with Lihui
 
 <div class="shot"><a href="{{ '/screenshot.png' | relative_url }}"><img src="{{ '/screenshot.png' | relative_url }}" alt="Kerfly main window with a drawing on the laser bed"></a></div>
 
-<p class="lead">Kerfly runs K40-class CO2 lasers with <strong>Lihuiyu boards</strong> (M2 Nano family: M1, M2, M3, B1, …), the blue-and-white desktop lasers sold under many names. Everything from the first sketch to the cut part happens in one modern window: draw, open your files, arrange them on the bed, set the layers, check the job and send it.</p>
+<p class="lead">Kerfly runs K40-class CO2 lasers with <strong>Lihuiyu boards</strong> (M2 Nano family: M1, M2, M3, B1, …), the blue-and-white desktop lasers sold under many names, and lasers with a <strong>GRBL board</strong> (diode and CO2). Everything from the first sketch to the cut part happens in one modern window: draw, open your files, arrange them on the bed, set the layers, check the job and send it.</p>
 
 <div class="stats">
   <div><strong>10</strong><span>generators: boxes, tests, stamps, QR, …</span></div>
-  <div><strong>8</strong><span>engraved fill patterns</span></div>
+  <div><strong>19</strong><span>engraved fill patterns</span></div>
   <div><strong>3</strong><span>living hinge patterns</span></div>
   <div><strong>3</strong><span>layer kinds: raster, outline, cut</span></div>
   <div><strong>1:1</strong><span>laser data checked byte by byte</span></div>
+</div>
+
+## New in Kerfly 2.0
+
+<div class="features">
+  <div class="feature"><h3>GRBL lasers</h3><p>Besides the K40, lasers with a GRBL board: run them straight from Kerfly over the serial port (speeds in mm/min, a power for each layer, air assist), or save G-code for LaserGRBL and other senders.</p></div>
+  <div class="feature"><h3>Nest on the bed</h3><p>Parts packed as tightly as their rectangles allow, or by their real outlines: small parts go into the gaps and holes of big ones. What does not fit goes onto the next sheets.</p></div>
+  <div class="feature"><h3>Tools in windows</h3><p>Fill, Living hinge, Offset, Text and Text on a path are set up in a window with a preview of your shape and the kinds as tiles with pictures.</p></div>
+  <div class="feature"><h3>A new look</h3><p>A ribbon with groups, the options bar across the window, a flat side panel; four home corners and a material library for each laser; loose lines joined into polylines.</p></div>
+  <div class="feature"><h3>A .deb package</h3><p>For Debian, Ubuntu and Mint, from the APT repository <a href="https://deb.cyryllo.pl">deb.cyryllo.pl</a>: updates come with the system's, and the laser's USB rule is in the package.</p></div>
 </div>
 
 ## What Kerfly can do
@@ -80,7 +90,7 @@ description: Kerfly is free laser control software for K40 CO2 lasers with Lihui
   <div class="shot-col"><a href="{{ img }}site-fill.png"><img loading="lazy" src="{{ img }}site-fill.png" alt="Shapes filled with honeycomb, waves, bricks, circles and diamonds"></a></div>
   <div class="text-col">
     <h3>Pattern fills</h3>
-    <p>Fill any closed shape with engraved lines in a pattern while its outline is still cut: lines, cross-hatch, waves, zigzag, circles, honeycomb, diamonds, bricks, spiral, sunburst, fish scales, Truchet tiles and more: 19 patterns. Choose the size, angle and the free margin; pick the bucket tool and click the shapes.</p>
+    <p>Fill any closed shape with engraved lines in a pattern while its outline is still cut: lines, cross-hatch, waves, zigzag, circles, honeycomb, diamonds, bricks, spiral, sunburst, fish scales, Truchet tiles and more: 19 patterns. Choose the pattern as a tile with its picture, its size, angle and the free margin in the Fill window, which shows your shape filled before anything changes on the bed.</p>
     <p>A coaster with a cut edge and an engraved honeycomb inside is two clicks.</p>
   </div>
 </div>
@@ -195,6 +205,11 @@ Kerfly drives a real machine with a laser, so "it seems to work" is not enough:
     <p>Make it executable and run it. Allow the laser's USB port once with <em>Laser → Allow USB access for the laser…</em> (asks for your password).</p>
   </div>
   <div class="platform">
+    <h3>Debian, Ubuntu, Mint</h3>
+    <p><code>sudo apt install kerfly</code></p>
+    <p>From the APT repository <a href="https://deb.cyryllo.pl">deb.cyryllo.pl</a> (<a href="{{ site.repo }}/blob/main/INSTALL.md#debian-ubuntu-mint-the-deb-package">how to add it</a>): updates come with the system's, the laser's USB rule is in the package. Or <code>kerfly_…_amd64.deb</code> from the release.</p>
+  </div>
+  <div class="platform">
     <h3>macOS 11+ <span class="tag">preview</span></h3>
     <p><code>…-macos-arm64.dmg</code> / <code>…-macos-x86_64.dmg</code></p>
     <p>Apple Silicon or Intel. Drag Kerfly to Applications; the first start needs <em>Open Anyway</em> (<a href="{{ site.repo }}/blob/main/INSTALL.md#macos">how</a>). Not yet tested with a laser: tell us how it works.</p>
@@ -222,17 +237,18 @@ Kerfly drives a real machine with a laser, so "it seems to work" is not enough:
 <details><summary>Which lasers does Kerfly work with?</summary><p>K40-class CO2 lasers with Lihuiyu controller boards of the M2 Nano family (M1, M2, M3, B1 and others): the board name is printed on it, for example LASER-M2. Other controllers (Ruida, GRBL) are not supported; GRBL lasers are planned.</p></details>
 <details><summary>Is it really free?</summary><p>Yes: free software under the GPL-3.0 licence, no account, no ads, no limits. The source code is on <a href="{{ site.repo }}">GitHub</a>.</p></details>
 <details><summary>Do I need Inkscape or other programs?</summary><p>No. Kerfly opens SVG files by itself. Inkscape is optional and only needed for SVG text that should be cut or engraved as lines.</p></details>
-<details><summary>Do I need a USB driver?</summary><p>On Windows the installer installs it when you tick the box. On Linux one click in Kerfly (Laser → Allow USB access) adds the rule. macOS needs nothing.</p></details>
+<details><summary>Do I need a USB driver?</summary><p>On Windows the installer installs it when you tick the box. On Linux the .deb package brings the rule, and with the AppImage one click in Kerfly (Laser → Allow USB access) adds it. macOS needs nothing.</p></details>
 <details><summary>Is Kerfly in my language?</summary><p>English, Polish, German, Spanish and French; it follows the language of your system, and you can change it in Settings → Advanced.</p></details>
 <details><summary>Something does not work. What do I do?</summary><p>Choose Help → Report a problem in Kerfly: it saves a diagnostic report and opens the <a href="{{ site.repo }}/issues/new/choose">report form</a>. You can write in English or Polish.</p></details>
 </div>
 
 ## Status
 
-**Kerfly 1.8 is stable and ready for everyday work** with your laser.
-Coming next, version 2.0: GRBL lasers, parts nested on the bed and a new
-look, now tested as a release candidate (a pre-release on GitHub). Later: a
-Debian package with its own APT repository. See the
+**Kerfly 2.0 is stable and ready for everyday work** with your laser:
+K40 and GRBL lasers, nesting on the bed, tools in windows with a preview.
+Features still marked *beta* (box dividers, the sliding lid, the rounded box
+with a living hinge, a USB port for each laser, short moves without stopping)
+work, but wait for more tests on real machines. See the
 [roadmap]({{ site.repo }}/blob/main/ROADMAP.md) and the
 [changes]({{ site.repo }}/blob/main/CHANGELOG.md).
 

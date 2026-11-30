@@ -1000,10 +1000,16 @@ def test_udev():
     open(os.path.join(tmp, "97-ctc-lasercutter.rules"), "w").write(
         'SUBSYSTEM=="usb", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="5512", GROUP="lasercutter"\n')
     found_ctc = udev.installed(dirs=[tmp])
+    # the .deb brings the rule into /usr/lib/udev/rules.d: Kerfly knows it came with the package
+    pkg_rule = os.path.join(tmp, "99-kerfly-k40.rules")
+    shutil.copy(os.path.join(ROOT_DIR, "packaging", "linux", "99-kerfly-k40.rules"), pkg_rule)
+    from_pkg = udev.from_package(pkg_rule) and not udev.from_package(os.path.join(tmp, "none.rules")) and \
+        udev.PACKAGE_RULE == "/usr/lib/udev/rules.d/99-kerfly-k40.rules"
     for name, ok_ in (("rule written by pkexec, packaged libraries left out", good),
                       ("password window closed: cancelled", cancelled), ("error text passed on", failed),
                       ("no pkexec: the commands to type", no_pkexec), ("permission error recognised", perm),
-                      ("an existing K40 rule (also the K40 Whisperer one) is found", found_none and found_ctc)):
+                      ("an existing K40 rule (also the K40 Whisperer one) is found", found_none and found_ctc),
+                      ("the rule of the .deb is told apart (no Allow USB access then)", from_pkg)):
         print("%-5s udev: %s" % ("OK" if ok_ else "FAIL", name))
         errors += 0 if ok_ else 1
     return errors

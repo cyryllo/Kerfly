@@ -278,7 +278,7 @@ the main test; these tests catch what is easy to miss.
   measure and compare; fix-only releases (1.x.y) need only the automatic
   tests.
 
-## Milestone: GRBL lasers (version 2.0, with nesting; after the K40 milestone)
+## Milestone: GRBL lasers (version 2.0, with nesting: released as 2.0.0 on 2026-11-30)
 
 Start only when everything on the K40 works and is confirmed on the machine
 (the K40 milestone: the remaining K40 Whisperer features above and the
@@ -393,9 +393,10 @@ only if users need different settings per design.
   configuration are ready; paid fallback: Certum Open Source Code Signing).
 - [ ] macOS: signing and notarization (needs a paid Apple Developer account), so it opens without
   "Open Anyway".
-- [ ] Debian `.deb` that uses the system's Python libraries (a few MB) with the
-  udev rule, menu entry and icon, in an own signed APT repository on GitHub
-  Pages (`https://cyryllo.github.io/Kerfly/apt`), modelled on LamaDeck's.
+- [x] Debian `.deb` (2.0.0): the PyInstaller program as the AppImage (PySide6 is not
+  packaged in Debian 12 / Ubuntu 22.04, so the system's Python libraries cannot be used)
+  with the udev rule, menu entry and icons, published in the shared APT repository
+  `https://deb.cyryllo.pl` (decided 2026-11-30 - no own repository on GitHub Pages).
 - [x] Linux (AppImage too): Laser → Allow USB access for the laser… installs the udev rule
   through `pkexec`; offered by itself when connecting fails for want of permission.
 

@@ -3,12 +3,14 @@
 Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
 [CHANGELOG.md](CHANGELOG.md) (po angielsku).
 
-## 2.0.0 (w przygotowaniu)
+## 2.0.0 (2026-11-30)
 
 Oprócz K40 lasery z płytą GRBL: zapis G-code dla dowolnego programu
 wysyłającego albo sterowanie laserem prosto z Kerfly przez port szeregowy, z
 prędkościami w mm/min. Układanie części na stole, łączenie luźnych linii w
-polilinie. Rozwijana na gałęzi `2.0`, z poprawkami wydań 1.x.
+polilinie. Narzędzia ustawiane w oknach z podglądem, jak w Vintyl. Także
+jako paczka `.deb` dla Debiana, Ubuntu i Minta, w repozytorium APT
+https://deb.cyryllo.pl.
 
 Nowy wygląd: przejrzystsza wstążka, pasek opcji w dwóch wierszach przez całe
 okno, płaski panel po lewej, okna z nazwaną czynnością, symulacja w osobnym
@@ -28,7 +30,7 @@ oknie.
   prostokąty, z odstępem, obracane o 90°, gdy tak lepiej się mieszczą (można
   wyłączyć); co się nie zmieści, trafia na kolejne arkusze, każdy jako grupa
   na liście elementów, arkusze od 2. odhaczone. Generatory pudełek używają
-  tego samego układania. **Metoda: Obrysy** (beta) układa prawdziwe obrysy
+  tego samego układania. **Metoda: Obrysy** układa prawdziwe obrysy
   części zamiast ich prostokątów, biblioteką sparrow: części trafiają we wnęki
   innych i w wycięte w nich otwory (otwór robią tylko linie cięcia), szukając
   przez zadany czas (dla każdego arkusza, w okienku z Anuluj).
@@ -66,6 +68,13 @@ oknie.
   test użytkownika 2026-11-21); przejazdy do ustawionej długości jadą z
   prędkością cięcia przy wyłączonym laserze. 0 (domyślnie): dane dla lasera
   jak dotąd.
+
+- **Paczka .deb** dla Debiana 12, Ubuntu 22.04, Minta 21 i nowszych
+  (64-bit), w repozytorium APT https://deb.cyryllo.pl (kolejne wersje
+  przychodzą z aktualizacją systemu; INSTALL_pl.md): Kerfly w /opt/kerfly z
+  poleceniem `kerfly`, wpisem w menu, ikonami, typem pliku `.kerfly` i regułą
+  USB dla K40 (Laser → Zezwól na dostęp do USB lasera… nie jest wtedy
+  potrzebne ani pokazywane).
 
 ### Zmienione
 
@@ -123,7 +132,7 @@ oknie.
   szare, wypalone na czerwono): Odtwórz, czas, tempo, Następna warstwa,
   wypalana warstwa; startuje z tempem 5× (dłuższe zadanie szybciej). Otwarta podczas zmian projektu przelicza zadanie i zostaje
   w tym samym miejscu; Nowy i Otwórz ją zamykają.
-- **Okna narzędzi** (wybór użytkownika, jak w programie Vintyl):
+- **Okna narzędzi** (jak w programie Vintyl):
   Wypełnienie, Zawias giętki, Odsunięcie, Tekst i Tekst na ścieżce ustawia się
   w oknie z podglądem kształtu, który pokazuje każdą zmianę, rodzajami jako
   kafelki z obrazkami (19 wzorów wypełnienia, 3 rodzaje nacięć zawiasu,
@@ -132,7 +141,8 @@ oknie.
   na stole nic się nie zmienia przed kliknięciem czynności (jeden krok
   cofania). Narzędzie otwiera okno po kliknięciu kształtu albo od razu dla
   zaznaczonych kształtów; Tekst po kliknięciu stołu; dwuklik na tekście
-  otwiera je znowu. Pasek opcji zostaje do szybkich rzeczy (pozycja,
+  albo na kształcie z zawiasem lub wypełnieniem otwiera jego okno znowu.
+  Pasek opcji zostaje do szybkich rzeczy (pozycja,
   rozmiar, obrót, warstwa, narożniki, mostki) i ma przyciski do okien
   pokazanego kształtu.
 - **Pasek opcji nigdy nie przewija się w bok**: w wąskim oknie jego pola
@@ -152,38 +162,9 @@ oknie.
   problem go wysyła).
 - **„Poza polem roboczym” dla obróconego kształtu**: kształt obrócony o kąt
   inny niż wielokrotność 90° był „poza stołem”, gdy wystawał prostokąt wokół
-  niego, choć same linie były na stole; teraz liczą się linie, a zadanie
+  niego, choć same linie były na stole (i był rysowany na czerwono); teraz
+  liczą się linie, a zadanie
   zaczyna się w ich rogu.
-- **Wspólna baza materiałów**: laser, który zaczyna korzystać z bazy innego,
-  dopisuje do niej swoje materiały (wyglądało, że znikały: wspólna baza
-  pokazywała same przykłady, gdy jej laser nie miał jeszcze własnego pliku);
-  nazwy, które wspólna baza już ma, zostają bez zmian, a własny plik lasera
-  zostaje na wypadek wyłączenia współdzielenia.
-- **Ułóż na stole: okienko postępu** ucinało napis z lewej („…kam
-  ciasnego układu”) przy niektórych czcionkach systemu: jest teraz tak
-  szerokie jak jego najdłuższy napis.
-- **Dwuklik na kształcie z zawiasem giętkim albo wypełnieniem** otwiera
-  znowu okno Zawias giętki albo Wypełnienie (otwierał węzły; są dalej pod
-  Edytuj węzły).
-- **Zmiana rozmiaru kształtu z zawiasem giętkim albo wypełnieniem**
-  (uchwyty, Szer. / Wys. na pasku) rozciągała razem z nim nacięcia
-  albo wzór (rzędy zawiasu daleko od siebie). Teraz kształt dostaje nowy
-  rozmiar, a zawias albo wzór jest robiony od nowa, z własnymi długościami i
-  odstępami.
-- **Ctrl+Z w trakcie rysowania piórem albo łamaną** cofało krok sprzed
-  rysowania (znikał wcześniej narysowany kształt), a potem nie dało się już
-  nic narysować (niedokończona linia, skasowana z odświeżonym stołem, psuła
-  każdy ruch myszy i zmianę narzędzia). Teraz Ctrl+Z cofa ostatni węzeł, jak
-  Backspace, a odświeżenie stołu w trakcie rysowania nie psuje narzędzi.
-- **Okno Tekst na ścieżce**: podgląd rysował ścieżkę o wysokość tekstu
-  obok tekstu (na stole było dobrze).
-- **Obrócony kształt na czerwono** na stole, gdy prostokąt wokół niego
-  wystawał, choć jego linie były na stole (sprawdzenie zadania już liczyło
-  linie).
-- **Prędkość bazowania GRBL** usunięta z ustawień lasera: płyta zostaje przy
-  swojej (`$25`); Kerfly nie zapisuje jej już przy łączeniu (Beta 2 i 3
-  zapisywały ją, gdy była ustawiona: sprawdź `$25` w LaserGRBL, jeśli płyta
-  bazuje teraz z inną prędkością niż wcześniej).
 - **Zawias giętki** (narzędzie, karta testowa, okrągłe pudełko): sklejka się
   nie wyginała, bo wzdłuż obrysu biegł pełny brzeg. Teraz krótkie nacięcia
   dochodzą do obrysu na końcach co drugiego rzędu, długie mają mostek na obu
@@ -194,13 +175,9 @@ oknie.
   cięty pierwszy (kółko narysowane po kwadracie, w którym leży, zgrupowane
   czy nie, było cięte po kwadracie, który mógł wcześniej wypaść); poza tym
   zostaje kolejność z listy elementów.
-- **Ułóż na stole po obrysach** rozrzucał części wzdłuż lewej krawędzi stołu
-  (2.0.0b2): części arkusza są teraz układane drugi raz w poprzek, razem w
-  jego lewym górnym rogu.
 - **Uruchamianie ze źródeł** (`start_kerfly.sh`, `start_kerfly.bat`):
   dodatkowe biblioteki dodane w aktualizacji też są instalowane przy
-  następnym starcie (kto uruchamiał 2.0.0b1 ze źródeł, nie miał spyrrow i
-  Ułóż po obrysach był wyszarzony).
+  następnym starcie.
 
 ## 1.8.1 (2026-11-21)
 
