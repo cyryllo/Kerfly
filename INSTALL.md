@@ -119,9 +119,12 @@ mean that the laser is not connected.
 
 Keep a hand on the laser's power switch.
 
-1. **Settings → Lasers…**: set your laser's board and bed size, **Save**; the units are in
+1. **Settings → Lasers…**: set the machine (K40 or GRBL board), for a K40 its
+   board (for example LASER-M2 or M3), for GRBL its serial port, the bed size
+   and the **home corner** (a picture of the bed: the corner the head goes to
+   when homing, usually the upper left), then **Save**; the units are in
    Settings → Settings… → View.
-2. **Laser** tab → **Connect** (plug icon). The head homes to the upper-left
+2. **Laser** tab → **Connect** (plug icon). The head homes to the home
    corner.
 3. Jog the head with the arrows and check the directions.
 4. Draw a 20 × 20 mm rectangle and run **Trace boundary** with the laser off.

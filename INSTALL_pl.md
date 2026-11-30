@@ -122,10 +122,13 @@ opcjonalnych albo niepodłączonego lasera.
 
 Trzymaj rękę przy wyłączniku lasera.
 
-1. **Ustawienia → Maszyna**: wybierz swoją płytę (np. LASER-M2 albo M3),
-   wymiary stołu i jednostki.
-2. Zakładka **Laser → Połącz** (ikona wtyczki). Głowica zjedzie do pozycji
-   bazowej (lewy górny róg).
+1. **Ustawienia → Lasery…**: ustaw maszynę (K40 albo płyta GRBL), dla K40
+   jej płytę (np. LASER-M2 albo M3), dla GRBL port szeregowy, wymiary stołu i
+   **róg bazowania** (obrazek stołu: róg, do którego głowica jedzie przy
+   bazowaniu, zwykle lewy górny), potem **Zapisz**. Jednostki są w
+   Ustawienia → Ustawienia… → Widok.
+2. Zakładka **Laser → Połącz** (ikona wtyczki). Głowica zjedzie do rogu
+   bazowania.
 3. Przesuń głowicę strzałkami i sprawdź, czy kierunki się zgadzają.
 4. Narysuj prostokąt 20 × 20 mm i uruchom **Objazd konturu** przy wyłączonym
    laserze.
