@@ -80,7 +80,7 @@ obsługi](https://cyryllo.github.io/Kerfly/pl/guide.html).
 - **Pliki.** SVG, DXF, G-code i obrazy (PNG, JPG, BMP, TIFF, GIF, WebP) do
   graweru rastrowego. Projekt (`.kerfly`) trzyma układ, warstwy, kształty i
   kopie plików źródłowych w jednym pliku.
-- **Lasery K40 i GRBL.** K40 przez USB jak w K40 Whisperer, laser z płytą
+- **Lasery K40 i GRBL.** K40 przez USB, laser z płytą
   GRBL przez port szeregowy (prędkości w mm/min, moc dla każdej warstwy,
   nadmuch powietrza) albo G-code zapisany dla dowolnego programu
   wysyłającego (LaserGRBL…). Każdy laser ma własne ustawienia, własną bazę

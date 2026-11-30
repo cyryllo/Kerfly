@@ -76,7 +76,7 @@ the [user guide](https://cyryllo.github.io/Kerfly/guide.html).
 - **Files.** SVG, DXF, G-code, and pictures (PNG, JPG, BMP, TIFF, GIF, WebP)
   for raster engraving. A project (`.kerfly`) keeps the layout, layers,
   shapes and copies of the source files in one file.
-- **K40 and GRBL lasers.** A K40 over USB as in K40 Whisperer, or a laser
+- **K40 and GRBL lasers.** A K40 over USB, or a laser
   with a GRBL board over its serial port (speeds in mm/min, a power for each
   layer, air assist), or G-code saved for any sender (LaserGRBL, ...). Each
   laser has its own settings, its own material library and its home corner

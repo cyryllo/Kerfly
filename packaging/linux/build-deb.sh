@@ -101,7 +101,7 @@ Description: control software for K40 and GRBL laser cutters
  GRBL board: draw a design or open an SVG, DXF, G-code or picture, lay it out
  on the bed (also nested by the parts' outlines), set each layer's speed and
  power and engrave or cut it straight from the window. Generators for boxes,
- living hinges, fills, text on a path and more. A fork of K40 Whisperer.
+ living hinges, fills, text on a path and more.
 EOF
 
 mkdir -p dist
