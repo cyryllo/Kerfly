@@ -4168,6 +4168,8 @@ msgid ""
 "The rule for the laser's USB port came with the Kerfly package. Unplug "
 "the laser's USB cable, plug it in again, then connect."
 msgstr ""
+"Reguła dla portu USB lasera jest w paczce Kerfly. Odłącz kabel USB "
+"lasera, podłącz go ponownie, potem połącz się z laserem."
 
 msgid ""
 "The rule for the laser's USB port is already installed. If Kerfly still "
