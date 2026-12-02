@@ -84,7 +84,7 @@ def _num_text(v):
 
 
 # the smallest window (a 1366 x 768 laptop screen still fits it)
-MIN_WIDTH, MIN_HEIGHT = 1024, 680
+MIN_WIDTH, MIN_HEIGHT = 1280, 720      # HD: a smaller window makes no sense for laying out (the user)
 
 
 class MainWindow(QMainWindow):

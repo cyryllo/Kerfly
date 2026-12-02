@@ -3,6 +3,14 @@
 Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
 [CHANGELOG.md](CHANGELOG.md) (po angielsku).
 
+## 2.1.2 (w przygotowaniu)
+
+### Zmienione
+
+- **Najmniejsze okno to HD (1280 × 720)**, większe, gdy lewy panel
+  potrzebuje więcej wysokości (najwyżej ekran): mniejsze nie ma sensu przy
+  układaniu projektów.
+
 ## 2.1.1 (2026-12-02)
 
 ### Zmienione

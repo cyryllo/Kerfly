@@ -7,6 +7,13 @@ Version numbers:
   10 when a new module is added);
 - the **third number** goes up for releases that only fix bugs.
 
+## 2.1.2 (unreleased)
+
+### Changed
+
+- **The smallest window is HD (1280 x 720)**, larger when the left panel needs
+  more height (at most the screen): smaller makes no sense for laying out.
+
 ## 2.1.1 (2026-12-02)
 
 ### Changed
