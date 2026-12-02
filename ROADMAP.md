@@ -114,6 +114,8 @@ untick the others, Start, change the plate, again.
   sheet that was stopped can be cut again from the list.
 - [ ] Works for a K40 and a GRBL laser alike (with the programs before and after a job, the report at the end of
   the batch).
+- [ ] Perhaps also **a batch of ready files**: several EGV files (a K40's) or G-code files (a GRBL laser's)
+  chosen at once, sent one after another the same way, with the plate change and Continue between them.
 
 ## New versions
 
