@@ -7,6 +7,27 @@ Version numbers:
   10 when a new module is added);
 - the **third number** goes up for releases that only fix bugs.
 
+## 2.1.0 (unreleased)
+
+### Changed
+
+- **The left panel has no tabs** (docs/ui-mockups/PanelCombined): the
+  elements, the layers and the laser's controls are in sight together, so
+  moving the head no longer means switching between Design and Laser. One
+  column: **Elements** (the list in a frame as tall as its rows, scrolling
+  inside it when there are many), **Layers** (the material and the library
+  in the section's header; the column headers fixed on a grey strip, the
+  rows growing up to 4 and then scrolling inside the frame; Passes with
+  arrows, Speed and Kerf typed in), and **Laser** pinned at the bottom: its
+  header says whether the laser is connected and where the head is; on the
+  left connect, the laser list and its settings, Home, Unlock motors and
+  Design follows the head, the **Step** (its arrows change it by 1 mm) and
+  **Go to** X / Y; on the right the jog pad. Trace, Start, Pause and Stop
+  under it as before. Each section folds to its header with the arrow in
+  front of its title, remembered between sessions. On a short window the
+  element list gives way first, then the layers' rows; the Laser section and
+  the job's buttons always stay whole.
+
 ## 2.0.0 (2026-11-30)
 
 Lasers with a GRBL board besides the K40: G-code saved for any

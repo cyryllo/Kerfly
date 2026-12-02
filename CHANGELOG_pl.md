@@ -3,6 +3,27 @@
 Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
 [CHANGELOG.md](CHANGELOG.md) (po angielsku).
 
+## 2.1.0 (w przygotowaniu)
+
+### Zmienione
+
+- **Lewy panel bez zakładek** (docs/ui-mockups/PanelCombined): elementy,
+  warstwy i sterowanie laserem widać naraz, więc przesuwanie głowicy nie
+  wymaga już przełączania między Projektem a Laserem. Jedna kolumna:
+  **Elementy** (lista w ramce tak wysokiej jak jej wiersze, przewijana w
+  środku, gdy jest ich dużo), **Warstwy** (materiał i biblioteka w nagłówku
+  sekcji; nagłówki kolumn nieruchome na szarym pasku, wiersze rosną do 4, a
+  potem przewijają się w ramce; Przejścia ze strzałkami, Prędkość i Kerf
+  wpisywane) i **Laser** przypięty na dole: w nagłówku stan połączenia i
+  pozycja głowicy; po lewej połączenie, lista laserów i ich ustawienia,
+  Bazuj, Odblokuj silniki i Projekt podąża za głowicą, **Krok** (jego
+  strzałki zmieniają go o 1 mm) i **Idź do** X / Y; po prawej strzałki ruchu
+  głowicy. Pod nim jak dotąd Obrys, Start, Pauza i Stop. Każdą sekcję zwija
+  się do nagłówka strzałką przed jej nazwą, a stan jest pamiętany między
+  uruchomieniami. W niskim oknie najpierw kurczy się lista elementów, potem
+  wiersze warstw; sekcja Laser i przyciski zadania zawsze są widoczne w
+  całości.
+
 ## 2.0.0 (2026-11-30)
 
 Oprócz K40 lasery z płytą GRBL: zapis G-code dla dowolnego programu

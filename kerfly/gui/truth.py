@@ -204,8 +204,12 @@ def check_element_list(w):
     lst = w.element_list
     if lst.count() != len(w.elements):
         return ["element list: %d rows for %d elements" % (lst.count(), len(w.elements))]
-    if w.element_list_box.isHidden() == bool(w.elements):
+    # (a folded Elements section shows neither the list nor the empty state)
+    folded = getattr(w, "_folded", {}).get("elements", False)
+    if not folded and w.element_list_box.isHidden() == bool(w.elements):
         problems.append("element list: %s with %d elements" % ("hidden" if w.elements else "shown", len(w.elements)))
+    if folded and not (w.element_list_box.isHidden() and w.empty_state.isHidden()):
+        problems.append("element list: shown in a folded section")
     chosen = {id(e) for e in chosen_elements(w)}
     from PySide6.QtCore import Qt
     for row, e in enumerate(w.elements):

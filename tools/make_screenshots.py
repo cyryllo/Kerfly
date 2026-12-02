@@ -91,16 +91,14 @@ def take(lang):
     w.grab().save(os.path.join(DOCS, "screenshot.png" if lang == "en" else "screenshot_%s.png" % lang))
     w.findChild(QToolBar, "main_toolbar").grab().save(os.path.join(out, "toolbar.png"))
     w.top_bar.grab().save(os.path.join(out, "options.png"))
-    w.tabs.setCurrentIndex(0)
     settle(5)
-    w.tabs.grab().save(os.path.join(out, "design.png"))
+    # the left panel without tabs: all of it (elements, layers, the laser, the job's buttons), its layers and
+    # its Laser section
+    w.job_dock.widget().grab().save(os.path.join(out, "design.png"))
     w.layers_panel.parentWidget().grab().save(os.path.join(out, "layers.png"))
-    w.tabs.setCurrentIndex(1)
-    settle(5)
-    w.tabs.grab().save(os.path.join(out, "laser.png"))
+    w.laser_section.grab().save(os.path.join(out, "laser.png"))
     strip = w.findChild(QToolBar, "tool_strip")
     strip.grab().save(os.path.join(out, "tools.png"))
-    w.tabs.setCurrentIndex(0)
     # safety: an element sticking out of the bed is red, Start and Trace are locked
     w.preview.select_element([])
     w.elements[3].x += 95 / 25.4
@@ -308,12 +306,14 @@ def take(lang):
     for i in range(1, lst.topLevelItem(0).childCount()):
         lst.topLevelItem(0).child(i).setExpanded(False)           # sheet 1 open, the others closed
     st.preview.select_element([])
-    st.tabs.setCurrentIndex(0)
     st.show()
     lst.scrollToTop()
     lst.doItemsLayout()
     settle(10)
-    st.tabs.grab().save(os.path.join(out, "groups.png"))
+    from PySide6.QtCore import QRect as _QRect
+    box = st.element_list_box                                  # the Elements section: its header and the tree
+    st.left_panel.grab(_QRect(0, 0, st.left_panel.width(), box.geometry().bottom() + 1)).save(
+        os.path.join(out, "groups.png"))
     st._dirty = False
     st.close()
     print("screenshots (%s) written" % lang)

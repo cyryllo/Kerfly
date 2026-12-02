@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-11-30 22:57+0100\n"
+"POT-Creation-Date: 2026-12-02 18:20+0100\n"
 "PO-Revision-Date: 2026-11-03 21:00+0000\n"
 "Last-Translator: Kerfly contributors\n"
 "Language: pl\n"
@@ -987,9 +987,6 @@ msgstr "Głębokość"
 msgid "Depth of the box (front to back)"
 msgstr "Głębokość pudełka (od przodu do tyłu)"
 
-msgid "Design"
-msgstr "Projekt"
-
 msgid "Design &follows the head"
 msgstr "Projekt &podąża za głowicą"
 
@@ -1008,9 +1005,6 @@ msgid ""
 msgstr ""
 "Dokładność: jak daleko obrys może odejść od krawędzi pikseli (mniej: "
 "więcej węzłów, bliżej obrazka)"
-
-msgid "Device"
-msgstr "Urządzenie"
 
 #, python-format
 msgid "Diagnostic report saved: %s"
@@ -1358,6 +1352,12 @@ msgstr "Odbij zaznaczone elementy lewo–prawo"
 msgid "Flip the selected elements top to bottom"
 msgstr "Odbij zaznaczone elementy góra–dół"
 
+msgid "Fold or unfold this section"
+msgstr "Zwiń albo rozwiń tę sekcję"
+
+msgid "Fold this section"
+msgstr "Zwiń tę sekcję"
+
 msgid "Font"
 msgstr "Czcionka"
 
@@ -1489,9 +1489,6 @@ msgstr "Generowanie danych dla lasera…"
 msgctxt "toolbar"
 msgid "Generators"
 msgstr "Generatory"
-
-msgid "Go"
-msgstr "Idź"
 
 msgid "Go to"
 msgstr "Idź do"
@@ -4017,9 +4014,6 @@ msgstr "Laser nie odpowiada (prób: %s). Naciśnij Stop, aby przestać próbowa�
 msgid "The laser did something wrong"
 msgstr "Laser zrobił coś źle"
 
-msgid "The laser in use"
-msgstr "Laser w użyciu"
-
 msgid ""
 "The laser in use: choosing another one puts its settings (board, bed, "
 "power, rotary, ...) into the window"
@@ -4408,6 +4402,9 @@ msgstr "Podkreślenie (Ctrl+U)"
 msgctxt "toolbar"
 msgid "Undo"
 msgstr "Cofnij"
+
+msgid "Unfold this section"
+msgstr "Rozwiń tę sekcję"
 
 msgid "Unfreeze complete"
 msgstr "Laser odmrożony"
@@ -5609,4 +5606,16 @@ msgstr ""
 #~ "Cofnij wszystkie zmiany zrobione na tym"
 #~ " pasku od chwili, gdy pokazał ten "
 #~ "kształt albo narzędzie"
+
+#~ msgid "Design"
+#~ msgstr "Projekt"
+
+#~ msgid "Device"
+#~ msgstr "Urządzenie"
+
+#~ msgid "Go"
+#~ msgstr "Idź"
+
+#~ msgid "The laser in use"
+#~ msgstr "Laser w użyciu"
 

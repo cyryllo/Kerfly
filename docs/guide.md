@@ -61,7 +61,7 @@ version 2.0.
    size**, then **Save**. The **units** (mm or inches) are in **Settings →
    Settings… → View**.
 4. Switch the laser on, connect the USB cable and press the **plug** button
-   (Connect, Ctrl+I) on the **Laser** tab. By default Kerfly then homes the
+   (Connect, Ctrl+I) in the **Laser** section of the left panel. By default Kerfly then homes the
    head (moves it to the upper left corner).
 
 Kerfly keeps its settings in `k40_whisperer.txt` in your home folder.
@@ -96,10 +96,15 @@ saving.
 
   ![Options bar with a text selected](img/en/options.png)
 
-- **Left panel**: the **Design** tab lists the **Elements** (with their number
-  and size; red when the design sticks out of the bed) and the **Layers**; the
-  **Laser** tab has the laser in use and moves the head. At the bottom, on both
-  tabs, the job's buttons: **Trace**, **Start**, **Pause** and **Stop**.
+- **Left panel**, one column without tabs, so everything is in sight at once:
+  the **Elements** (with their number and size; red when the design sticks
+  out of the bed), the **Layers**, and at the bottom the **Laser** section (the
+  laser in use, moving the head) and the job's buttons: **Trace**, **Start**,
+  **Pause** and **Stop**. The element list and the layers' rows each scroll
+  in their own frame when there are many; the Laser section and the job's
+  buttons never move. The arrow in front of each section's title folds it to
+  its header (the Laser header still shows the connection and where the head
+  is); Kerfly remembers what you folded.
 - **Status bar** (bottom): messages, where the mouse pointer is on the bed
   (from home, like the X and Y fields), the bed's size, the zoom (100 %: the
   whole bed) and whether the laser is connected.
@@ -124,11 +129,13 @@ select all, fit, grid.
 
 ## 3. Moving the laser head
 
-![Laser tab](img/en/laser.png)
+![The Laser section](img/en/laser.png)
 
-The **Laser** tab has the **Device** (the laser in use, whether it is
-connected, the machine's buttons) and the **Head movement** (the jog pad, the
-step, go to X / Y). At its top, the list of **your lasers**: with two lasers (for example
+The **Laser** section, at the bottom of the left panel, says in its header
+whether the laser is connected and where the head is. Under it, on the left,
+the connect button, the list of **your lasers** and their settings; Home,
+Unlock motors and Design follows the head with the **Step** of the arrows;
+**Go to** X / Y; on the right the jog pad. The list of **your lasers**: with two lasers (for example
 a laptop taken from one to the other), choose the one you work with, and its
 settings (board, bed size, home corner, scale, power, rotary, trace, programs
 before and after a job) go into the window. The cog next to the list (or
@@ -149,13 +156,13 @@ restart.
 
 | Button | What it does |
 |---|---|
-| Plug (left of the arrows) | **Connect** to the laser (Ctrl+I); the plug and the dot under the laser list turn green |
+| Plug (left of the laser list) | **Connect** to the laser (Ctrl+I); the dot in the Laser header turns green |
 | House | **Home**: move the head to the home corner |
 | Open lock | **Unlock motors**: release them so the head can be moved by hand |
 | Crosshair with a chain link | **Design follows the head** (Ctrl+Alt+H, pressed when on), see below |
-| Arrows | Move the head by one **Step** (the field under the pad). **Ctrl+arrow keys** do the same from the keyboard |
+| Arrows | Move the head by one **Step** (the field left of the pad; its own arrows change it by 1 mm, or type any value). **Ctrl+arrow keys** do the same from the keyboard |
 | Dotted corners and centre | Move the head to that corner or the centre of the design, to see where it will be cut. The design does not move. Ctrl+7, Ctrl+9, Ctrl+5, Ctrl+1, Ctrl+3 |
-| Go to X / Y, **Go** | Home, then move the head to that position (distance from the home corner; Ctrl+Alt+G) |
+| Go to X / Y, the arrow button | Home, then move the head to that position (distance from the home corner; Ctrl+Alt+G) |
 
 The plain arrow keys (without Ctrl) move the **selected element** on the bed,
 not the head.
@@ -303,7 +310,7 @@ always run in the order raster engraving, outline engraving, cutting.) Inner
 shapes are always cut before the outer ones, so a part does not fall out
 before its holes are cut: inside one element, and also when a shape lies
 inside another element's cut (a circle drawn after the square it sits in). The arrow buttons beside the
-element list (Design tab) move the selected elements: **Move up (earlier)**
+element list move the selected elements: **Move up (earlier)**
 and **Move down (later)** one place (PgUp, PgDown while the bed view has the
 focus), **To the start** and **To the end** to the top or the bottom of the
 list (Ctrl+PgUp, Ctrl+PgDown).
@@ -402,7 +409,7 @@ the sheet bends depends on the material.
 bridges that hold the part in the sheet: set their number (**Bridges**) and
 **Bridge width** in the options bar.
 
-**Element list.** The **Elements** of the **Design** tab list all elements with the colours of
+**Element list.** The **Elements** section of the left panel lists all elements with the colours of
 their layers. Click a row to select it on the bed (Ctrl / Shift: several);
 untick it to leave it out of the job. An opened file is listed with its
 folder (**Customer A › design.svg**), so files of the same name from different
@@ -410,7 +417,7 @@ folders can be told apart, and the bottom bar shows the folders and file of
 the design under the mouse pointer (or of the selected one); the whole path
 is in its tooltip. Saved projects keep where each file came from.
 
-![Design tab](img/en/design.png)
+![The left panel: elements, layers, the laser and the job's buttons](img/en/design.png)
 
 **Generators.** The **Generators** button of the ribbon (and the
 **Generators** menu), in three parts (boxes, parts, tests and calibration),
@@ -555,9 +562,9 @@ out of the job.
 4. **Start** (F9) runs all ticked layers. **Pause** stops the laser for a
    moment and the same button resumes it. **Stop** (Esc) ends the job
    immediately; then press **Home** before the next job. These buttons stay
-   at the bottom of the left panel, also when it scrolls on a small screen.
+   at the bottom of the left panel, also on a small screen.
    The mouse wheel changes a number field or a list only after you click
-   into it, so scrolling the panel cannot change a speed by accident.
+   into it, so scrolling a list cannot change a speed by accident.
    To run one kind of work at a time (for example engrave first, check it,
    then cut), switch on **Engrave, Outline and Cut buttons next to Start** in
    Settings → View: **Engrave only**, **Outline only** and **Cut only** run all
@@ -571,7 +578,7 @@ on the bed during the whole job and the trace. If it would leave the bed by
 more than 1 mm, nothing is sent and the status bar says which edge and by how
 much.
 
-**Test fire** (M3 boards, Laser tab): fires the laser briefly with the power
+**Test fire** (M3 boards, under the Laser section): fires the laser briefly with the power
 and time set next to the button.
 
 **EGV files.** **File → Save EGV file…** writes the job to a file (not with
@@ -722,7 +729,7 @@ Common problems:
 
 | Problem | What to do |
 |---|---|
-| "Laser is not initialized" | Press the plug button on the Laser tab (Ctrl+I). On Linux choose **Laser → Allow USB access for the laser…** (with the .deb the rule is there: unplug the laser and plug it in again); on Windows check the libusb driver |
+| "Laser is not initialized" | Press the plug button in the Laser section (Ctrl+I). On Linux choose **Laser → Allow USB access for the laser…** (with the .deb the rule is there: unplug the laser and plug it in again); on Windows check the libusb driver |
 | The head is not where the program shows it | Press Home. This happens after Unlock rail, after moving the head by hand and after Stop |
 | An element is drawn red, Start does not work | The element sticks out of the bed: move it back |
 | SVG text is missing or not cut | Install Inkscape: it turns SVG text into paths |

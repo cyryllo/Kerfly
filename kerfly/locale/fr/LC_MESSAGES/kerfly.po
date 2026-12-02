@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-11-30 22:57+0100\n"
+"POT-Creation-Date: 2026-12-02 18:20+0100\n"
 "PO-Revision-Date: 2026-11-03 21:00+0000\n"
 "Last-Translator: Kerfly contributors\n"
 "Language: fr\n"
@@ -998,9 +998,6 @@ msgstr "Profondeur"
 msgid "Depth of the box (front to back)"
 msgstr "Profondeur de la boîte (de l'avant à l'arrière)"
 
-msgid "Design"
-msgstr "Dessin"
-
 msgid "Design &follows the head"
 msgstr "Le dessin &suit la tête"
 
@@ -1019,9 +1016,6 @@ msgid ""
 msgstr ""
 "Détail : de combien le contour peut s'écarter des bords des pixels (moins"
 " : plus de nœuds, plus proche de l'image)"
-
-msgid "Device"
-msgstr "Appareil"
 
 #, python-format
 msgid "Diagnostic report saved: %s"
@@ -1377,6 +1371,12 @@ msgstr "Retourner les éléments sélectionnés de gauche à droite"
 msgid "Flip the selected elements top to bottom"
 msgstr "Retourner les éléments sélectionnés de haut en bas"
 
+msgid "Fold or unfold this section"
+msgstr "Replier ou déplier cette section"
+
+msgid "Fold this section"
+msgstr "Replier cette section"
+
 msgid "Font"
 msgstr "Police"
 
@@ -1510,9 +1510,6 @@ msgstr "Génération des données laser…"
 msgctxt "toolbar"
 msgid "Generators"
 msgstr "Générateurs"
-
-msgid "Go"
-msgstr "Aller"
 
 msgid "Go to"
 msgstr "Aller à"
@@ -4086,9 +4083,6 @@ msgstr "Le laser ne répond pas (%s tentatives). Appuyez sur Arrêt pour abandon
 msgid "The laser did something wrong"
 msgstr "Le laser a fait quelque chose de travers"
 
-msgid "The laser in use"
-msgstr "Le laser utilisé"
-
 msgid ""
 "The laser in use: choosing another one puts its settings (board, bed, "
 "power, rotary, ...) into the window"
@@ -4485,6 +4479,9 @@ msgstr "Souligné (Ctrl+U)"
 msgctxt "toolbar"
 msgid "Undo"
 msgstr "Annuler"
+
+msgid "Unfold this section"
+msgstr "Déplier cette section"
 
 msgid "Unfreeze complete"
 msgstr "Laser débloqué"
@@ -5714,4 +5711,16 @@ msgstr ""
 #~ "Annuler toutes les modifications faites "
 #~ "dans cette barre depuis qu'elle montre"
 #~ " cette forme ou cet outil"
+
+#~ msgid "Design"
+#~ msgstr "Dessin"
+
+#~ msgid "Device"
+#~ msgstr "Appareil"
+
+#~ msgid "Go"
+#~ msgstr "Aller"
+
+#~ msgid "The laser in use"
+#~ msgstr "Le laser utilisé"
 

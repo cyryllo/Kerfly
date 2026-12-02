@@ -53,6 +53,10 @@ from PySide6.QtWidgets import (QAbstractButton, QApplication, QColorDialog, QCom
 from dataclasses import replace  # noqa: E402
 
 from kerfly.core import config  # noqa: E402
+from kerfly.core import udev as _udev_env  # noqa: E402
+# the session clicks through what a user of the AppImage or the installer sees: Laser → Allow USB access is
+# there even when this computer has Kerfly's .deb installed (which brings the rule; tests/test_gui.py checks it)
+_udev_env.from_package = lambda path=None: False
 from kerfly.core.layers import layer_of  # noqa: E402
 from kerfly.gui import truth  # noqa: E402
 from kerfly.gui.main_window import MainWindow  # noqa: E402
@@ -388,9 +392,12 @@ class Session:
             combo.hidePopup()
             raise RuntimeError("the list stayed open after the click (%s)" % detail)
 
-    def tab(self, index):
-        bar = self.w.tabs.tabBar()
-        QTest.mouseClick(bar, Qt.LeftButton, Qt.NoModifier, bar.tabRect(index).center())
+    def spin_arrow(self, spin, up):
+        """Click a number field's arrow (up or down), as a user does: the arrows are at its right end, one
+        over the other."""
+        self.touched.add(id(spin))
+        y = spin.height() // 4 if up else spin.height() * 3 // 4
+        QTest.mouseClick(spin, Qt.LeftButton, Qt.NoModifier, QPoint(spin.width() - 5, y))
         self.settle()
 
     def buttons_for(self, action):
@@ -644,11 +651,16 @@ def session(s):
     w = s.w
 
     # --- the laser: connect, jog, home ------------------------------------------------
-    s.step("Laser tab (click)", lambda: s.tab(1), change=False)
+    # the left panel has no tabs (docs/ui-mockups/PanelCombined): the Laser section folds to its header, which
+    # still says whether the laser is connected and where the head is
+    s.step("left panel: fold the Laser section (arrow)", lambda: s.click(w._fold_arrows["laser"]), change=False,
+           check=lambda: (not w.btn_connect.isVisible() and w.laser_label.isVisible() and w.head_label.isVisible(),
+                          "connect button shown %s" % w.btn_connect.isVisible()))
+    s.step("left panel: unfold the Laser section", lambda: s.click(w._fold_arrows["laser"]), change=False,
+           check=lambda: (w.btn_connect.isVisible(), "connect button hidden"))
     s.step("connect to the laser (plug button)", lambda: s.click(w.btn_connect), change=False,
            check=lambda: (w.laser.connected and s.fake is not None, "connected %s" % w.laser.connected))
     s.covered_widgets.add("connect")
-    s.step("Design tab (click)", lambda: s.tab(0), change=False)
 
     # --- draw with every tool ---------------------------------------------------------
     def tool(name):
@@ -1308,10 +1320,24 @@ def part_view_and_laser(s):
     s.step("View → Snap to objects (Ctrl+;)", lambda: s.trigger(w.act_snap_objects, via="key"), change=False)
     s.step("View → Snap to objects again", lambda: s.trigger(w.act_snap_objects, via="menu"), change=False)
     s.step("View → Fit to window", lambda: s.trigger(w.act_fit, via="menu"), change=False)
-    s.step("Laser tab", lambda: s.tab(1), change=False)
     s.step("Initialize laser (menu)", lambda: s.trigger(w.act_connect, via="menu"), change=False,
            check=lambda: (w.laser.connected, "not connected"))
     s.step("Home (button)", lambda: s.click(w.btn_home), change=False, check=lambda: (w.head == (0.0, 0.0), w.head))
+    # the Step field's arrows change the step by 1 mm (any value can still be typed in)
+    step_before = {}
+
+    def step_arrow(up):
+        def run():
+            step_before["v"] = w.jog_step.value()
+            s.spin_arrow(w.jog_step, up)
+        return run
+    s.step("Step field: its up arrow (1 mm more)", step_arrow(True), change=False,
+           check=lambda: (abs(w.jog_step.value() - step_before["v"] - 1.0) < 1e-9
+                          and abs(float(w.values["jog_step"]) - w.jog_step.value()) < 1e-9,
+                          (step_before.get("v"), w.jog_step.value(), w.values.get("jog_step"))))
+    s.step("Step field: its down arrow (1 mm less)", step_arrow(False), change=False,
+           check=lambda: (abs(step_before["v"] - w.jog_step.value() - 1.0) < 1e-9,
+                          (step_before.get("v"), w.jog_step.value())))
     from PySide6.QtWidgets import QPushButton
     for name in ("right", "down", "left", "up"):
         tip = tr_({"right": "Move the laser head right by one step", "down": "Move the laser head down by one step",
@@ -1691,7 +1717,6 @@ def part_view_and_laser(s):
                change=False, check=lambda: (bool(s.udev_installs), "the rule was not installed"))
     s.step("Laser → Release USB", lambda: s.trigger(w.act_release, via="menu"), change=False,
            check=lambda: (not w.laser.connected, "still connected"))
-    s.tab(0)
 
 
 def part_m3_board(s):
@@ -1705,7 +1730,6 @@ def part_m3_board(s):
     s.expect_dialog("settings: board", choose_m3)
     s.step("Settings → Lasers…: choose the LASER-M3 board, OK", lambda: s.trigger(w.act_profiles, via="menu"),
            change=False, undo=False, check=lambda: (w.power_per_stage(), "no power per layer"))
-    s.step("Laser tab", lambda: s.tab(1), change=False)
     s.step("connect again", lambda: s.click(w.btn_connect), change=False, check=lambda: (w.laser.connected, ""))
     from PySide6.QtWidgets import QDoubleSpinBox as _D
     from PySide6.QtWidgets import QAbstractSpinBox as _A
@@ -1752,7 +1776,6 @@ def part_m3_board(s):
            lambda: s.trigger(w.act_profiles, via="menu"), change=False, undo=False,
            check=lambda: (w.values.get("trace_w_laser") == "0", w.values.get("trace_w_laser")))
     s.step("jog step: type 2", lambda: s.type_number(w.jog_step, 2.0), change=False)
-    s.step("Design tab", lambda: s.tab(0), change=False)
     panel = w.layers_panel
     power = [row["power"] for row in panel.rows.values() if "power" in row]
     s.step("layers: type a power (M3)", lambda: s.type_number(power[0], 35), undo=False,
@@ -1790,7 +1813,6 @@ def part_grbl(s):
     s.step("Settings → Lasers… (the laser's settings): GRBL board (serial port), OK", lambda: s.trigger(w.act_profiles, via="menu"),
            change=False, undo=False, check=lambda: (w.is_grbl() and w.values["machine"] == "grbl",
                                                     "machine %s" % w.values.get("machine")))
-    s.step("Laser tab", lambda: s.tab(1), change=False)
     bed_h = config.bed_size_inches(w.values)[1]
     s.step("connect the GRBL laser (plug button): homes to the lower left corner",
            lambda: s.click(w.btn_connect), change=False,
@@ -1851,7 +1873,6 @@ def part_grbl(s):
            change=False, undo=False, check=lambda: (not w.is_grbl(), "machine %s" % w.values.get("machine")))
     s.step("connect the K40 again", lambda: s.click(w.btn_connect), change=False,
            check=lambda: (w.laser.connected and not w.is_grbl(), ""))
-    s.step("Design tab", lambda: s.tab(0), change=False)
 
 
 def part_generators(s):
@@ -2132,7 +2153,7 @@ def part_files_and_help(s):
     s.step("Help → Keyboard shortcuts (search F9, Close)", shortcuts_window, change=False,
            check=lambda: (any(k == "F9" for _sec, _c, k in shown.get("rows", [])) and len(shown.get("rows", [])) < 4
                           and shown.get("closed"), "rows %s, closed %s" % (shown.get("rows"), shown.get("closed"))))
-    # laser profiles: the Lasers button, New, a name typed in, Use; back with the list of the Laser tab; Delete
+    # laser profiles: the Lasers button, New, a name typed in, Use; back with the list of the Laser section; Delete
     from kerfly.gui.profiles_dialog import ProfilesDialog
     first_laser = w.profiles.current
     first_board = w.values.get("board_name")
@@ -2154,14 +2175,13 @@ def part_files_and_help(s):
     from PySide6.QtWidgets import QDialogButtonBox
 
     s.expect_dialog("lasers: New, name, Use", add_and_use)
-    s.step("Lasers (Laser tab) → New, type a name, Use: its settings in the window",
+    s.step("Lasers (Laser section) → New, type a name, Use: its settings in the window",
            lambda: s.trigger(w.act_profiles),
            change=False, undo=False,
            check=lambda: (w.profiles.current == "Laptop laser" and w.values.get("board_name") == "LASER-M2"
                           and w.profile_box.currentText() == "Laptop laser",
                           "%s, %s" % (w.profiles.current, w.values.get("board_name"))))
-    s.tab(1)
-    s.step("Laser tab: the laser list back to the first laser", lambda: s.pick(w.profile_box,
+    s.step("Laser section: the laser list back to the first laser", lambda: s.pick(w.profile_box,
                                                                                  index=w.profile_box.findText(first_laser)),
            change=False, undo=False,
            check=lambda: (w.profiles.current == first_laser and w.values.get("board_name") == first_board,
@@ -2181,10 +2201,9 @@ def part_files_and_help(s):
         s.click(dlg.buttons["delete"])
         s.click(dlg.findChild(QDialogButtonBox).button(QDialogButtonBox.Cancel))     # (a deletion is at once)
     s.expect_dialog("lasers: Delete", delete_laptop)
-    s.step("Laser tab: manage lasers → Delete the new one", lambda: s.click(w.btn_profiles), change=False,
+    s.step("Laser section: manage lasers → Delete the new one", lambda: s.click(w.btn_profiles), change=False,
            undo=False, check=lambda: ("Laptop laser" not in w.profiles.names() and w.profiles.current == first_laser,
                                       "%s" % w.profiles.names()))
-    s.tab(0)
 
     from kerfly.gui import desktop_entry
     if desktop_entry.applies():

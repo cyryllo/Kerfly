@@ -127,7 +127,7 @@ Trzymaj rękę przy wyłączniku lasera.
    **róg bazowania** (obrazek stołu: róg, do którego głowica jedzie przy
    bazowaniu, zwykle lewy górny), potem **Zapisz**. Jednostki są w
    Ustawienia → Ustawienia… → Widok.
-2. Zakładka **Laser → Połącz** (ikona wtyczki). Głowica zjedzie do rogu
+2. **Połącz** (ikona wtyczki) w sekcji **Laser** lewego panelu. Głowica zjedzie do rogu
    bazowania.
 3. Przesuń głowicę strzałkami i sprawdź, czy kierunki się zgadzają.
 4. Narysuj prostokąt 20 × 20 mm i uruchom **Objazd konturu** przy wyłączonym

@@ -1,15 +1,17 @@
 """
 Layers panel (left side): one row per layer with colour, name, speed, passes,
-power (M3 boards) and estimated time; material choice above the list.
+power (M3 boards) and estimated time, in a frame with its column headers fixed
+above the rows (docs/ui-mockups/PanelCombined); the material list and the
+library button are its own widgets, placed by the window in the section's header.
 
 Copyright (C) 2026 Kerfly contributors
 Licensed under the GNU General Public License v3 or later. See LICENSE.
 """
 from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QDoubleSpinBox, QGridLayout,
-                               QHBoxLayout, QLabel, QLineEdit, QMenu, QPushButton, QSpinBox,
-                               QToolButton, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QColorDialog, QComboBox, QDoubleSpinBox, QFrame,
+                               QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMenu, QPushButton, QScrollArea,
+                               QSizePolicy, QSpinBox, QToolButton, QVBoxLayout, QWidget)
 
 from kerfly.core.layers import CUT, ENGRAVE, GCODE, RASTER
 from kerfly.gui import icons, theme, widgets
@@ -37,6 +39,26 @@ class ColorButton(QToolButton):
         self.setStyleSheet("QToolButton { background: %s; }" % color)      # the layer's colour (its frame: theme)
 
 
+class _RowsArea(QScrollArea):
+    """The layers' rows: as tall as up to PANEL_LAYER_ROWS_MAX of them (its size hint), down to
+    PANEL_LAYER_ROWS_MIN when the panel is short; more rows scroll inside it."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.hint_height = 0
+
+    def sizeHint(self):
+        return QSize(super().sizeHint().width(), self.hint_height)
+
+    def minimumSizeHint(self):
+        # as wide as its rows need (it never scrolls sideways), and the scroll bar beside them
+        rows = self.widget().minimumSizeHint().width() if self.widget() is not None else 0
+        return QSize(rows + self.verticalScrollBar().sizeHint().width(), self.minimumHeight())
+
+
+ROW_MARGIN = 6          # above the first row and below the last one, inside the frame (the mockup's padding)
+
+
 class LayersPanel(QWidget):
     """Signals: changed(layer) when a layer's settings change; structure_changed()
     when layers are added, removed, renamed or recoloured; material_chosen(index);
@@ -48,37 +70,53 @@ class LayersPanel(QWidget):
     add_layer = Signal(str)
     remove_layer = Signal(object)
     calc_raster = Signal()
+    columns_changed = Signal()      # the columns got their widths: the panel may need to be wider
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        # (docs/ui-mockups/Main, Layers): the material, a table of the layers with the units in its header,
-        # then "+ Add layer" and the job's total time
+        # (docs/ui-mockups/PanelCombined, Layers): a frame with the column headers (units in them) fixed on a
+        # grey strip and the rows under them, scrolling inside the frame; then "+ Add layer" and the total
         v = QVBoxLayout(self)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(theme.SPACE_M)
-        top = QHBoxLayout()
-        top.setSpacing(theme.SPACE_M)
+        # the material and the library's button: shown in the section's header by the window
         self.material = QComboBox()
         self.material.setToolTip(_("Choose a material to set the speed, passes and power of all layers"))
         self.material.activated.connect(self._material_activated)
         self.material.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         self.material.setMinimumContentsLength(10)
-        top.addWidget(widgets.icon_pixmap_label("book", self.material.toolTip()))
-        caption = widgets.hint(_("Material"), wrap=False)
-        caption.setToolTip(self.material.toolTip())
-        top.addWidget(caption)
-        top.addWidget(self.material, 1)
-        manage = widgets.icon_button("book", _("Material library: add, edit and delete materials"))
-        manage.clicked.connect(self.manage_materials.emit)
-        top.addWidget(manage)
-        v.addLayout(top)
+        self.manage_button = widgets.icon_button("book", _("Material library: add, edit and delete materials"))
+        self.manage_button.clicked.connect(self.manage_materials.emit)
+        self.frame = QFrame()
+        self.frame.setObjectName("panel_frame")
+        fv = QVBoxLayout(self.frame)
+        fv.setContentsMargins(1, 1, 1, 1)               # inside the frame's 1 px border
+        fv.setSpacing(0)
+        # the headers in a grid of their own (they do not scroll); its columns follow the rows' (_sync_columns)
+        self.columns = QWidget()
+        self.columns.setObjectName("layer_columns")
+        self.columns.setAttribute(Qt.WA_StyledBackground, True)
+        self.head_grid = QGridLayout(self.columns)
+        self.head_grid.setContentsMargins(theme.SPACE_M, theme.SPACE_S, theme.SPACE_M, theme.SPACE_S)
+        self.head_grid.setHorizontalSpacing(theme.SPACE_S)
+        self.head_grid.setColumnStretch(1, 1)
+        fv.addWidget(self.columns)
         self.grid_box = QWidget()
         self.grid = QGridLayout(self.grid_box)
-        self.grid.setContentsMargins(0, 0, 0, 0)
+        self.grid.setContentsMargins(theme.SPACE_M, ROW_MARGIN, theme.SPACE_M, ROW_MARGIN)
         self.grid.setHorizontalSpacing(theme.SPACE_S)
         self.grid.setVerticalSpacing(theme.SPACE_S)
         self.grid.setColumnStretch(1, 1)
-        v.addWidget(self.grid_box)
+        self.rows_area = _RowsArea()
+        self.rows_area.setWidget(self.grid_box)
+        self.rows_area.setWidgetResizable(True)
+        self.rows_area.setFrameShape(QFrame.NoFrame)
+        self.rows_area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.rows_area.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)
+        fv.addWidget(self.rows_area)
+        self.rows_area.verticalScrollBar().rangeChanged.connect(lambda *_r: self._follow_scroll_bar())
+        self.frame.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
+        v.addWidget(self.frame)
         bottom = QHBoxLayout()
         self.add_button = QToolButton()
         self.add_button.setIcon(icons.tabler("plus"))
@@ -126,21 +164,25 @@ class LayersPanel(QWidget):
         self.speed_unit = speed_unit
         self.speed_factor = float(speed_factor) or 1.0
         self.show_power = show_power
-        while self.grid.count():
-            w = self.grid.takeAt(0).widget()
-            if w is not None:
-                widgets.retire(w)          # hidden now, deleted by Qt later
+        for grid in (self.grid, self.head_grid):
+            while grid.count():
+                w = grid.takeAt(0).widget()
+                if w is not None:
+                    widgets.retire(w)          # hidden now, deleted by Qt later
+            for col in range(grid.columnCount()):
+                grid.setColumnMinimumWidth(col, 0)
         # the units are in the header, so the fields are narrow (the panel is about PANEL_WIDTH wide)
         headers = ["", _("Name"), _("Speed (%s)") % speed_unit, _("Passes"), _("Power (%)") if show_power else "",
                    _("Kerf (mm)"), _("Time"), ""]
         self.headers = {}
         for col, text in enumerate(headers):
             if text:
-                self.headers[col] = widgets.label(text, "caption", wrap=True)
-                self.grid.addWidget(self.headers[col], 0, col)
+                self.headers[col] = widgets.label(text, "caption", wrap=False)
+                self.head_grid.addWidget(self.headers[col], 0, col)
+        self.headers[6].setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         self.speed_header = self.headers[2]
         self.rows = {}
-        row = 1
+        row = 0
         for layer in layers:
             if layer.kind == GCODE and not gcode_file:
                 continue
@@ -151,12 +193,49 @@ class LayersPanel(QWidget):
                 continue                        # default layer with nothing on it: hide
             self._add_row(row, layer, data, removable(layer))
             row += 1
-        if row == 1:
-            for header in self.headers.values():         # no layers: the hint alone, no empty columns
-                header.hide()
+        self.columns.setVisible(row > 0)               # no layers: the hint alone, no empty columns
+        if row == 0:
             hint = widgets.hint(_("Open a design to see its layers."), wrap=False)
-            self.grid.addWidget(hint, 1, 0, 1, 8)
+            self.grid.addWidget(hint, 0, 0, 1, 8)
+        self.row_count = max(1, row)
         self.add_button.setEnabled(not gcode_file)
+        self._sync_columns()
+
+    def _rows_height(self, rows):
+        """The height of the rows' area showing this many rows (fields HEIGHT_FIELD tall, SPACE_S apart)."""
+        rows = max(1, rows)
+        return rows * theme.HEIGHT_FIELD + (rows - 1) * theme.SPACE_S + 2 * ROW_MARGIN
+
+    def _sync_columns(self):
+        """The headers' columns as wide as the rows' (two grids: the headers do not scroll); the rows' area
+        as tall as up to PANEL_LAYER_ROWS_MAX rows, at least PANEL_LAYER_ROWS_MIN when the panel is short."""
+        for col in range(8):
+            width = 0
+            for grid in (self.grid, self.head_grid):
+                for r in range(grid.rowCount()):
+                    item = grid.itemAtPosition(r, col)
+                    if item is not None and item.widget() is not None and grid.getItemPosition(
+                            grid.indexOf(item.widget()))[3] == 1:
+                        width = max(width, item.widget().sizeHint().width())
+            for grid in (self.grid, self.head_grid):
+                grid.setColumnMinimumWidth(col, width)
+        n = self.row_count
+        self.rows_area.hint_height = self._rows_height(min(n, theme.PANEL_LAYER_ROWS_MAX))
+        self.rows_area.setMaximumHeight(self.rows_area.hint_height)
+        self.rows_area.setMinimumHeight(self._rows_height(min(n, theme.PANEL_LAYER_ROWS_MIN)))
+        self.rows_area.updateGeometry()
+        self._follow_scroll_bar()
+        self.columns_changed.emit()
+
+    def _follow_scroll_bar(self):
+        """With the rows' scroll bar shown, the headers end where the rows do (left of the bar)."""
+        bar = self.rows_area.verticalScrollBar()
+        room = bar.sizeHint().width() if bar.maximum() > 0 else 0      # (shown as soon as there is a range)
+        self.head_grid.setContentsMargins(theme.SPACE_M, theme.SPACE_S, theme.SPACE_M + room, theme.SPACE_S)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._follow_scroll_bar()
 
     def _add_row(self, row, layer, has_data, removable):
         widgets = {}
@@ -186,6 +265,8 @@ class LayersPanel(QWidget):
             speed = QDoubleSpinBox()
             speed.setRange(0.1 * f, 10000 * f)
             speed.setDecimals(1 if f == 1 else 0)
+            speed.setButtonSymbols(QAbstractSpinBox.NoButtons)      # typed in (the mockup); passes have arrows
+            speed.setAlignment(Qt.AlignRight)
             speed.setValue(layer.speed * f)
             fit_spin(speed, 9999.9 * f)
             speed.setKeyboardTracking(False)
@@ -196,6 +277,9 @@ class LayersPanel(QWidget):
             name.setToolTip(_("Paths from a G-code file; speeds come from the file (F words)"))
         passes = QSpinBox()
         passes.setRange(1, 100)
+        passes.setSingleStep(1)
+        passes.setButtonSymbols(QAbstractSpinBox.UpDownArrows)
+        passes.setAlignment(Qt.AlignRight)
         passes.setValue(layer.passes)
         fit_spin(passes, 100)
         passes.setKeyboardTracking(False)
@@ -205,6 +289,8 @@ class LayersPanel(QWidget):
             power = QDoubleSpinBox()
             power.setRange(0, 100)
             power.setDecimals(0)
+            power.setButtonSymbols(QAbstractSpinBox.NoButtons)
+            power.setAlignment(Qt.AlignRight)
             power.setValue(layer.power * 100.0)
             fit_spin(power, 100)
             power.setKeyboardTracking(False)
@@ -215,6 +301,7 @@ class LayersPanel(QWidget):
         th = QHBoxLayout(time_cell)
         th.setContentsMargins(0, 0, 0, 0)
         th.setSpacing(0)
+        th.addStretch(1)                                # right-aligned under its header
         time_label = QLabel("")
         th.addWidget(time_label)
         calc = None
@@ -227,7 +314,6 @@ class LayersPanel(QWidget):
             calc.clicked.connect(self.calc_raster.emit)
             calc.hide()
             th.addWidget(calc)
-        th.addStretch(1)
         time_cell.setMinimumWidth(time_label.fontMetrics().horizontalAdvance("0:00:00") + theme.SPACE_M)
         if layer.kind == CUT:
             # kerf compensation: the width of the cut; outlines move out by half of it
@@ -235,6 +321,8 @@ class LayersPanel(QWidget):
             kerf.setRange(0, 2)
             kerf.setDecimals(2)
             kerf.setSingleStep(0.05)
+            kerf.setButtonSymbols(QAbstractSpinBox.NoButtons)
+            kerf.setAlignment(Qt.AlignRight)
             kerf.setValue(layer.kerf)
             fit_spin(kerf, 1.99)
             kerf.setKeyboardTracking(False)

@@ -509,7 +509,7 @@ def main():
     _pc.apply_current(start_values, "My laser")
     at_start = start_values["board_name"] == "LASER-M3" and float(start_values["LaserYsize"]) == 300
     pw.close()
-    check("laser profiles: kept in mm, chosen in the Laser tab, machine settings go into the profile in use (not "
+    check("laser profiles: kept in mm, chosen in the Laser section, machine settings go into the profile in use (not "
           "the grid), back to the first, no switch during a job, the manager (new, rename, duplicate, export, import, "
           "delete, use), the profile in use at start; a material library for each laser (own, shared, a copy "
           "shares, the old common one kept)",
@@ -2799,6 +2799,55 @@ def main():
     check("a double-click on a shape with a living hinge opens the Living hinge window, with a fill the Fill "
           "window (Cancel leaves them)", dbl_ok, "(%s)" % opened)
 
+    # 50w. the left panel without tabs (docs/ui-mockups/PanelCombined): Elements, Layers and Laser in one
+    # column; each section folds to its header and stays folded at the next start; the element frame is as
+    # tall as its rows (no empty frame) and the layers' frame grows up to 4 rows, then scrolls; the Step field's
+    # arrows change it by 1 mm, the layers' Passes have arrows, Speed and Kerf none
+    from PySide6.QtWidgets import QAbstractSpinBox as _ASB
+    from kerfly.gui import theme as _pth
+    pw2 = make_window(grid_mm="0")
+    pw2.resize(1600, 1000)
+    pw2.show()
+    app.processEvents()
+    pw2._preview_drawn("rectangle", QPointF(20, 20), QPointF(60, 60), False)
+    app.processEvents()
+    frame_one = pw2.element_list_box.maximumHeight()
+    for i in range(12):
+        pw2._preview_drawn("ellipse", QPointF(70 + 5 * i, 20), QPointF(90 + 5 * i, 40), False)
+    app.processEvents()
+    frame_many = pw2.element_list_box.maximumHeight()
+    grows = frame_many > frame_one and frame_one <= pw2.element_list.minimumHeight() + 2 * _pth.SPACE_M + 2
+    for _i in range(5):
+        pw2.add_layer("cut")
+    app.processEvents()
+    lp = pw2.layers_panel
+    four = lp.rows_area.maximumHeight() == lp._rows_height(_pth.PANEL_LAYER_ROWS_MAX) and lp.row_count > 4 \
+        and lp.rows_area.minimumHeight() == lp._rows_height(_pth.PANEL_LAYER_ROWS_MIN)
+    row = next(r for r in lp.rows.values() if "kerf" in r)
+    passes = [w_ for w_ in lp.grid_box.findChildren(_ASB) if w_.buttonSymbols() == _ASB.UpDownArrows]
+    arrows = bool(passes) and row["speed"].buttonSymbols() == _ASB.NoButtons \
+        and row["kerf"].buttonSymbols() == _ASB.NoButtons and pw2.jog_step.singleStep() == 1.0 \
+        and pw2.jog_step.buttonSymbols() == _ASB.UpDownArrows and pw2.goto_x.suffix() == ""
+    pw2._set_fold("elements", True)
+    pw2._set_fold("laser", True)
+    app.processEvents()
+    folded = pw2.element_list_box.isHidden() and pw2.empty_state.isHidden() and not pw2.btn_connect.isVisible() \
+        and pw2.laser_label.isVisible() and pw2.head_label.isVisible() and pw2.element_header.isVisible()
+    pw2._dirty = False
+    pw2.close()
+    pw3 = make_window(grid_mm="0")
+    remembered = pw3._folded == {"elements": True, "layers": False, "laser": True} \
+        and not pw3.btn_connect.isVisibleTo(pw3)
+    pw3._set_fold("elements", False)
+    pw3._set_fold("laser", False)
+    unfolded = pw3.btn_connect.isVisibleTo(pw3) and pw3.empty_state.isVisibleTo(pw3)
+    pw3._dirty = False
+    pw3.close()
+    check("left panel without tabs: the element frame grows with its rows, the layers' frame up to 4 rows; "
+          "arrows on Passes and Step (1 mm) only; sections fold and stay folded at the next start",
+          grows and four and arrows and folded and remembered and unfolded,
+          "(%s)" % [grows, frame_one, frame_many, four, arrows, folded, remembered, unfolded])
+
     # 51. the "window tells the truth" checks find what they should: a field not refreshed, an element
     # drawn elsewhere, a stale list row, a wrong layer list, a missing field; and a saved and reopened
     # project has the same state
@@ -2909,17 +2958,17 @@ def main():
           lang_ok and lang_back, "(%s)" % ([lang_ok, lang_back, next_start.get("language")],))
 
     # 52c. small screens (1366 x 768): the wheel changes a number field only after it was clicked
-    # (scrolling down to Start changed the layer speeds on the way, a user's report); Start, Pause
-    # and Stop stay visible below the scrolling panel
+    # (scrolling down to Start changed the layer speeds on the way, a user's report); the left panel has no
+    # tabs and does not scroll (docs/ui-mockups/PanelCombined): the Laser section, Start, Pause and Stop stay
+    # in sight at the bottom of a 768 px window
     from PySide6.QtCore import QPoint as _QPoint
     from PySide6.QtGui import QWheelEvent as _QWheelEvent
     sw = make_window(grid_mm="0")
-    sw.resize(1366, 700)
+    sw.resize(1366, 768)
     sw.show()
     sw._preview_drawn("rectangle", QPointF(20, 20), QPointF(60, 60), False)
     app.processEvents()
     speed = next(r["speed"] for r in sw.layers_panel.rows.values() if "speed" in r)
-    bar = sw.panel_scroll.verticalScrollBar()
 
     def _wheel(widget):
         pos = QPointF(widget.rect().center())
@@ -2927,20 +2976,28 @@ def main():
                                                     _QPoint(0, -120), Qt.NoButton, Qt.NoModifier, Qt.NoScrollPhase,
                                                     False))
         app.processEvents()
-    bar.setValue(0)
     before = speed.value()
     _wheel(speed)
-    untouched = speed.value() == before and (bar.maximum() == 0 or bar.value() > 0)
+    untouched = speed.value() == before
     sw.activateWindow()
     app.processEvents()
     speed.setFocus()
     app.processEvents()
     _wheel(speed)
     clicked = speed.value() != before
-    pinned = not sw.panel_scroll.isAncestorOf(sw.btn_start) and sw.btn_start.isVisible()
-    check("wheel over a number field not clicked scrolls the panel; clicked, it changes the value; Start "
-          "stays below the panel", untouched and clicked and pinned,
-          "(%s)" % [untouched, clicked, pinned, bar.value(), bar.maximum()])
+    for _i in range(5):
+        app.processEvents()
+    inside = sw.rect()
+
+    def _in_window(widget):
+        r = widget.rect().translated(widget.mapTo(sw, widget.rect().topLeft()))
+        return widget.isVisible() and inside.contains(r)
+    pinned = all(_in_window(b) for b in (sw.btn_start, sw.btn_stop, sw.btn_connect, sw.corner_buttons[-1],
+                                         sw.btn_goto))
+    no_tabs = not hasattr(sw, "tabs") and not hasattr(sw, "panel_scroll")
+    check("wheel over a number field not clicked leaves it; clicked, it changes the value; a 768 px window "
+          "shows the Laser section and Start, Pause, Stop whole (no tabs, no scrolling panel)",
+          untouched and clicked and pinned and no_tabs, "(%s)" % [untouched, clicked, pinned, no_tabs])
     sw._dirty = False
     sw.close()
 
@@ -3125,7 +3182,7 @@ def main():
     rw._dirty = False
     rw.close()
 
-    # 52g. Engrave / Outline / Cut only: hidden by default (Settings → View), below the scrolling panel
+    # 52g. Engrave / Outline / Cut only: hidden by default (Settings → View), in the job bar under the panel
     # with Start, greyed out without a ticked layer of that kind that has something on it
     kw_ = make_window(grid_mm="0")
     hidden = not kw_.kind_row.isVisibleTo(kw_)
@@ -3134,7 +3191,7 @@ def main():
     kw_._preview_drawn("rectangle", QPointF(20, 20), QPointF(60, 60), False)       # a cut shape
     app.processEvents()
     states = {k: a.isEnabled() for k, a in kw_.act_run_kind.items()}
-    pinned_k = not kw_.panel_scroll.isAncestorOf(kw_.kind_row)
+    pinned_k = kw_.run_footer.isAncestorOf(kw_.kind_row)
     cut_layer = [l for l in kw_.layers if l.kind == "cut"][0]
     cut_layer.enabled = False
     kw_._update_bed_check()
@@ -3248,10 +3305,11 @@ def main():
     from kerfly.core.laser import LaserError as _LaserError
     u = make_window(grid_mm="0")
     saved = (_udev.installed, _udev.install, _udev.applies, QMessageBox.question, QMessageBox.information,
-             u.laser.connect)
+             u.laser.connect, _udev.from_package)
     asked, informed, installs = [], [], []
     try:
         _udev.applies = lambda: True
+        _udev.from_package = lambda path=None: False      # (this computer may have Kerfly's .deb installed)
         _udev.installed = lambda dirs=None: False
         _udev.install = lambda: installs.append(1) or (True, "")
         QMessageBox.question = staticmethod(lambda *a, **k: asked.append(a[2]) or QMessageBox.Yes)
@@ -3268,11 +3326,17 @@ def main():
         installs.clear()
         u.allow_usb_access()
         already = not installs and any("already installed" in t for t in informed)
+        # installed from the .deb, which brings the rule: no pkexec, only the hint to plug the laser in again
+        _udev.from_package = lambda path=None: True
+        informed.clear()
+        u.allow_usb_access(after_error=True)
+        packaged = not installs and any("came with the Kerfly package" in t for t in informed)
     finally:
         (_udev.installed, _udev.install, _udev.applies, QMessageBox.question, QMessageBox.information,
-         u.laser.connect) = saved
-    check("Linux USB access: refused connection offers the rule (pkexec), an existing rule only a hint",
-          offered and already, "(%s, %s, %s)" % (offered, already, asked[:1]))
+         u.laser.connect, _udev.from_package) = saved
+    check("Linux USB access: refused connection offers the rule (pkexec), an existing rule only a hint; "
+          "installed from the .deb, only the hint", offered and already and packaged,
+          "(%s, %s, %s, %s)" % (offered, already, packaged, asked[:1]))
     u._dirty = False
     u.close()
 
