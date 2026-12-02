@@ -61,7 +61,6 @@ FONT_PANEL_SMALL = 10    # px: the Laser section's small fields and their captio
 FONT_PANEL_LABEL = 11    # px: the laser list, the head's position in the Laser header
 PANEL_ELEMENT_ROWS_MIN = 3   # a short window shrinks the element list first, down to this many rows
 PANEL_LAYER_ROWS_MIN = 2     # then the layers' rows, down to this many
-PANEL_LAYER_ROWS_MAX = 4     # the layers' frame grows with them up to this many rows, then scrolls
 
 TOKENS = {
     "light": {

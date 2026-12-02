@@ -2821,12 +2821,19 @@ def main():
         pw2.add_layer("cut")
     app.processEvents()
     lp = pw2.layers_panel
-    four = lp.rows_area.maximumHeight() == lp._rows_height(_pth.PANEL_LAYER_ROWS_MAX) and lp.row_count > 4 \
-        and lp.rows_area.minimumHeight() == lp._rows_height(_pth.PANEL_LAYER_ROWS_MIN)
+    # the layers' frame as tall as all its rows while there is room (no scroll bar: the user's wish
+    # 2026-12-02); in a window made as small as it goes, down to 2 rows, scrolling, the headers still over
+    # their columns
     for _i in range(5):
         app.processEvents()
-    # the fixed column headers stand over their columns (a user's report: they were shifted), also with the
-    # rows' scroll bar shown and an empty column (no delete button on the first rows)
+    roomy = lp.rows_area.maximumHeight() == lp._rows_height(lp.row_count) and lp.row_count > 4 \
+        and lp.rows_area.verticalScrollBar().maximum() == 0 \
+        and lp.rows_area.minimumHeight() == lp._rows_height(_pth.PANEL_LAYER_ROWS_MIN)
+    pw2.resize(1600, 300)
+    for _i in range(20):
+        app.processEvents()
+    four = roomy and (lp.rows_area.verticalScrollBar().maximum() > 0
+                      or pw2.screen().availableGeometry().height() < 900)
     from PySide6.QtCore import QPoint as _QPt
 
     def _left(widget):
@@ -2836,8 +2843,7 @@ def main():
         item = lp.grid.itemAtPosition(0, c)
         if item is not None and item.widget() is not None and item.widget().sizeHint().isValid():
             pairs.append((c, _left(header), _left(item.widget())))
-    aligned = len(pairs) >= 4 and all(abs(a - b) <= 1 for _c, a, b in pairs) \
-        and lp.rows_area.verticalScrollBar().maximum() > 0
+    aligned = len(pairs) >= 4 and all(abs(a - b) <= 1 for _c, a, b in pairs)
     row = next(r for r in lp.rows.values() if "kerf" in r)
     passes = [w_ for w_ in lp.grid_box.findChildren(_ASB) if w_.buttonSymbols() == _ASB.UpDownArrows]
     arrows = bool(passes) and row["speed"].buttonSymbols() == _ASB.NoButtons \
@@ -2858,7 +2864,8 @@ def main():
     unfolded = pw3.btn_connect.isVisibleTo(pw3) and pw3.empty_state.isVisibleTo(pw3)
     pw3._dirty = False
     pw3.close()
-    check("left panel without tabs: the element frame grows with its rows, the layers' frame up to 4 rows "
+    check("left panel without tabs: the element frame grows with its rows, the layers' frame too (scrolling "
+          "only when there is no room)"
           "(headers over their columns); "
           "arrows on Passes and Step (1 mm) only; sections fold and stay folded at the next start",
           grows and four and aligned and arrows and folded and remembered and unfolded,
@@ -3833,6 +3840,13 @@ def main():
     place, x_before = head_on_design(w2), w2.elements[0].x
     w2.jog(1, 0)
     kept = head_on_design(w2) == place and abs(w2.elements[0].x - x_before - 10 / 25.4) < 0.002
+    # Go to X / Y with the design following: after homing the design comes to the head, then both go to X / Y
+    # (the design stayed beside the head: the user's report 2026-12-02)
+    w2.move_to_corner("LR")
+    w2.goto_x.setValue(30.0)
+    w2.goto_y.setValue(20.0)
+    w2.goto_position()
+    goto_with = w2.origin == w2.head and abs(w2.head[0] - 30 / 25.4) < 0.002 and abs(w2.head[1] + 20 / 25.4) < 0.002
     w2.home()
     homed = w2.origin == (0.0, 0.0) == w2.head
     w2.jog(-1, 0)                                         # already at the left edge: stays on the bed
@@ -3853,11 +3867,13 @@ def main():
     bw3, _bh3 = config.bed_size_inches(w3.values)
     ur_on_bed = head_on_design(w3) == place3 and w3.head[0] <= bw3 + 1e-6 and \
         not w3._off_bed_elements()
-    check("design follows the head: arrows, corners, Home, undo, setting; after a corner button the head keeps its "
+    check("design follows the head: arrows, corners, Go to X / Y, Home, undo, setting; after a corner button the "
+          "head keeps its "
           "place on the design (also with home in the upper right), the design stays on the bed",
-          stays and at_head and follows and corner_only and kept and homed and on_bed and saved and ur_kept
-          and ur_on_bed,
-          "(%s)" % ([stays, at_head, follows, corner_only, kept, homed, on_bed, saved, ur_kept, ur_on_bed],))
+          stays and at_head and follows and corner_only and kept and goto_with and homed and on_bed and saved
+          and ur_kept and ur_on_bed,
+          "(%s)" % ([stays, at_head, follows, corner_only, kept, goto_with, homed, on_bed, saved, ur_kept,
+                     ur_on_bed],))
     w2._dirty = False
     w2.close()
     w3._dirty = False

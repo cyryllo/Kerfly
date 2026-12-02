@@ -238,7 +238,7 @@ Kerfly drives a real machine with a laser, so "it seems to work" is not enough:
 <details><summary>Is it really free?</summary><p>Yes: free software under the GPL-3.0 licence, no account, no ads, no limits. The source code is on <a href="{{ site.repo }}">GitHub</a>.</p></details>
 <details><summary>Do I need Inkscape or other programs?</summary><p>No. Kerfly opens SVG files by itself. Inkscape is optional and only needed for SVG text that should be cut or engraved as lines.</p></details>
 <details><summary>Do I need a USB driver?</summary><p>On Windows the installer installs it when you tick the box. On Linux the .deb package brings the rule, and with the AppImage one click in Kerfly (Laser → Allow USB access) adds it. macOS needs nothing.</p></details>
-<details><summary>Is Kerfly in my language?</summary><p>English, Polish, German, Spanish and French; it follows the language of your system, and you can change it in Settings → Advanced.</p></details>
+<details><summary>Is Kerfly in my language?</summary><p>English, Polish, German, Spanish and French; it follows the language of your system, and you can change it in Preferences → Advanced.</p></details>
 <details><summary>Something does not work. What do I do?</summary><p>Choose Help → Report a problem in Kerfly: it saves a diagnostic report and opens the <a href="{{ site.repo }}/issues/new/choose">report form</a>. You can write in English or Polish.</p></details>
 </div>
 

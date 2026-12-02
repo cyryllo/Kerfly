@@ -399,7 +399,8 @@ class MainWindow(QMainWindow):
             tip=_("Linux AppImage: Kerfly in the menu of your desktop, and .kerfly projects open in Kerfly "
                   "with a double click (only for you, no password)"))
         self.act_fit = self._action(_("&Fit to window"), lambda: self.preview.fit_all(), "Ctrl+0")
-        self.act_settings = self._action(_("&Settings\u2026"), self.edit_settings, "Ctrl+,")
+        # the program's own settings: "Preferences", not to be mixed up with a laser's settings (Lasers…)
+        self.act_settings = self._action(_("&Preferences\u2026"), self.edit_settings, "Ctrl+,")
         self.act_profiles = self._action(_("&Lasers\u2026"), self.manage_profiles, None,
                                          _("Your lasers and each one's settings (board, bed, homing, power, "
                                            "trace, rotary, USB): use one, add, duplicate, rename, delete, export, "
@@ -545,9 +546,9 @@ class MainWindow(QMainWindow):
                                 (CUT, N_("Cut only"), N_("Run only the ticked cut layers"))):
             act = self._action(_(text), lambda _c=False, k=kind: self.start_job(kinds={k}), None, _(tip))
             act.setToolTip(_(tip))
-            pix = QPixmap(14, 14)
-            pix.fill(QColor(DEFAULT_LAYER_COLORS[kind]))
-            act.setIcon(QIcon(pix))
+            # a play sign (it starts a job; a coloured square looked like a tick box: the user's report), in the
+            # colour of its kind of layer
+            act.setIcon(icons.tabler("player-play", DEFAULT_LAYER_COLORS[kind]))
             self.act_run_kind[kind] = act
         self.laser_menu.addSeparator()
         for a in (self.act_trace, self.act_start) + tuple(self.act_run_kind.values()) + (self.act_stop,):
@@ -617,7 +618,10 @@ class MainWindow(QMainWindow):
             (C_("toolbar group", "Tools"), [
                 (self.generators_menu, "box", C_("toolbar", "Generators")),
                 (self.act_materials, "book", C_("toolbar", "Materials")),
-                (self.act_settings, "settings", C_("toolbar", "Settings")),
+                (self.act_settings, "settings", C_("toolbar", "Preferences")),
+                # Support the project: beside Preferences, its coffee cup in buycoffee.to's orange (the user's
+                # choice 2026-12-02)
+                (self.act_support, icons.tabler("coffee", theme.token("support")), C_("toolbar", "Support")),
             ], []),
         ]
         tb = QToolBar(_("Main toolbar"))
@@ -644,7 +648,7 @@ class MainWindow(QMainWindow):
                     button.setObjectName("generators_button")
                     self.generators_button = button
                 else:
-                    what.setIcon(icons.tabler(icon))
+                    what.setIcon(icons.tabler(icon) if isinstance(icon, str) else icon)
                     what.setIconText(short)
                     if not what.toolTip() or what.toolTip() == what.iconText():
                         what.setToolTip(what.text().replace("&", ""))
@@ -653,6 +657,10 @@ class MainWindow(QMainWindow):
                 button.setIconSize(QSize(theme.ICON_LARGE, theme.ICON_LARGE))
                 button.setAutoRaise(True)
                 button.setFixedHeight(theme.RIBBON_BUTTON)
+                if what is self.act_support:
+                    button.setObjectName("support_button")
+                    button.setToolTip(self.act_support.statusTip())
+                    self.btn_support = button
                 row.addWidget(button, 0, Qt.AlignTop)
             if small:
                 grid = QGridLayout()
@@ -672,21 +680,6 @@ class MainWindow(QMainWindow):
             v.addWidget(caption)
             self._ribbon_groups.append(group)
             tb.addWidget(group)
-        # Support the project: small, at the right end of the ribbon, out of the way of the work (the user's
-        # wish 2026-12-02); its coffee cup in buycoffee.to's orange
-        spacer = QWidget()
-        spacer.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
-        tb.addWidget(spacer)
-        self.act_support.setIcon(icons.tabler("coffee", theme.token("support")))
-        self.act_support.setIconText(C_("toolbar", "Support the project"))
-        self.btn_support = QToolButton()
-        self.btn_support.setObjectName("support_button")
-        self.btn_support.setDefaultAction(self.act_support)
-        self.btn_support.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
-        self.btn_support.setIconSize(QSize(theme.ICON, theme.ICON))
-        self.btn_support.setAutoRaise(True)
-        self.btn_support.setToolTip(self.act_support.statusTip())
-        tb.addWidget(self.btn_support)
         self.addToolBar(tb)
 
     def support_project(self):
@@ -2287,7 +2280,8 @@ class MainWindow(QMainWindow):
         self.selection_row.layout().addWidget(self.selection_box, 1)
 
         # --- Layers: the material and its library in the header, then the layers' frame (its column headers
-        # fixed, the rows scrolling inside it past PANEL_LAYER_ROWS_MAX), "+ Add layer" and the total time
+        # fixed, the rows using the free room and scrolling inside it when there is none), "+ Add layer" and the
+        # total time
         self.layers_panel = LayersPanel()
         self.layers_panel.changed.connect(self._layer_changed)
         self.layers_panel.structure_changed.connect(self._layers_structure_changed)
@@ -2551,8 +2545,16 @@ class MainWindow(QMainWindow):
         kind_layout.setSpacing(theme.SPACE_S)
         self.kind_buttons = {}
         for kind, act in self.act_run_kind.items():
-            # a push button: its colour square and text are centred, not stuck to the left edge
-            b = QPushButton(act.icon(), act.text())
+            # a push button: its play sign and text are centred, not stuck to the left edge; the text a little
+            # apart from the sign (a push button has no spacing of its own between them)
+            b = QPushButton(act.icon(), "  " + act.text())
+            b.setIconSize(QSize(theme.ICON_SMALL, theme.ICON_SMALL))
+            # its text in its kind's colour too (while it can be used; greyed out otherwise); black raster
+            # text in the dark theme would vanish: the theme's ink there
+            ink = DEFAULT_LAYER_COLORS[kind]
+            if theme.current() == "dark" and QColor(ink).lightness() < 80:
+                ink = theme.token("ink")
+            b.setStyleSheet("QPushButton:enabled { color: %s; }" % ink)
             b.setObjectName("kind_button")
             b.clicked.connect(act.trigger)
 
@@ -5035,7 +5037,7 @@ class MainWindow(QMainWindow):
                 self.status(_("%(version)s on %(port)s: connected%(homed)s") % {
                     "version": self.laser.version, "port": self.laser.port_key,
                     "homed": _(", homed") if homed else _("; Kerfly takes the head to be in the home corner "
-                                                          "(Settings → Machine)")})
+                                                          "(Settings → Lasers…)")})
         except LaserError as e:
             self.status(str(e), error=True)
         except Exception as e:
@@ -5206,6 +5208,10 @@ class MainWindow(QMainWindow):
         if self.laser.connected and not self._laser_call(self.laser.home, _("Homed")):
             return
         self.head = self._home_head()
+        if self.follow_head():
+            # as Home does: the design comes to the head first, then it goes along to X / Y (it stayed where it
+            # was beside the head, moved only as far as the head: the user's report 2026-12-02)
+            self._design_to_head(checkpoint=False)
         # from home: Y down from an upper corner, up from a lower one; X left from a GRBL laser's right corner
         # (a K40's x runs from home anyway)
         self.move_by(-x if self.head[0] > 0 else x, y if self.head[1] < 0 else -y)

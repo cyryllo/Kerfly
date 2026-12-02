@@ -8,7 +8,7 @@ serial port), Export and Delete under them. Changes of several lasers are
 kept while you go from one to another; Save writes them all (the laser in use
 into the window at once), Cancel leaves them. Use this laser makes the
 selected one the laser in use. The program's own settings (raster, view,
-language, ...) are in Settings → Settings….
+language, ...) are in Settings → Preferences….
 
 Copyright (C) 2026 Kerfly contributors
 Licensed under the GNU General Public License v3 or later. See LICENSE.

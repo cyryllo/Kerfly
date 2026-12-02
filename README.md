@@ -90,7 +90,7 @@ the [user guide](https://cyryllo.github.io/Kerfly/guide.html).
   bed, power, rotary), chosen with one click. Kerfly refuses jobs that would run the head off the bed, and tells
   you when a new version is out.
 - **Your language and look.** English, Polish, German, Spanish and French
-  (Settings → Advanced → Language); a light or dark theme (Settings → View).
+  (Preferences → Advanced → Language); a light or dark theme (Preferences → View).
   Help → Keyboard shortcuts lists every key.
 
 **Kerfly 2.1 is stable and ready for everyday work.** Changes are in [CHANGELOG.md](CHANGELOG.md), plans in
@@ -142,7 +142,7 @@ project is better known. The installers are built from this repository by
 GitHub Actions, only from releases a team member approves. Committers and reviewers: the
 [project members](https://github.com/cyryllo/Kerfly/graphs/contributors);
 approvers: [cyryllo](https://github.com/cyryllo) (owner). Privacy: Kerfly asks
-GitHub once a day whether a new version is out (Settings → Advanced switches
+GitHub once a day whether a new version is out (Preferences → Advanced switches
 it off) and sends nothing else; see the
 [privacy policy](https://cyryllo.github.io/Kerfly/privacy.html).
 

@@ -511,16 +511,16 @@ class SettingsForm(QWidget):
 
 
 class SettingsDialog(QDialog):
-    """Settings → Settings…: the program's settings (a laser's are in Settings → Lasers…)."""
+    """Settings → Preferences…: the program's settings (a laser's are in Settings → Lasers…)."""
 
     def __init__(self, values, parent=None, tab=0):
         super().__init__(parent)
-        self.setWindowTitle(_("Settings"))
+        self.setWindowTitle(_("Preferences"))
         self.form = SettingsForm(values, machine=False, window=parent, tab=tab)
         body = widgets.DialogBody()
         body.add(self.form, 1)
         footer = widgets.DialogFooter(_("Save"))
-        footer.info.setText(_("The program's settings; a laser's are in Settings → Lasers…"))
+        footer.info.setText(_("The program's preferences; a laser's settings are in Settings → Lasers…"))
         footer.connect(self)
         widgets.dialog_layout(self, body, footer)
         self.resize(theme.DIALOG_LARGE + 80, theme.DIALOG_LARGE - 160)

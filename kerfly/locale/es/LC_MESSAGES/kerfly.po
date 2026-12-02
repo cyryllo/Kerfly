@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-12-02 19:01+0100\n"
+"POT-Creation-Date: 2026-12-02 20:33+0100\n"
 "PO-Revision-Date: 2026-11-03 21:00+0000\n"
 "Last-Translator: Kerfly contributors\n"
 "Language: es\n"
@@ -195,6 +195,9 @@ msgstr "&Abrir diseño…"
 msgid "&Paste"
 msgstr "&Pegar"
 
+msgid "&Preferences…"
+msgstr "&Preferencias…"
+
 msgid "&Quit"
 msgstr "&Salir"
 
@@ -209,9 +212,6 @@ msgstr "&Guardar proyecto"
 
 msgid "&Settings"
 msgstr "Con&figuración"
-
-msgid "&Settings…"
-msgstr "Con&figuración…"
 
 msgid "&Simulate job…"
 msgstr "&Simular trabajo…"
@@ -249,10 +249,10 @@ msgstr ", en home"
 msgid "3D"
 msgstr "3D"
 
-msgid "; Kerfly takes the head to be in the home corner (Settings → Machine)"
+msgid "; Kerfly takes the head to be in the home corner (Settings → Lasers…)"
 msgstr ""
 "; Kerfly supone que el cabezal está en la esquina de home (Ajustes → "
-"Máquina)"
+"Láseres…)"
 
 #, python-format
 msgid "<b>%s is available</b> (you have %s)."
@@ -1651,10 +1651,10 @@ msgstr "Origen y final del trabajo"
 
 msgid ""
 "Homing is switched off on this GRBL board ($22=0). Put the head in the "
-"home corner (Settings → Machine) by hand before connecting."
+"home corner (Settings → Lasers…) by hand before connecting."
 msgstr ""
 "El home está desactivado en esta placa GRBL ($22=0). Pon el cabezal a "
-"mano en la esquina de home (Ajustes → Máquina) antes de conectar."
+"mano en la esquina de home (Ajustes → Láseres…) antes de conectar."
 
 msgid "Honeycomb"
 msgstr "Panal"
@@ -2917,6 +2917,13 @@ msgstr "Potencia del disparo de prueba"
 msgid "Power to (%)"
 msgstr "Potencia hasta (%)"
 
+msgid "Preferences"
+msgstr "Preferencias"
+
+msgctxt "toolbar"
+msgid "Preferences"
+msgstr "Preferencias"
+
 msgid "Prepare USB data before sending"
 msgstr "Preparar los datos USB antes de enviar"
 
@@ -3452,13 +3459,6 @@ msgstr ""
 "Colocar el texto seleccionado a lo largo de la forma seleccionada (línea,"
 " curva, círculo, ...); la forma se queda"
 
-msgid "Settings"
-msgstr "Configuración"
-
-msgctxt "toolbar"
-msgid "Settings"
-msgstr "Ajustes"
-
 msgid "Settings changed (use File → Save settings as default to keep them)"
 msgstr ""
 "Configuración cambiada (para conservarla use Archivo → Guardar "
@@ -3798,8 +3798,8 @@ msgid "Sunburst"
 msgstr "Rayos"
 
 msgctxt "toolbar"
-msgid "Support the project"
-msgstr "Apoyar el proyecto"
+msgid "Support"
+msgstr "Apoyar"
 
 msgid "Symmetric"
 msgstr "Simétrico"
@@ -4207,8 +4207,10 @@ msgstr "El programa ejecutado antes del trabajo informó de un error."
 msgid "The program set to run before the job did not work:"
 msgstr "El programa ajustado para antes del trabajo no funcionó:"
 
-msgid "The program's settings; a laser's are in Settings → Lasers…"
-msgstr "Ajustes del programa; los de un láser están en Ajustes → Láseres…"
+msgid "The program's preferences; a laser's settings are in Settings → Lasers…"
+msgstr ""
+"Las preferencias del programa; los ajustes de un láser están en Ajustes →"
+" Láseres…"
 
 msgid "The pyserial library is missing (needed for GRBL boards)."
 msgstr "Falta la biblioteca pyserial (necesaria para placas GRBL)."
@@ -5708,4 +5710,38 @@ msgstr ""
 
 #~ msgid "The laser in use"
 #~ msgstr "El láser en uso"
+
+#~ msgid "&Settings…"
+#~ msgstr "Con&figuración…"
+
+#~ msgid "; Kerfly takes the head to be in the home corner (Settings → Machine)"
+#~ msgstr ""
+#~ "; Kerfly supone que el cabezal "
+#~ "está en la esquina de home "
+#~ "(Ajustes → Máquina)"
+
+#~ msgid ""
+#~ "Homing is switched off on this "
+#~ "GRBL board ($22=0). Put the head "
+#~ "in the home corner (Settings → "
+#~ "Machine) by hand before connecting."
+#~ msgstr ""
+#~ "El home está desactivado en esta "
+#~ "placa GRBL ($22=0). Pon el cabezal "
+#~ "a mano en la esquina de home "
+#~ "(Ajustes → Máquina) antes de conectar."
+
+#~ msgid "Settings"
+#~ msgstr "Configuración"
+
+#~ msgctxt "toolbar"
+#~ msgid "Settings"
+#~ msgstr "Ajustes"
+
+#~ msgid "The program's settings; a laser's are in Settings → Lasers…"
+#~ msgstr "Ajustes del programa; los de un láser están en Ajustes → Láseres…"
+
+#~ msgctxt "toolbar"
+#~ msgid "Support the project"
+#~ msgstr "Apoyar el proyecto"
 

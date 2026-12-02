@@ -95,8 +95,8 @@ obsługi](https://cyryllo.github.io/Kerfly/pl/guide.html).
   wybierany jednym kliknięciem. Kerfly nie wyśle zadania,
   które wyprowadziłoby głowicę poza stół, i powie, gdy wyjdzie nowa wersja.
 - **Twój język i wygląd.** Polski, angielski, niemiecki, hiszpański i
-  francuski (Ustawienia → Zaawansowane → Język); jasny albo ciemny motyw
-  (Ustawienia → Widok). Pomoc → Skróty klawiszowe pokazuje wszystkie klawisze.
+  francuski (Preferencje → Zaawansowane → Język); jasny albo ciemny motyw
+  (Preferencje → Widok). Pomoc → Skróty klawiszowe pokazuje wszystkie klawisze.
 
 **Kerfly 2.1 jest wersją stabilną, gotową do codziennej pracy.** Zmiany są w [CHANGELOG_pl.md](CHANGELOG_pl.md), plany w
 [ROADMAP.md](ROADMAP.md) (po angielsku).
@@ -149,7 +149,7 @@ Instalatory są budowane z tego repozytorium przez GitHub Actions, tylko z
 wydań zatwierdzonych przez członka zespołu. Autorzy i
 recenzenci zmian: [członkowie projektu](https://github.com/cyryllo/Kerfly/graphs/contributors);
 zatwierdzający: [cyryllo](https://github.com/cyryllo) (właściciel). Prywatność:
-Kerfly raz dziennie pyta GitHuba o nową wersję (Ustawienia → Zaawansowane
+Kerfly raz dziennie pyta GitHuba o nową wersję (Preferencje → Zaawansowane
 wyłącza to) i nic więcej nie wysyła; zobacz
 [politykę prywatności](https://cyryllo.github.io/Kerfly/pl/privacy.html).
 

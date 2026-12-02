@@ -123,7 +123,7 @@ Keep a hand on the laser's power switch.
    board (for example LASER-M2 or M3), for GRBL its serial port, the bed size
    and the **home corner** (a picture of the bed: the corner the head goes to
    when homing, usually the upper left), then **Save**; the units are in
-   Settings → Settings… → View.
+   Settings → Preferences… → View.
 2. **Connect** (plug icon) in the **Laser** section of the left panel. The head homes to the home
    corner.
 3. Jog the head with the arrows and check the directions.
@@ -142,7 +142,7 @@ rest.
 - **SVG text is missing or not cut**: install [Inkscape](https://inkscape.org/release/)
   (optional). Kerfly opens SVG files by itself, but it needs Inkscape to turn
   SVG text into lines. When Inkscape is installed, Kerfly finds it; otherwise
-  set its path in Settings → Advanced.
+  set its path in Preferences → Advanced.
 
 To report a problem, choose **Help → Report a problem on GitHub…** (or the
 **Bug report** button). Kerfly saves a diagnostic report and opens the report

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-12-02 19:01+0100\n"
+"POT-Creation-Date: 2026-12-02 20:33+0100\n"
 "PO-Revision-Date: 2026-11-03 21:00+0000\n"
 "Last-Translator: Kerfly contributors\n"
 "Language: pl\n"
@@ -199,6 +199,9 @@ msgstr "&Otwórz projekt…"
 msgid "&Paste"
 msgstr "&Wklej"
 
+msgid "&Preferences…"
+msgstr "&Preferencje…"
+
 msgid "&Quit"
 msgstr "&Zakończ"
 
@@ -213,9 +216,6 @@ msgstr "&Zapisz projekt"
 
 msgid "&Settings"
 msgstr "&Ustawienia"
-
-msgid "&Settings…"
-msgstr "&Ustawienia…"
 
 msgid "&Simulate job…"
 msgstr "&Symulacja zadania…"
@@ -253,10 +253,10 @@ msgstr ", zbazowano"
 msgid "3D"
 msgstr "3D"
 
-msgid "; Kerfly takes the head to be in the home corner (Settings → Machine)"
+msgid "; Kerfly takes the head to be in the home corner (Settings → Lasers…)"
 msgstr ""
 "; Kerfly przyjmuje, że głowica stoi w rogu bazowania (Ustawienia → "
-"Maszyna)"
+"Lasery…)"
 
 #, python-format
 msgid "<b>%s is available</b> (you have %s)."
@@ -1632,10 +1632,10 @@ msgstr "Bazowanie i koniec zadania"
 
 msgid ""
 "Homing is switched off on this GRBL board ($22=0). Put the head in the "
-"home corner (Settings → Machine) by hand before connecting."
+"home corner (Settings → Lasers…) by hand before connecting."
 msgstr ""
 "Bazowanie jest wyłączone na tej płycie GRBL ($22=0). Przed połączeniem "
-"ustaw głowicę ręcznie w rogu bazowania (Ustawienia → Maszyna)."
+"ustaw głowicę ręcznie w rogu bazowania (Ustawienia → Lasery…)."
 
 msgid "Honeycomb"
 msgstr "Plaster miodu"
@@ -2888,6 +2888,13 @@ msgstr "Moc strzału testowego"
 msgid "Power to (%)"
 msgstr "Moc do (%)"
 
+msgid "Preferences"
+msgstr "Preferencje"
+
+msgctxt "toolbar"
+msgid "Preferences"
+msgstr "Preferencje"
+
 msgid "Prepare USB data before sending"
 msgstr "Przygotuj dane USB przed wysłaniem"
 
@@ -3421,13 +3428,6 @@ msgstr ""
 "Ustaw zaznaczony tekst wzdłuż zaznaczonego kształtu (linii, krzywej, "
 "okręgu…); kształt zostaje"
 
-msgid "Settings"
-msgstr "Ustawienia"
-
-msgctxt "toolbar"
-msgid "Settings"
-msgstr "Ustawienia"
-
 msgid "Settings changed (use File → Save settings as default to keep them)"
 msgstr ""
 "Zmieniono ustawienia (aby je zachować, użyj Plik → Zapisz ustawienia jako"
@@ -3761,8 +3761,8 @@ msgid "Sunburst"
 msgstr "Promienie"
 
 msgctxt "toolbar"
-msgid "Support the project"
-msgstr "Wesprzyj projekt"
+msgid "Support"
+msgstr "Wesprzyj"
 
 msgid "Symmetric"
 msgstr "Symetryczny"
@@ -4160,8 +4160,8 @@ msgstr "Program uruchomiony przed zadaniem zgłosił błąd."
 msgid "The program set to run before the job did not work:"
 msgstr "Program ustawiony na przed zadaniem nie zadziałał:"
 
-msgid "The program's settings; a laser's are in Settings → Lasers…"
-msgstr "Ustawienia programu; ustawienia lasera są w Ustawienia → Lasery…"
+msgid "The program's preferences; a laser's settings are in Settings → Lasers…"
+msgstr "Preferencje programu; ustawienia lasera są w Ustawienia → Lasery…"
 
 msgid "The pyserial library is missing (needed for GRBL boards)."
 msgstr "Brakuje biblioteki pyserial (potrzebnej dla płyt GRBL)."
@@ -5641,4 +5641,37 @@ msgstr ""
 
 #~ msgid "The laser in use"
 #~ msgstr "Laser w użyciu"
+
+#~ msgid "&Settings…"
+#~ msgstr "&Ustawienia…"
+
+#~ msgid "; Kerfly takes the head to be in the home corner (Settings → Machine)"
+#~ msgstr ""
+#~ "; Kerfly przyjmuje, że głowica stoi "
+#~ "w rogu bazowania (Ustawienia → Maszyna)"
+
+#~ msgid ""
+#~ "Homing is switched off on this "
+#~ "GRBL board ($22=0). Put the head "
+#~ "in the home corner (Settings → "
+#~ "Machine) by hand before connecting."
+#~ msgstr ""
+#~ "Bazowanie jest wyłączone na tej płycie"
+#~ " GRBL ($22=0). Przed połączeniem ustaw "
+#~ "głowicę ręcznie w rogu bazowania "
+#~ "(Ustawienia → Maszyna)."
+
+#~ msgid "Settings"
+#~ msgstr "Ustawienia"
+
+#~ msgctxt "toolbar"
+#~ msgid "Settings"
+#~ msgstr "Ustawienia"
+
+#~ msgid "The program's settings; a laser's are in Settings → Lasers…"
+#~ msgstr "Ustawienia programu; ustawienia lasera są w Ustawienia → Lasery…"
+
+#~ msgctxt "toolbar"
+#~ msgid "Support the project"
+#~ msgstr "Wesprzyj projekt"
 

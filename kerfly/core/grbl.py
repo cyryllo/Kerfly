@@ -241,7 +241,7 @@ class GrblController:
         log.info("grbl: home")
         if self.settings.get("$22", "1") in ("0",):
             raise LaserError(_("Homing is switched off on this GRBL board ($22=0). Put the head in the home "
-                               "corner (Settings → Machine) by hand before connecting."))
+                               "corner (Settings → Lasers…) by hand before connecting."))
         self.command("$H", timeout=90.0)
 
     def unlock(self):

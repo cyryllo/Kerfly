@@ -126,7 +126,7 @@ Trzymaj rękę przy wyłączniku lasera.
    jej płytę (np. LASER-M2 albo M3), dla GRBL port szeregowy, wymiary stołu i
    **róg bazowania** (obrazek stołu: róg, do którego głowica jedzie przy
    bazowaniu, zwykle lewy górny), potem **Zapisz**. Jednostki są w
-   Ustawienia → Ustawienia… → Widok.
+   Ustawienia → Preferencje… → Widok.
 2. **Połącz** (ikona wtyczki) w sekcji **Laser** lewego panelu. Głowica zjedzie do rogu
    bazowania.
 3. Przesuń głowicę strzałkami i sprawdź, czy kierunki się zgadzają.
@@ -146,7 +146,7 @@ Resztę opisuje [instrukcja obsługi](https://cyryllo.github.io/Kerfly/pl/guide.
 - **Brakuje tekstu z SVG albo nie jest cięty**: zainstaluj
   [Inkscape](https://inkscape.org/release/) (opcjonalny). Kerfly otwiera pliki
   SVG sam, ale do zamiany tekstu z SVG na linie potrzebuje Inkscape. Kerfly
-  sam go znajdzie, a jeśli nie, wskaż go w Ustawienia → Zaawansowane.
+  sam go znajdzie, a jeśli nie, wskaż go w Preferencje → Zaawansowane.
 
 Żeby zgłosić problem, wybierz **Pomoc → Zgłoś problem na GitHubie…** (albo
 przycisk **Zgłoś błąd**). Kerfly zapisze raport diagnostyczny i otworzy

@@ -59,7 +59,7 @@ edytować oraz wysyła zadanie do lasera. Instrukcja dotyczy wersji 2.1.
 3. Otwórz **Ustawienia → Lasery…**, wybierz **Płytę sterującą** swojego
    lasera (napis na płycie, np. LASER-M2 albo LASER-M3) i **rozmiar stołu**,
    potem **Zapisz**. **Jednostki** (mm albo cale) są w **Ustawienia →
-   Ustawienia… → Widok**.
+   Preferencje… → Widok**.
 4. Włącz laser, podłącz kabel USB i naciśnij **Połącz** (Ctrl+I) w sekcji
    **Laser** lewego panelu. Domyślnie Kerfly od razu bazuje
    głowicę (przesuwa ją do lewego górnego rogu).
@@ -249,7 +249,7 @@ Ctrl+;) oraz do siatki, gdy jest włączona (**Widok → Przyciągaj do siatki**
 Ctrl+'; **Widok → Rozmiar siatki**). Przytrzymaj **Alt**, żeby na chwilę nic
 nie przyciągało. Kerfly sam zapamiętuje na następny start siatkę (włączoną
 albo nie i jej rozmiar), przyciąganie do obiektów i **Projekt podąża za
-głowicą**; można je też ustawić w **Ustawienia → Widok**.
+głowicą**; można je też ustawić w **Preferencje → Widok**.
 
 **Dokładne przesuwanie.** Wpisz pozycję, rozmiar i kąt na pasku opcji
 (przycisk z łańcuchem zachowuje proporcje) albo użyj strzałek: 1 mm albo
@@ -585,7 +585,7 @@ regulacją mocy) i kolor. Odznaczona warstwa nie wchodzi do zadania.
    dopiero po kliknięciu w nie, więc przewijanie listy nie zmieni
    przypadkiem prędkości. Żeby wykonać jeden rodzaj pracy naraz (np. najpierw
    grawer, sprawdzenie, potem cięcie), włącz **Przyciski Grawer, Obrys i
-   Cięcie przy Start** w Ustawienia → Widok: **Tylko grawer**, **Tylko obrys**
+   Cięcie przy Start** w Preferencje → Widok: **Tylko grawer**, **Tylko obrys**
    i **Tylko cięcie** wykonują wszystkie zaznaczone warstwy danego rodzaju,
    każdą z jej ustawieniami (są też w menu Laser). Podpowiedź przycisku
    pokazuje, ile potrwa jego część.
@@ -647,8 +647,8 @@ do portu szeregowego trzeba dodać swojego użytkownika do grupy `dialout`:
 
 ## 8. Ustawienia
 
-**Ustawienia → Ustawienia…** (Ctrl+,, **Ustawienia** na wstążce) mają
-ustawienia programu, wspólne dla wszystkich laserów, w czterech kategoriach na
+**Ustawienia → Preferencje…** (Ctrl+,, **Preferencje** na wstążce) mają
+preferencje programu, wspólne dla wszystkich laserów, w czterech kategoriach na
 liście po lewej; każda strona jest podzielona na sekcje. **Zapisz** zachowuje
 zmiany, **Anuluj** je porzuca.
 
@@ -678,8 +678,8 @@ Kerfly jest dostępny po angielsku, polsku, niemiecku, hiszpańsku i
 francusku.
 
 **Wsparcie Kerfly.** Kerfly jest darmowy i taki zostanie. Jeśli Ci się
-przydaje, mały przycisk **Wesprzyj projekt** z filiżanką kawy na prawym końcu
-wstążki (albo **Pomoc → Wesprzyj projekt**) otwiera stronę autora na
+przydaje, przycisk **Wesprzyj** z filiżanką kawy obok **Preferencji** na
+wstążce (albo **Pomoc → Wesprzyj projekt**) otwiera stronę autora na
 buycoffee.to, gdzie możesz postawić kawę: https://buycoffee.to/cyryllo
 
 **Nowe wersje.** Raz dziennie przy starcie Kerfly pyta GitHuba, gdzie jest
@@ -688,7 +688,7 @@ wysyłane). Gdy jest, informuje o tym pasek nad stołem: **Zobacz wydanie**
 otwiera jej stronę z nowościami i plikami do pobrania, **Później** ukrywa
 pasek, **Pomiń tę wersję** przestaje o niej przypominać. **Pomoc → Sprawdź
 aktualizacje** sprawdza od razu. Nie chcesz?
-Odznacz to w Ustawienia → Zaawansowane. Kerfly nigdy niczego sam nie pobiera
+Odznacz to w Preferencje → Zaawansowane. Kerfly nigdy niczego sam nie pobiera
 ani nie instaluje.
 
 <a id="s9"></a>

@@ -1385,6 +1385,13 @@ def part_view_and_laser(s):
                               place_on_design(), corner_place, w.origin, origin_before)))
     s.step("head to the design: UL (button): back on the design's origin", lambda: s.click(w.corner_buttons[0]),
            change=False, check=lambda: (place_on_design() == (0.0, 0.0), "%s" % (place_on_design(),)))
+    # Go to X / Y with the design following: after homing the design comes to the head and goes along with it
+    # (5 / 5 mm: the whole design still fits on the bed there, so nothing stops it short)
+    s.step("Go to X/Y with the design following: type and the arrow button",
+           lambda: (s.type_number(w.goto_x, 5), s.type_number(w.goto_y, 5), s.click(w.btn_goto)), change=None,
+           undo=False, check=lambda: (place_on_design() == (0.0, 0.0) and abs(w.head[0] * MM - 5) < 0.1
+                                      and abs(w.head[1] * MM + 5) < 0.1, "head %s, on the design %s" % (
+                                          w.head, place_on_design())))
     s.step("Design follows the head: off", lambda: s.trigger(w.act_follow_head, via="menu"), change=None, undo=False)
     s.step("Edit → Place design at the head", lambda: s.trigger(w.act_place_head, via="menu"), change=None)
     s.step("Trace boundary (button)", lambda: (s.click(w.btn_trace), s.wait(lambda: w.worker is None)), change=False)
@@ -1530,7 +1537,7 @@ def part_view_and_laser(s):
             QTest.mouseClick(dlg.findChild(QDialogButtonBox).button(QDialogButtonBox.Ok), Qt.LeftButton)
         return answer
     s.expect_dialog("settings: dithering Atkinson", dither_to("atkinson"))
-    s.step("Settings (Ctrl+,) → Raster → Dithering method: Atkinson", lambda: s.trigger(w.act_settings, via="key"),
+    s.step("Preferences (Ctrl+,) → Raster → Dithering method: Atkinson", lambda: s.trigger(w.act_settings, via="key"),
            change=False, undo=False, check=lambda: (w.job_settings().dither == "atkinson", w.values.get("dither")))
     sent_before = {}
 
@@ -1543,7 +1550,7 @@ def part_view_and_laser(s):
     if getattr(w, "_job_report", None) is not None:
         w._job_report.close()
     s.expect_dialog("settings: dithering Floyd-Steinberg", dither_to("floyd"))
-    s.step("Settings (Ctrl+,) → Raster → Dithering method: back to Floyd-Steinberg",
+    s.step("Preferences (Ctrl+,) → Raster → Dithering method: back to Floyd-Steinberg",
            lambda: s.trigger(w.act_settings, via="key"), change=False, undo=False,
            check=lambda: (w.job_settings().dither == "floyd", w.values.get("dither")))
 
@@ -2128,7 +2135,7 @@ def part_files_and_help(s):
            check=lambda: (len(w.elements) == 1, "%d elements, files left %s, status %r"
                           % (len(w.elements), s.files, w.statusBar().currentMessage())))
     s.expect_dialog("settings", lambda d: d.accept())
-    s.step("Settings → Settings… (opens, OK)", lambda: s.trigger(w.act_settings, via="menu"), change=False, undo=False)
+    s.step("Settings → Preferences… (opens, OK)", lambda: s.trigger(w.act_settings, via="menu"), change=False, undo=False)
     s.step("Help → User guide (F1)", lambda: s.trigger(w.act_guide, via="key"), change=False,
            check=lambda: (any("guide" in u for u in s.opened_urls), s.opened_urls))
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-12-02 19:01+0100\n"
+"POT-Creation-Date: 2026-12-02 20:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -185,6 +185,9 @@ msgstr ""
 msgid "&Paste"
 msgstr ""
 
+msgid "&Preferences…"
+msgstr ""
+
 msgid "&Quit"
 msgstr ""
 
@@ -198,9 +201,6 @@ msgid "&Save project"
 msgstr ""
 
 msgid "&Settings"
-msgstr ""
-
-msgid "&Settings…"
 msgstr ""
 
 msgid "&Simulate job…"
@@ -239,7 +239,7 @@ msgstr ""
 msgid "3D"
 msgstr ""
 
-msgid "; Kerfly takes the head to be in the home corner (Settings → Machine)"
+msgid "; Kerfly takes the head to be in the home corner (Settings → Lasers…)"
 msgstr ""
 
 #, python-format
@@ -1533,7 +1533,7 @@ msgstr ""
 
 msgid ""
 "Homing is switched off on this GRBL board ($22=0). Put the head in the "
-"home corner (Settings → Machine) by hand before connecting."
+"home corner (Settings → Lasers…) by hand before connecting."
 msgstr ""
 
 msgid "Honeycomb"
@@ -2673,6 +2673,13 @@ msgstr ""
 msgid "Power to (%)"
 msgstr ""
 
+msgid "Preferences"
+msgstr ""
+
+msgctxt "toolbar"
+msgid "Preferences"
+msgstr ""
+
 msgid "Prepare USB data before sending"
 msgstr ""
 
@@ -3176,13 +3183,6 @@ msgid ""
 "...); the shape stays"
 msgstr ""
 
-msgid "Settings"
-msgstr ""
-
-msgctxt "toolbar"
-msgid "Settings"
-msgstr ""
-
 msgid "Settings changed (use File → Save settings as default to keep them)"
 msgstr ""
 
@@ -3486,7 +3486,7 @@ msgid "Sunburst"
 msgstr ""
 
 msgctxt "toolbar"
-msgid "Support the project"
+msgid "Support"
 msgstr ""
 
 msgid "Symmetric"
@@ -3824,7 +3824,7 @@ msgstr ""
 msgid "The program set to run before the job did not work:"
 msgstr ""
 
-msgid "The program's settings; a laser's are in Settings → Lasers…"
+msgid "The program's preferences; a laser's settings are in Settings → Lasers…"
 msgstr ""
 
 msgid "The pyserial library is missing (needed for GRBL boards)."

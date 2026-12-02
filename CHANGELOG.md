@@ -7,6 +7,29 @@ Version numbers:
   10 when a new module is added);
 - the **third number** goes up for releases that only fix bugs.
 
+## 2.1.1 (2026-12-02)
+
+### Changed
+
+- **Engrave only, Outline only, Cut only**: a play sign instead of a coloured
+  square (it looked like a tick box), a little apart from the text; the sign
+  and the text in the layer kind's colour (black, blue, red).
+- **Support** (the coffee cup) moved next to Preferences on the ribbon, a
+  button like the others, its icon above its short name.
+- **Preferences**: the program's own settings (Ctrl+,, the ribbon's button,
+  the Settings menu) are called Preferences now, so they are not mixed up
+  with a laser's settings (Settings → Lasers…).
+- **The layers' frame uses the free room**: it grows with its rows as long
+  as the panel has room (it scrolled from the 5th row on, with the panel half
+  empty), and scrolls only when there is none; on a short window the element
+  list still gives way first.
+
+### Fixed
+
+- **Go to X / Y with "Design follows the head"** left the design where it
+  was beside the head (it moved only as far as the head did): now, as Home
+  does, the design first comes to the head and then goes with it to X / Y.
+
 ## 2.1.0 (2026-12-02)
 
 ### Added

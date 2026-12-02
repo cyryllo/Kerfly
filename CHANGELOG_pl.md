@@ -3,6 +3,30 @@
 Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
 [CHANGELOG.md](CHANGELOG.md) (po angielsku).
 
+## 2.1.1 (2026-12-02)
+
+### Zmienione
+
+- **Tylko grawer, Tylko obrys, Tylko cięcie**: znak odtwarzania zamiast
+  kolorowego kwadratu (wyglądał jak pole wyboru), trochę odsunięty od
+  tekstu; znak i napis w kolorze rodzaju warstwy (czarny, niebieski,
+  czerwony).
+- **Wesprzyj** (filiżanka kawy) przeniesione obok Preferencji na wstążce,
+  przycisk jak pozostałe, ikona nad krótką nazwą.
+- **Preferencje**: ustawienia samego programu (Ctrl+,, przycisk na wstążce,
+  menu Ustawienia) nazywają się teraz Preferencje, żeby nie myliły się z
+  ustawieniami lasera (Ustawienia → Lasery…).
+- **Ramka warstw korzysta z wolnego miejsca**: rośnie razem z wierszami,
+  dopóki w panelu jest miejsce (przewijała się od 5. wiersza, choć pół
+  panelu było puste), a przewija się dopiero, gdy go zabraknie; w niskim
+  oknie nadal najpierw kurczy się lista elementów.
+
+### Poprawione
+
+- **Idź do X / Y przy „Projekt podąża za głowicą”** zostawiało projekt obok
+  głowicy (przesuwał się tylko o tyle co głowica): teraz, tak jak przy
+  Bazuj, projekt najpierw staje przy głowicy, a potem jedzie z nią do X / Y.
+
 ## 2.1.0 (2026-12-02)
 
 ### Dodane

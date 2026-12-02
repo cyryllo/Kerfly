@@ -59,7 +59,7 @@ version 2.1.
 3. Open **Settings → Lasers…** and choose your laser's **Controller board**
    (printed on the board, for example LASER-M2 or LASER-M3) and its **bed
    size**, then **Save**. The **units** (mm or inches) are in **Settings →
-   Settings… → View**.
+   Preferences… → View**.
 4. Switch the laser on, connect the USB cable and press the **plug** button
    (Connect, Ctrl+I) in the **Laser** section of the left panel. By default Kerfly then homes the
    head (moves it to the upper left corner).
@@ -243,7 +243,7 @@ other elements and to the bed (**View → Snap to objects**, Ctrl+;), and to
 the grid when it is on (**View → Snap to grid**, Ctrl+'; **View → Grid
 size**). Hold **Alt** to snap to nothing for a moment. Kerfly remembers the
 grid (on or off, and its size), snapping to objects and **Design follows the
-head** by itself for the next start; they can also be set in **Settings →
+head** by itself for the next start; they can also be set in **Preferences →
 View**.
 
 **Moving precisely.** Type the position, size and angle in the options bar
@@ -567,7 +567,7 @@ out of the job.
    into it, so scrolling a list cannot change a speed by accident.
    To run one kind of work at a time (for example engrave first, check it,
    then cut), switch on **Engrave, Outline and Cut buttons next to Start** in
-   Settings → View: **Engrave only**, **Outline only** and **Cut only** run all
+   Preferences → View: **Engrave only**, **Outline only** and **Cut only** run all
    the ticked layers of that kind, each with its own settings (also in the
    Laser menu). Their tooltips show how long their part takes.
 5. The progress bar at the bottom shows the percentage of the current step
@@ -628,8 +628,8 @@ serial port needs your user in the `dialout` group:
 
 ## 8. Settings
 
-**Settings → Settings…** (Ctrl+,, **Settings** on the ribbon) has the
-program's settings, the same for every laser, in four categories in a list on
+**Settings → Preferences…** (Ctrl+,, **Preferences** on the ribbon) has the
+program's preferences, the same for every laser, in four categories in a list on
 the left; each page is in sections. **Save** keeps the changes, **Cancel**
 leaves them.
 
@@ -658,8 +658,8 @@ leaves them.
 Kerfly is available in English, Polish, German, Spanish and French.
 
 **Supporting Kerfly.** Kerfly is free and stays free. If it is useful to you,
-the small **Support the project** button with a coffee cup at the right end
-of the ribbon (or **Help → Support the project**) opens the author's page on
+the **Support** button with a coffee cup next to **Preferences** on the
+ribbon (or **Help → Support the project**) opens the author's page on
 buycoffee.to, where you can buy a coffee: https://buycoffee.to/cyryllo
 
 **New versions.** Once a day at start Kerfly asks GitHub, where it is
@@ -668,7 +668,7 @@ sent). When there is one, a bar above the bed says so: **See the release**
 opens its page with what is new and the files to download, **Later** hides
 the bar, **Skip this version** stops reminding about it. **Help → Check for
 updates** asks at once. Don't want it? Untick it in
-Settings → Advanced. Kerfly never downloads or installs anything by itself.
+Preferences → Advanced. Kerfly never downloads or installs anything by itself.
 
 <a id="s9"></a>
 

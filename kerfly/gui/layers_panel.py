@@ -40,8 +40,8 @@ class ColorButton(QToolButton):
 
 
 class _RowsArea(QScrollArea):
-    """The layers' rows: as tall as up to PANEL_LAYER_ROWS_MAX of them (its size hint), down to
-    PANEL_LAYER_ROWS_MIN when the panel is short; more rows scroll inside it."""
+    """The layers' rows: as tall as all of them (its size hint: they use the panel's free room, the user's wish
+    2026-12-02), down to PANEL_LAYER_ROWS_MIN when the panel is short; then they scroll inside it."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -215,7 +215,7 @@ class LayersPanel(QWidget):
 
     def _sync_columns(self):
         """The headers' columns as wide as the rows' (two grids: the headers do not scroll); the rows' area
-        as tall as up to PANEL_LAYER_ROWS_MAX rows, at least PANEL_LAYER_ROWS_MIN when the panel is short."""
+        as tall as all its rows, at least PANEL_LAYER_ROWS_MIN when the panel is short (then they scroll)."""
         # a column with nothing in it gets no spacing in a QGridLayout: an empty one in either grid (no box
         # in the headers, no kerf on any row, no delete button) would shift the columns after it, so every
         # column gets at least an empty placeholder in both grids (retired with the rows on a rebuild)
@@ -241,7 +241,7 @@ class LayersPanel(QWidget):
             for grid in (self.grid, self.head_grid):
                 grid.setColumnMinimumWidth(col, needed)
         n = self.row_count
-        self.rows_area.hint_height = self._rows_height(min(n, theme.PANEL_LAYER_ROWS_MAX))
+        self.rows_area.hint_height = self._rows_height(n)
         self.rows_area.setMaximumHeight(self.rows_area.hint_height)
         self.rows_area.setMinimumHeight(self._rows_height(min(n, theme.PANEL_LAYER_ROWS_MIN)))
         self.rows_area.updateGeometry()
