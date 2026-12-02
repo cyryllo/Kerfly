@@ -100,6 +100,21 @@ runs into another one: a picture's white background covers what lies under it. L
 - [ ] Perhaps: the places where two designs really touch (lines or dark pixels over each other) marked red while
   dragging, so the overlap is seen at once.
 
+## Cutting a batch of sheets (an idea for 2.2)
+
+The user's idea (2026-12-02): Nest on the bed (and the box generators) often make several sheets (Sheet 1, Sheet 2,
+… in the element list, each a group, the ones after the first unticked). Today each sheet is cut by hand: tick it,
+untick the others, Start, change the plate, again.
+
+- [ ] **Cut the batch** (a button by Start, shown when the design has more than one sheet): cuts sheet 1; at its
+  end the head goes to its home (0, 0) and Kerfly asks to take the cut plate out and put a new one in, with
+  **Continue** (and Stop); then the next sheet, and so on to the last one.
+- [ ] Each sheet laid out from the same corner of the plate, so a new plate goes in the same place.
+- [ ] Shown while it runs: which sheet of how many, the time left for the whole batch; Stop ends the batch; a
+  sheet that was stopped can be cut again from the list.
+- [ ] Works for a K40 and a GRBL laser alike (with the programs before and after a job, the report at the end of
+  the batch).
+
 ## New versions
 
 - [x] Step 1 (2026-11-12): once a day at start, a question to GitHub's list of
