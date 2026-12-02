@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-12-02 18:44+0100\n"
+"POT-Creation-Date: 2026-12-02 19:01+0100\n"
 "PO-Revision-Date: 2026-11-03 21:00+0000\n"
 "Last-Translator: Kerfly contributors\n"
 "Language: pl\n"
@@ -222,6 +222,9 @@ msgstr "&Symulacja zadania…"
 
 msgid "&Snap to grid"
 msgstr "&Przyciągaj do siatki"
+
+msgid "&Support the project (buy me a coffee)…"
+msgstr "&Wesprzyj projekt (postaw mi kawę)…"
 
 msgid "&Undo"
 msgstr "&Cofnij"
@@ -1873,6 +1876,13 @@ msgstr ""
 #, python-format
 msgid "Kerfly could not be added: %s"
 msgstr "Nie udało się dodać Kerfly: %s"
+
+msgid ""
+"Kerfly is free and stays free. If it is useful to you, you can buy its "
+"author a coffee (buycoffee.to, opens in the browser)"
+msgstr ""
+"Kerfly jest darmowy i taki zostanie. Jeśli Ci się przydaje, możesz "
+"postawić autorowi kawę (buycoffee.to, otwiera się w przeglądarce)"
 
 msgid ""
 "Kerfly is in the applications menu, and .kerfly projects open in Kerfly "
@@ -3750,6 +3760,10 @@ msgstr "Styl"
 msgid "Sunburst"
 msgstr "Promienie"
 
+msgctxt "toolbar"
+msgid "Support the project"
+msgstr "Wesprzyj projekt"
+
 msgid "Symmetric"
 msgstr "Symetryczny"
 
@@ -3848,6 +3862,9 @@ msgstr ""
 
 msgid "Text; press Enter for a new line"
 msgstr "Tekst; Enter zaczyna nowy wiersz"
+
+msgid "Thank you! The support page opens in the browser."
+msgstr "Dziękuję! Strona wsparcia otwiera się w przeglądarce."
 
 msgid "That corner of the design is outside the laser bed."
 msgstr "Ten róg projektu leży poza stołem lasera."

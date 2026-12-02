@@ -677,6 +677,11 @@ zmiany, **Anuluj** je porzuca.
 Kerfly jest dostępny po angielsku, polsku, niemiecku, hiszpańsku i
 francusku.
 
+**Wsparcie Kerfly.** Kerfly jest darmowy i taki zostanie. Jeśli Ci się
+przydaje, mały przycisk **Wesprzyj projekt** z filiżanką kawy na prawym końcu
+wstążki (albo **Pomoc → Wesprzyj projekt**) otwiera stronę autora na
+buycoffee.to, gdzie możesz postawić kawę: https://buycoffee.to/cyryllo
+
 **Nowe wersje.** Raz dziennie przy starcie Kerfly pyta GitHuba, gdzie jest
 publikowany, czy wyszła nowa wersja (nic o Tobie ani o Twojej pracy nie jest
 wysyłane). Gdy jest, informuje o tym pasek nad stołem: **Zobacz wydanie**

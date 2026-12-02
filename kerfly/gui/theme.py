@@ -84,6 +84,7 @@ TOKENS = {
         "start": "#2e7d32", "start_border": "#256b29", "stop": "#c62828", "stop_border": "#a32020",
         "action_ink": "#ffffff", "start_off": "#9e9e9e", "stop_off": "#bdbdbd", "off_bg": "#eceef1",
         "swatch_border": "#555555",
+        "support": "#c97a12",         # the coffee cup of "Support the project" (buycoffee.to's orange, darker on white)
     },
     "dark": {
         "window": "#30343a", "panel": "#2b2f34", "top_bar": "#2b2f35", "bar_light": "#2b2f34",
@@ -99,6 +100,7 @@ TOKENS = {
         "start": "#2e7d32", "start_border": "#1f5a23", "stop": "#c62828", "stop_border": "#8e1c1c",
         "action_ink": "#ffffff", "start_off": "#4a4f56", "stop_off": "#4a4f56", "off_bg": "#383d44",
         "swatch_border": "#9aa1ab",
+        "support": "#f2a33a",         # the coffee cup of "Support the project" (buycoffee.to's orange)
     },
 }
 

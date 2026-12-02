@@ -657,6 +657,11 @@ leaves them.
 
 Kerfly is available in English, Polish, German, Spanish and French.
 
+**Supporting Kerfly.** Kerfly is free and stays free. If it is useful to you,
+the small **Support the project** button with a coffee cup at the right end
+of the ribbon (or **Help → Support the project**) opens the author's page on
+buycoffee.to, where you can buy a coffee: https://buycoffee.to/cyryllo
+
 **New versions.** Once a day at start Kerfly asks GitHub, where it is
 published, whether a new version is out (nothing about you or your work is
 sent). When there is one, a bar above the bed says so: **See the release**

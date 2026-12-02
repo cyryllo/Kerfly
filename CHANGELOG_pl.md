@@ -5,6 +5,13 @@ Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
 
 ## 2.1.0 (w przygotowaniu)
 
+### Dodane
+
+- **Wesprzyj projekt**: mały przycisk z filiżanką kawy na prawym końcu
+  wstążki i Pomoc → Wesprzyj projekt (postaw mi kawę)… otwierają stronę
+  autora na buycoffee.to (https://buycoffee.to/cyryllo). Kerfly jest darmowy
+  i taki zostanie.
+
 ### Zmienione
 
 - **Lewy panel bez zakładek** (docs/ui-mockups/PanelCombined): elementy,

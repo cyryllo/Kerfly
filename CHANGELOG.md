@@ -9,6 +9,13 @@ Version numbers:
 
 ## 2.1.0 (unreleased)
 
+### Added
+
+- **Support the project**: a small button with a coffee cup at the right end
+  of the ribbon and Help → Support the project (buy me a coffee)… open the
+  author's page on buycoffee.to (https://buycoffee.to/cyryllo). Kerfly is free
+  and stays free.
+
 ### Changed
 
 - **The left panel has no tabs** (docs/ui-mockups/PanelCombined): the

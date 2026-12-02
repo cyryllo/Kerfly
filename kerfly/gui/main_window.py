@@ -50,6 +50,7 @@ from kerfly.gui.layers_panel import LayersPanel
 from kerfly.gui.materials_dialog import MaterialsDialog
 from kerfly.gui.worker import EgvSendWorker, GrblJobWorker, JobWorker, LayersJobWorker, RasterLayersWorker
 
+SUPPORT_URL = "https://buycoffee.to/cyryllo"      # supporting the project (README, the website, Help menu)
 _PERCENT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%\s*$")   # progress percentage at the end of a message
 IMAGE_PATTERNS = " ".join("*" + e for e in loaders.IMAGE_EXTENSIONS)
 
@@ -422,6 +423,10 @@ class MainWindow(QMainWindow):
         self.act_report_problem = self._action(
             _("Report a &problem on GitHub\u2026"), self.report_problem, None,
             _("Save the diagnostic report and open the bug report form on GitHub"))
+        self.act_support = self._action(
+            _("&Support the project (buy me a coffee)\u2026"), self.support_project, None,
+            _("Kerfly is free and stays free. If it is useful to you, you can buy its author a coffee "
+              "(buycoffee.to, opens in the browser)"))
 
         mb = self.menuBar()
         m = mb.addMenu(_("&File"))
@@ -518,6 +523,7 @@ class MainWindow(QMainWindow):
         m.addAction(self.act_report)
         m.addAction(self.act_log_folder)
         m.addSeparator()
+        m.addAction(self.act_support)
         m.addAction(self.act_about)
 
         self._build_toolbar()
@@ -666,7 +672,29 @@ class MainWindow(QMainWindow):
             v.addWidget(caption)
             self._ribbon_groups.append(group)
             tb.addWidget(group)
+        # Support the project: small, at the right end of the ribbon, out of the way of the work (the user's
+        # wish 2026-12-02); its coffee cup in buycoffee.to's orange
+        spacer = QWidget()
+        spacer.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+        tb.addWidget(spacer)
+        self.act_support.setIcon(icons.tabler("coffee", theme.token("support")))
+        self.act_support.setIconText(C_("toolbar", "Support the project"))
+        self.btn_support = QToolButton()
+        self.btn_support.setObjectName("support_button")
+        self.btn_support.setDefaultAction(self.act_support)
+        self.btn_support.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+        self.btn_support.setIconSize(QSize(theme.ICON, theme.ICON))
+        self.btn_support.setAutoRaise(True)
+        self.btn_support.setToolTip(self.act_support.statusTip())
+        tb.addWidget(self.btn_support)
         self.addToolBar(tb)
+
+    def support_project(self):
+        """Help → Support the project: the author's page on buycoffee.to, in the browser."""
+        from PySide6.QtCore import QUrl
+        from PySide6.QtGui import QDesktopServices
+        QDesktopServices.openUrl(QUrl(SUPPORT_URL))
+        self.status(_("Thank you! The support page opens in the browser."))
 
     def _build_tool_strip(self):
         """Vertical strip of drawing tools on the right of the bed view (like LightBurn's)."""
@@ -2582,6 +2610,7 @@ class MainWindow(QMainWindow):
         dock.setFeatures(QDockWidget.NoDockWidgetFeatures)
         dock.setTitleBarWidget(QWidget())             # no title bar: the tabs say what it is
         dock.setWidget(body)
+        body.installEventFilter(self)              # its layout changes: the window minimum follows
         self.addDockWidget(Qt.LeftDockWidgetArea, dock)
         self.resizeDocks([dock], [theme.PANEL_WIDTH], Qt.Horizontal)       # then _fit_panel_width: its content and PANEL_ROOM
         self.job_dock = dock
@@ -2869,6 +2898,10 @@ class MainWindow(QMainWindow):
         from PySide6.QtCore import QEvent
         if obj is getattr(self, "top_bar", None) and event.type() in (QEvent.Resize, QEvent.LayoutRequest):
             self._fit_bar_height()
+            self._refit_minimum_soon()                   # the options bar in more lines: the window taller
+        if event.type() == QEvent.LayoutRequest and getattr(self, "job_dock", None) is not None \
+                and obj is self.job_dock.widget():
+            self._refit_minimum_soon()                   # Engrave / Outline / Cut only, a warning, a fold
         if event.type() == QEvent.Leave and hasattr(self, "element_list") and obj is self.element_list.viewport():
             self._show_path(None)                        # left the list: back to the selected design
         return super().eventFilter(obj, event)
@@ -4290,6 +4323,16 @@ class MainWindow(QMainWindow):
                 self.resizeDocks([self.job_dock], [width], Qt.Horizontal)
         self._fit_window_minimum()
 
+    def _refit_minimum_soon(self):
+        """_fit_window_minimum once the layouts settled (many changes come together: one fit)."""
+        if not getattr(self, "_minimum_pending", False):
+            self._minimum_pending = True
+
+            def fit():
+                self._minimum_pending = False
+                self._fit_window_minimum()
+            QTimer.singleShot(0, self, fit)
+
     def _fit_window_minimum(self):
         """The window never smaller than the left panel needs: its lists at their fewest rows, the Laser
         section and Trace, Start, Pause and Stop whole (a smaller window hid them: the user's report); at least
@@ -4298,9 +4341,14 @@ class MainWindow(QMainWindow):
         if dock is None or not self.isVisible():
             return                                         # (measured once shown: the bars have their size)
         body = dock.widget()
-        chrome_h = self.height() - dock.height()              # menu, ribbon, options bar, status bar
+        # menu, ribbon, options bar (in as many lines as it needs now), status bar: around the bed's area,
+        # which is as tall as the dock's should be (the dock itself may stick out of a window too small)
+        chrome_h = self.height() - self.centralWidget().height()
         chrome_w = self.width() - dock.width()                # the bed and the tools strip
-        need_h = chrome_h + body.minimumSizeHint().height()
+        # the layers' headers wrap (a height that depends on the width): their real height at this width
+        lay = body.layout()
+        panel_h = lay.minimumHeightForWidth(body.width()) if lay.hasHeightForWidth() else -1
+        need_h = chrome_h + max(body.minimumSizeHint().height(), panel_h)
         need_w = body.minimumSizeHint().width() + min(chrome_w, MIN_WIDTH // 2)
         screen = self.screen().availableGeometry() if self.screen() else None
         h, w = max(MIN_HEIGHT, need_h), max(MIN_WIDTH, need_w)

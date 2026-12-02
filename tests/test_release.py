@@ -2223,6 +2223,14 @@ def part_files_and_help(s):
     s.step("Help → Report a problem on GitHub…", lambda: s.trigger(w.act_report_problem, via="menu"), change=False,
            check=lambda: (any("issues/new" in u for u in s.opened_urls), s.opened_urls[-1:]))
     s.step("Help → Open the log folder", lambda: s.trigger(w.act_log_folder, via="menu"), change=False)
+    # supporting the project: Help → Support the project and its small button at the right of the ribbon open the
+    # author's page on buycoffee.to
+    s.step("Help → Support the project (buy me a coffee)…", lambda: s.trigger(w.act_support, via="menu"),
+           change=False, check=lambda: (s.opened_urls[-1:] == ["https://buycoffee.to/cyryllo"], s.opened_urls[-1:]))
+    s.opened_urls.clear()
+    s.step("Support the project (the button at the right of the ribbon)", lambda: s.click(w.btn_support),
+           change=False, check=lambda: (s.opened_urls[-1:] == ["https://buycoffee.to/cyryllo"]
+                                        and w.btn_support.isVisible(), s.opened_urls[-1:]))
 
     def check_updates():
         s.trigger(w.act_check_updates, via="menu")           # Help → Check for updates (no toolbar button)

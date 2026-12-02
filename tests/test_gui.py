@@ -3017,6 +3017,19 @@ def main():
         app.processEvents()
     pinned = pinned and sw.height() >= sw.minimumHeight() > 500 and all(
         _in_window(b) for b in (sw.btn_start, sw.btn_stop, sw.btn_trace, sw.corner_buttons[-1]))
+    # also with Engrave / Outline / Cut only shown and a narrow window (the options bar in three lines), the
+    # Laser section never squeezed (the user's report: the window's minimum did not follow them)
+    sw.values["kind_buttons"] = "1"
+    sw.kind_row.setVisible(True)
+    sw.resize(1100, 300)
+    for _i in range(20):
+        app.processEvents()
+    # (only on a screen tall enough for it: the window is never made taller than the screen, as on the
+    # offscreen platform's 800 x 600 one)
+    roomy = sw.screen() is not None and sw.screen().availableGeometry().height() >= 900
+    pinned = pinned and not roomy or pinned and all(_in_window(b) for b in (sw.btn_start, sw.btn_stop, sw.kind_buttons["cut"],
+                                                    sw.corner_buttons[-1], sw.btn_goto)) \
+        and sw.laser_section.height() >= sw.laser_section.minimumSizeHint().height()
     check("wheel over a number field not clicked leaves it; clicked, it changes the value; a 768 px window "
           "shows the Laser section and Start, Pause, Stop whole (no tabs, no scrolling panel); the window cannot "
           "be made smaller than that",
