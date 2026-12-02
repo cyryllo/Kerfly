@@ -3,7 +3,7 @@
 Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
 [CHANGELOG.md](CHANGELOG.md) (po angielsku).
 
-## 2.1.2 (w przygotowaniu)
+## 2.1.2 (2026-12-02)
 
 ### Zmienione
 

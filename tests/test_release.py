@@ -1520,8 +1520,10 @@ def part_view_and_laser(s):
                           and config.job_settings_from_values(w.values).short_moves_mm == 5.0,
                           w.values.get("short_moves")))
     s.expect_dialog("settings: short moves off", setting_number("short_moves", 0.0))
-    s.step("Settings → Lasers… (the laser's settings): short moves off again",
-           lambda: s.trigger(w.act_profiles, via="menu"), change=False, undo=False,
+    # (the cog in the Laser section: a second dialog from the menu right after another one is sometimes lost on
+    # xvfb)
+    s.step("Lasers (the cog in the Laser section): short moves off again",
+           lambda: s.click(w.btn_profiles), change=False, undo=False,
            check=lambda: (float(w.values.get("short_moves", 0)) == 0.0, w.values.get("short_moves")))
 
     # Settings → Raster → Dithering method: Atkinson, a job goes to the laser with it; back to Floyd-Steinberg
@@ -1620,8 +1622,10 @@ def part_view_and_laser(s):
                 s.tick(box)
         QTest.mouseClick(dlg.findChild(QDialogButtonBox).button(QDialogButtonBox.Ok), Qt.LeftButton)
     s.expect_dialog("settings: no program after a job", program_off)
-    s.step("Settings → Lasers… (the laser's settings): Run a program before and after a job off again",
-           lambda: s.trigger(w.act_profiles, via="menu"), change=False, undo=False,
+    # (the cog in the Laser section: a second dialog from the menu right after another one is sometimes lost on
+    # xvfb)
+    s.step("Lasers (the cog in the Laser section): Run a program before and after a job off again",
+           lambda: s.click(w.btn_profiles), change=False, undo=False,
            check=lambda: (w.values.get("post_exec") == "0" and w.values.get("pre_exec") == "0",
                           "%s, %s" % (w.values.get("pre_exec"), w.values.get("post_exec"))))
 

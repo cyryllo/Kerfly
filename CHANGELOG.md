@@ -7,7 +7,7 @@ Version numbers:
   10 when a new module is added);
 - the **third number** goes up for releases that only fix bugs.
 
-## 2.1.2 (unreleased)
+## 2.1.2 (2026-12-02)
 
 ### Changed
 
