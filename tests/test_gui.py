@@ -2864,6 +2864,26 @@ def main():
           grows and four and aligned and arrows and folded and remembered and unfolded,
           "(%s)" % [grows, frame_one, frame_many, four, aligned, pairs, arrows, folded, remembered, unfolded])
 
+    # 50v. Delete on a selected shape, many times (the program crashed: the bed's redraw let go of the old bed
+    # item after the scene had deleted it, the user's report 2026-12-02): every reference to the scene's items
+    # is dropped before the scene is cleared
+    dw2 = make_window(grid_mm="0")
+    dw2.show()
+    app.processEvents()
+    gone = 0
+    for i in range(25):
+        dw2._preview_drawn("rectangle" if i % 2 else "ellipse", QPointF(20 + i, 20), QPointF(60 + i, 50), False)
+        dw2.preview.select_element([dw2.elements[-1]])
+        app.processEvents()
+        dw2.act_delete.trigger()                       # what Del does (the window may have no focus here)
+        app.processEvents()
+        gone += not dw2.elements
+    clean = gone == 25 and dw2.preview.bed_item is not None
+    dw2._dirty = False
+    dw2.close()
+    check("Delete on a selected shape, 25 times: each one goes, no crash (the scene's items let go before "
+          "it is cleared)", clean, "(%d of 25)" % gone)
+
     # 51. the "window tells the truth" checks find what they should: a field not refreshed, an element
     # drawn elsewhere, a stale list row, a wrong layer list, a missing field; and a saved and reopened
     # project has the same state

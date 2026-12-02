@@ -1213,18 +1213,22 @@ class PreviewView(QGraphicsView):
         """Redraw the bed, the elements and the laser head (head in bed inches, y <= 0)."""
         self._rebuilding = True
         scene = self.scene()
-        self._snap_marker = None                 # deleted with the scene contents
+        # every Python reference to the scene's items is let go BEFORE they are deleted with it: an item made
+        # by Qt (the bed, a line being drawn, the measure) does not tell Python it is gone, and letting go of
+        # its wrapper afterwards touched freed memory (a crash on Delete: the user's report 2026-12-02, where
+        # `self.bed_item = bed` dropped the old bed after clear())
+        self._snap_marker = None
         self.node_editor.forget_graphics()
         self._guides = None
-        scene.clear()
-        # the line of a pen path or polyline being drawn went with the scene: forgotten here (kept, it broke
-        # every later mouse move and tool change after an undo while drawing: the user's report 2026-11-21);
-        # the next mouse move draws it again
+        # the line of a pen path or polyline being drawn goes with the scene; the next mouse move draws it again
+        # (kept, it broke every later mouse move and tool change after an undo while drawing: 2026-11-21)
         self._draw_item = None
+        self._measure_item = None
+        self.bed_item = None
         self._items, self._handles = [], []
+        scene.clear()
         bed_w, bed_h = bed_size_inches(values)
         self.units = values.get("units", "mm")
-        self._measure_item = None
         self.home_ur = bool(settings.home_upper_right)
         self.bed_w_mm = bed_w * MM
 
