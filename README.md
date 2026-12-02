@@ -134,9 +134,29 @@ version, system and board filled in; drag the report file into the form.
 There are forms for laser problems (wrong place, power or speed), other bugs,
 feature ideas and translation fixes. You can write in English or Polish.
 
+## Code signing policy
+
+The Windows installer is not code-signed yet, so Windows SmartScreen may warn
+before the first start (More info → Run anyway). Signing will come once the
+project is better known. The installers are built from this repository by
+GitHub Actions, only from releases a team member approves. Committers and reviewers: the
+[project members](https://github.com/cyryllo/Kerfly/graphs/contributors);
+approvers: [cyryllo](https://github.com/cyryllo) (owner). Privacy: Kerfly asks
+GitHub once a day whether a new version is out (Settings → Advanced switches
+it off) and sends nothing else; see the
+[privacy policy](https://cyryllo.github.io/Kerfly/privacy.html).
+
 ## Supporting the project
 
-Kerfly is free and stays free. You can help it grow:
+This software is free and open source, and it will stay that way. If you find it useful, you can buy me a coffee. Donations help cover servers, domains and test hardware.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-buycoffee.to-F2A33A?style=for-the-badge)](https://buycoffee.to/cyryllo)
+
+Link: https://buycoffee.to/cyryllo
+
+Note: buycoffee.to is a Polish service. Payments by card, Google Pay and Apple Pay are available.
+
+You can also help Kerfly grow:
 
 - **Use it and report what does not work**, or what you miss (see above).
   Every report becomes a test, so the same problem does not come back.
@@ -149,18 +169,6 @@ Kerfly is free and stays free. You can help it grow:
   Kerfly with your machines and new boards, ready material settings for them,
   mentioning Kerfly to your customers, or your own idea. Contact me through my
   GitHub profile, [@cyryllo](https://github.com/cyryllo).
-
-## Code signing policy
-
-The Windows installer is not code-signed yet, so Windows SmartScreen may warn
-before the first start (More info → Run anyway). Signing will come once the
-project is better known. The installers are built from this repository by
-GitHub Actions, only from releases a team member approves. Committers and reviewers: the
-[project members](https://github.com/cyryllo/Kerfly/graphs/contributors);
-approvers: [cyryllo](https://github.com/cyryllo) (owner). Privacy: Kerfly asks
-GitHub once a day whether a new version is out (Settings → Advanced switches
-it off) and sends nothing else; see the
-[privacy policy](https://cyryllo.github.io/Kerfly/privacy.html).
 
 ## License
 
