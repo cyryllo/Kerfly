@@ -93,7 +93,7 @@ the [user guide](https://cyryllo.github.io/Kerfly/guide.html).
   (Settings → Advanced → Language); a light or dark theme (Settings → View).
   Help → Keyboard shortcuts lists every key.
 
-**Kerfly 2.0 is stable and ready for everyday work.** Changes are in [CHANGELOG.md](CHANGELOG.md), plans in
+**Kerfly 2.1 is stable and ready for everyday work.** Changes are in [CHANGELOG.md](CHANGELOG.md), plans in
 [ROADMAP.md](ROADMAP.md).
 
 ## Drawing and editing: mouse and keys

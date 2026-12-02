@@ -244,7 +244,7 @@ Kerfly drives a real machine with a laser, so "it seems to work" is not enough:
 
 ## Status
 
-**Kerfly 2.0 is stable and ready for everyday work** with your laser:
+**Kerfly 2.1 is stable and ready for everyday work** with your laser:
 K40 and GRBL lasers, nesting on the bed, tools in windows with a preview.
 Features still marked *beta* (box dividers, the sliding lid, the rounded box
 with a living hinge, a USB port for each laser, short moves without stopping)

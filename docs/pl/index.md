@@ -246,7 +246,7 @@ Kerfly steruje prawdziwą maszyną z laserem, więc „chyba działa” to za ma
 
 ## Stan projektu
 
-**Kerfly 2.0 jest wersją stabilną, gotową do codziennej pracy** z laserem:
+**Kerfly 2.1 jest wersją stabilną, gotową do codziennej pracy** z laserem:
 lasery K40 i GRBL, układanie części na stole, narzędzia w oknach z
 podglądem. Funkcje oznaczone jeszcze jako *beta* (przegródki w pudełku,
 wysuwane wieczko, okrągłe pudełko z zawiasem, port USB dla każdego lasera,

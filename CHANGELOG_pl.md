@@ -3,18 +3,19 @@
 Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
 [CHANGELOG.md](CHANGELOG.md) (po angielsku).
 
-## 2.1.0 (w przygotowaniu)
+## 2.1.0 (2026-12-02)
 
 ### Dodane
 
 - **Wesprzyj projekt**: mały przycisk z filiżanką kawy na prawym końcu
   wstążki i Pomoc → Wesprzyj projekt (postaw mi kawę)… otwierają stronę
   autora na buycoffee.to (https://buycoffee.to/cyryllo). Kerfly jest darmowy
-  i taki zostanie.
+  i taki zostanie. To samo w README i na stronie, oraz przycisk Sponsor na
+  GitHubie.
 
 ### Zmienione
 
-- **Lewy panel bez zakładek** (docs/ui-mockups/PanelCombined): elementy,
+- **Lewy panel bez zakładek**: elementy,
   warstwy i sterowanie laserem widać naraz, więc przesuwanie głowicy nie
   wymaga już przełączania między Projektem a Laserem. Jedna kolumna:
   **Elementy** (lista w ramce tak wysokiej jak jej wiersze, przewijana w
@@ -31,6 +32,13 @@ Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
   wiersze warstw; sekcja Laser i przyciski zadania zawsze są widoczne w
   całości, a okna nie da się zmniejszyć bardziej. Strzał testowy (płyty M3)
   jest mały, po lewej od Idź do.
+
+### Poprawione
+
+- **Zamykanie się programu przy Del**: usunięcie zaznaczonego kształtu mogło
+  od razu zamknąć Kerfly (zwłaszcza na Linuksie): odświeżanie stołu puszczało
+  stary stół, gdy był już usunięty. Teraz wszystkie odwołania do elementów
+  stołu są puszczane wcześniej.
 
 ## 2.0.0 (2026-11-30)
 

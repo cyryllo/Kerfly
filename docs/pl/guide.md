@@ -9,7 +9,7 @@ other_lang: guide.html
 
 Kerfly steruje laserami CO2 klasy K40 z płytami Lihuiyu (rodzina M2 Nano) i
 laserami z płytą GRBL: układa projekty na stole lasera, pozwala je rysować i
-edytować oraz wysyła zadanie do lasera. Instrukcja dotyczy wersji 2.0.
+edytować oraz wysyła zadanie do lasera. Instrukcja dotyczy wersji 2.1.
 
 > Zawsze trzymaj rękę przy wyłączniku lasera i nigdy nie zostawiaj
 > pracującego lasera bez nadzoru.

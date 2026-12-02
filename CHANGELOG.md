@@ -7,18 +7,19 @@ Version numbers:
   10 when a new module is added);
 - the **third number** goes up for releases that only fix bugs.
 
-## 2.1.0 (unreleased)
+## 2.1.0 (2026-12-02)
 
 ### Added
 
 - **Support the project**: a small button with a coffee cup at the right end
   of the ribbon and Help → Support the project (buy me a coffee)… open the
   author's page on buycoffee.to (https://buycoffee.to/cyryllo). Kerfly is free
-  and stays free.
+  and stays free. The same in the README and on the website, and GitHub's
+  Sponsor button.
 
 ### Changed
 
-- **The left panel has no tabs** (docs/ui-mockups/PanelCombined): the
+- **The left panel has no tabs**: the
   elements, the layers and the laser's controls are in sight together, so
   moving the head no longer means switching between Design and Laser. One
   column: **Elements** (the list in a frame as tall as its rows, scrolling
@@ -35,6 +36,12 @@ Version numbers:
   element list gives way first, then the layers' rows; the Laser section and
   the job's buttons always stay whole, and the window cannot be made smaller
   than that. The test fire (M3 boards) sits small at the left of Go to.
+
+### Fixed
+
+- **A crash on Delete**: deleting a selected shape could close Kerfly at once
+  (on Linux especially): the bed's redraw let go of the old bed after it had
+  been deleted. Every reference to the bed view's items is now let go first.
 
 ## 2.0.0 (2026-11-30)
 
