@@ -86,6 +86,20 @@ below point to files in MeerK40t at commit `d511944e0` (September 2026).
 | ~~Material library (saved speed/power per material)~~ (done); export / import (done) | `gui/materialmanager.py`, `core/elements/materials.py` |
 | ~~Toolbar~~ (done; every new command gets a button), ~~themes~~ (done: light, dark, as the system) | `gui/ribbon.py`, `gui/themes.py` |
 
+## Laying out by eye: see through what is being moved (an idea for 2.2)
+
+A user's idea (2026-12-02): when several designs are on the bed and one is dragged, it is hard to see whether it
+runs into another one: a picture's white background covers what lies under it. Laying out is then done by feel
+(turning, moving, guessing), also with irregular parts fitted into each other on purpose.
+
+- [ ] While an element is dragged, the elements under it stay in sight:
+  - **vector designs and pictures with a white or transparent background** (PNG, SVG, a trace, a stamp): the white
+    background of the one being moved becomes see-through, only what will be burnt stays drawn;
+  - **photos** (JPG and the like, no transparency, a background that is part of the picture): the whole element
+    becomes partly see-through (about half) while it is moved, as it was afterwards.
+- [ ] Perhaps: the places where two designs really touch (lines or dark pixels over each other) marked red while
+  dragging, so the overlap is seen at once.
+
 ## New versions
 
 - [x] Step 1 (2026-11-12): once a day at start, a question to GitHub's list of
