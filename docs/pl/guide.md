@@ -60,8 +60,8 @@ edytować oraz wysyła zadanie do lasera. Instrukcja dotyczy wersji 2.0.
    lasera (napis na płycie, np. LASER-M2 albo LASER-M3) i **rozmiar stołu**,
    potem **Zapisz**. **Jednostki** (mm albo cale) są w **Ustawienia →
    Ustawienia… → Widok**.
-4. Włącz laser, podłącz kabel USB i naciśnij **Połącz** (Ctrl+I) na
-   zakładce **Laser**. Domyślnie Kerfly od razu bazuje
+4. Włącz laser, podłącz kabel USB i naciśnij **Połącz** (Ctrl+I) w sekcji
+   **Laser** lewego panelu. Domyślnie Kerfly od razu bazuje
    głowicę (przesuwa ją do lewego górnego rogu).
 
 Kerfly trzyma ustawienia w pliku `k40_whisperer.txt` w folderze domowym.
@@ -98,10 +98,15 @@ zapamiętują się od razu, bez zapisywania.
 
   ![Pasek opcji z zaznaczonym tekstem](../img/pl/options.png)
 
-- **Panel po lewej**: zakładka **Projekt** ma **Elementy** (z ich liczbą i
-  rozmiarem; na czerwono, gdy projekt wystaje poza stół) i **Warstwy**;
-  zakładka **Laser** ma laser w użyciu i przesuwa głowicę. Na dole, przy obu
-  zakładkach, przyciski zadania: **Obrys**, **Start**, **Pauza** i **Stop**.
+- **Panel po lewej**, jedna kolumna bez zakładek, więc wszystko widać naraz:
+  **Elementy** (z ich liczbą i rozmiarem; na czerwono, gdy projekt wystaje
+  poza stół), **Warstwy**, a na dole sekcja **Laser** (laser w użyciu,
+  przesuwanie głowicy) i przyciski zadania: **Obrys**, **Start**, **Pauza** i
+  **Stop**. Lista elementów i wiersze warstw przewijają się, każde w swojej
+  ramce, gdy jest ich dużo; sekcja Laser i przyciski zadania się nie ruszają.
+  Strzałka przed nazwą każdej sekcji zwija ją do samego nagłówka (w nagłówku
+  sekcji Laser dalej widać stan połączenia i pozycję głowicy); Kerfly
+  pamięta, co zwinąłeś.
 - **Pasek stanu** (dół): komunikaty, miejsce kursora myszy na stole (od
   pozycji bazowej, jak pola X i Y), rozmiar stołu, powiększenie (100%: cały
   stół) i stan połączenia z laserem.
@@ -127,11 +132,13 @@ wszystko, dopasuj widok, siatka.
 
 ## 3. Przesuwanie głowicy
 
-![Zakładka Laser](../img/pl/laser.png)
+![Sekcja Laser](../img/pl/laser.png)
 
-Zakładka **Laser** ma **Urządzenie** (laser w użyciu, stan połączenia,
-przyciski maszyny) i **Ruch głowicy** (strzałki, krok, idź do X / Y). Na
-górze jest lista **Twoich laserów**: przy dwóch laserach (np. laptop
+Sekcja **Laser**, na dole lewego panelu, mówi w nagłówku, czy laser jest
+połączony i gdzie jest głowica. Pod nim po lewej: przycisk połączenia, lista
+**Twoich laserów** i ich ustawienia; Bazuj, Odblokuj silniki i Projekt
+podąża za głowicą z **Krokiem** strzałek; **Idź do** X / Y; po prawej
+strzałki ruchu głowicy. Lista **Twoich laserów**: przy dwóch laserach (np. laptop
 przenoszony od jednego do drugiego) wybierasz ten, z którym pracujesz, i jego
 ustawienia (płyta, rozmiar stołu, pozycja bazowa, skala, moc, oś obrotowa,
 objazd konturu, programy przed zadaniem i po nim) trafiają do okna. Zębatka
@@ -152,13 +159,13 @@ kabla albo restarcie.
 
 | Przycisk | Co robi |
 |---|---|
-| Wtyczka (po lewej od strzałek) | **Połącz** z laserem (Ctrl+I); wtyczka i kropka pod listą laserów robią się zielone |
+| Wtyczka (po lewej od listy laserów) | **Połącz** z laserem (Ctrl+I); kropka w nagłówku sekcji Laser robi się zielona |
 | Domek | **Bazuj**: przesuwa głowicę do pozycji bazowej |
 | Otwarta kłódka | **Odblokuj silniki**: zwalnia je, żeby przesunąć głowicę ręką |
 | Celownik z łańcuchem | **Projekt podąża za głowicą** (Ctrl+Alt+H, wciśnięty po włączeniu), opis niżej |
-| Strzałki | Przesuwają głowicę o jeden **Krok** (pole pod strzałkami). **Ctrl+strzałki** na klawiaturze robią to samo |
+| Strzałki | Przesuwają głowicę o jeden **Krok** (pole obok strzałek; jego własne strzałki zmieniają go o 1 mm, można też wpisać dowolną wartość). **Ctrl+strzałki** na klawiaturze robią to samo |
 | Kropkowane narożniki i środek | Przesuwają głowicę do tego narożnika albo środka projektu, żeby zobaczyć, gdzie będzie cięcie. Projekt się nie przesuwa. Ctrl+7, Ctrl+9, Ctrl+5, Ctrl+1, Ctrl+3 |
-| Idź do X / Y, **Idź** | Bazuje, a potem jedzie głowicą do tej pozycji (odległość od pozycji bazowej; Ctrl+Alt+G) |
+| Idź do X / Y, przycisk ze strzałką | Bazuje, a potem jedzie głowicą do tej pozycji (odległość od pozycji bazowej; Ctrl+Alt+G) |
 
 Same strzałki na klawiaturze (bez Ctrl) przesuwają **zaznaczony element** na
 stole, nie głowicę.
@@ -312,7 +319,7 @@ grawer, obrys, cięcie.) Kształty wewnętrzne zawsze są cięte przed
 zewnętrznymi, żeby część nie wypadła przed wycięciem otworów: wewnątrz
 jednego elementu, a także gdy kształt leży w środku cięcia innego elementu
 (kółko narysowane po kwadracie, w którym leży).
-Przyciski ze strzałkami obok listy elementów (zakładka Projekt) przesuwają
+Przyciski ze strzałkami nad listą elementów przesuwają
 zaznaczone elementy: **Wyżej (wcześniej)** i **Niżej (później)** o jedno
 miejsce (PgUp, PgDown, gdy aktywny jest stół), **Na początek** i **Na koniec**
 na górę albo na dół listy (Ctrl+PgUp, Ctrl+PgDown). Grupy przesuwają się razem.
@@ -415,7 +422,7 @@ małym kawałku: to, jak bardzo arkusz się wygina, zależy od materiału.
 mostki, które trzymają element w arkuszu: ustaw ich liczbę (**Mostki**) i
 **Szer. mostka** na pasku opcji.
 
-**Lista elementów.** **Elementy** na zakładce **Projekt** pokazują wszystkie elementy z
+**Lista elementów.** Sekcja **Elementy** lewego panelu pokazuje wszystkie elementy z
 kolorami ich warstw. Klik w wiersz zaznacza element na stole (Ctrl / Shift:
 kilka); odznaczenie pola wyłącza element z zadania. Otwarty plik jest
 pokazany razem z folderem (**Klient A › projekt.svg**), więc pliki o tej samej
@@ -423,7 +430,7 @@ nazwie z różnych folderów łatwo odróżnić, a dolny pasek pokazuje foldery 
 plik projektu pod kursorem myszy (albo zaznaczonego); pełna ścieżka jest w
 podpowiedzi. Zapisane projekty pamiętają, skąd pochodzi każdy plik.
 
-![Zakładka Projekt](../img/pl/design.png)
+![Lewy panel: elementy, warstwy, laser i przyciski zadania](../img/pl/design.png)
 
 **Generatory.** Przycisk **Generatory** na wstążce (i menu **Generatory**),
 w trzech częściach (pudełka, elementy, testy i kalibracja), tworzy gotowe
@@ -573,9 +580,9 @@ regulacją mocy) i kolor. Odznaczona warstwa nie wchodzi do zadania.
 4. **Start** (F9) wykonuje wszystkie zaznaczone warstwy. **Pauza** na chwilę
    zatrzymuje laser, a ten sam przycisk wznawia pracę. **Stop** (Esc)
    natychmiast kończy zadanie; potem naciśnij **Bazowanie** przed następnym
-   zadaniem. Te przyciski zostają na dole lewego panelu, także gdy na małym
-   ekranie panel się przewija. Rolka myszy zmienia pole liczbowe albo listę
-   dopiero po kliknięciu w nie, więc przewijanie panelu nie zmieni
+   zadaniem. Te przyciski zostają na dole lewego panelu, także na małym
+   ekranie. Rolka myszy zmienia pole liczbowe albo listę
+   dopiero po kliknięciu w nie, więc przewijanie listy nie zmieni
    przypadkiem prędkości. Żeby wykonać jeden rodzaj pracy naraz (np. najpierw
    grawer, sprawdzenie, potem cięcie), włącz **Przyciski Grawer, Obrys i
    Cięcie przy Start** w Ustawienia → Widok: **Tylko grawer**, **Tylko obrys**
@@ -590,7 +597,7 @@ sprawdza, czy głowica przez całe zadanie i objazd zostaje na stole. Jeśli
 wyjechałaby poza stół o więcej niż 1 mm, nic nie zostanie wysłane, a pasek
 stanu poda krawędź i odległość.
 
-**Strzał testowy** (płyty M3, zakładka Laser): krótko odpala laser z mocą i
+**Strzał testowy** (płyty M3; przycisk z płomieniem po lewej od Idź do w sekcji Laser): krótko odpala laser z mocą i
 czasem ustawionymi obok przycisku.
 
 **Pliki EGV.** **Plik → Zapisz plik EGV…** zapisuje zadanie do pliku (nie
@@ -670,6 +677,11 @@ zmiany, **Anuluj** je porzuca.
 Kerfly jest dostępny po angielsku, polsku, niemiecku, hiszpańsku i
 francusku.
 
+**Wsparcie Kerfly.** Kerfly jest darmowy i taki zostanie. Jeśli Ci się
+przydaje, mały przycisk **Wesprzyj projekt** z filiżanką kawy na prawym końcu
+wstążki (albo **Pomoc → Wesprzyj projekt**) otwiera stronę autora na
+buycoffee.to, gdzie możesz postawić kawę: https://buycoffee.to/cyryllo
+
 **Nowe wersje.** Raz dziennie przy starcie Kerfly pyta GitHuba, gdzie jest
 publikowany, czy wyszła nowa wersja (nic o Tobie ani o Twojej pracy nie jest
 wysyłane). Gdy jest, informuje o tym pasek nad stołem: **Zobacz wydanie**
@@ -745,7 +757,7 @@ Częste problemy:
 
 | Problem | Co zrobić |
 |---|---|
-| „Laser nie jest połączony” | Naciśnij przycisk z wtyczką na zakładce Laser (Ctrl+I). W Linuksie wybierz **Laser → Zezwól na dostęp do USB lasera…** (przy paczce .deb reguła już jest: odłącz laser i podłącz ponownie), w Windows sprawdź sterownik libusb |
+| „Laser nie jest połączony” | Naciśnij przycisk z wtyczką w sekcji Laser (Ctrl+I). W Linuksie wybierz **Laser → Zezwól na dostęp do USB lasera…** (przy paczce .deb reguła już jest: odłącz laser i podłącz ponownie), w Windows sprawdź sterownik libusb |
 | Głowica jest gdzie indziej, niż pokazuje program | Naciśnij Bazowanie. Tak bywa po odblokowaniu osi, ręcznym przesunięciu głowicy i po Stop |
 | Element jest czerwony, Start nie działa | Element wystaje poza stół: przesuń go z powrotem |
 | Brakuje tekstu z SVG albo nie jest cięty | Zainstaluj Inkscape: zamienia tekst SVG na ścieżki |

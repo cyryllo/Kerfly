@@ -39,13 +39,29 @@ HEIGHT_ACTION = 44       # the job's buttons (Trace, Start, Pause, Stop), a dial
 HEIGHT_OPTION_ROW = 36   # one row of the options bar
 RIBBON_BUTTON = 56       # a big ribbon button (an icon over its label)
 OPTION_TITLE = 96        # the bold name at the start of a row of the options bar
-PANEL_WIDTH = 400        # the left panel (Design and Laser tabs), at least
+PANEL_WIDTH = 400        # the left panel (elements, layers and the laser in one column), at least
 PANEL_ROOM = 50          # the left panel: this much wider than its content needs (layer names, lists)
 RADIUS = 4               # rounded corners of buttons, fields and frames
 BUTTON_MIN_WIDTH = 88    # a dialog's footer buttons
 DIALOG_SMALL = 440       # the width of a small dialog (a question, a few fields)
 DIALOG_LARGE = 760       # the width of a large dialog (lists, settings, a preview)
 CORNER_PICKER = (112, 72)  # the picture of the bed with a radio button in each corner (a laser's home corner)
+# the left panel's sections (docs/ui-mockups/PanelCombined): their headers, the Laser section's controls
+PANEL_HEADER = 36        # a section's header (its fold arrow, title and the controls beside it)
+PANEL_FIELD_SMALL = 22   # the Laser section's small fields (Step, Go to X / Y) and the Go button
+PANEL_COMBO = 26         # the laser list and the square buttons beside it (connect, the laser's settings)
+PANEL_MACHINE_BUTTON = 32  # Home, Unlock, Design follows the head
+PANEL_JOG = 36           # a button of the jog pad (3 x 3)
+PANEL_LASER_HEIGHT = 3 * PANEL_JOG + 2 * SPACE_S     # the jog pad; the controls beside it as tall (116)
+PANEL_STEP_FIELD = 76    # the Step field (its arrows inside)
+PANEL_GOTO_FIELD = 62    # a Go to field (X or Y, no arrows)
+PANEL_TEST_POWER = 46    # the test fire's power ("100 %") and time ("1000 ms"), at the left of Go to (M3)
+PANEL_TEST_TIME = 56
+FONT_PANEL_SMALL = 10    # px: the Laser section's small fields and their captions
+FONT_PANEL_LABEL = 11    # px: the laser list, the head's position in the Laser header
+PANEL_ELEMENT_ROWS_MIN = 3   # a short window shrinks the element list first, down to this many rows
+PANEL_LAYER_ROWS_MIN = 2     # then the layers' rows, down to this many
+PANEL_LAYER_ROWS_MAX = 4     # the layers' frame grows with them up to this many rows, then scrolls
 
 TOKENS = {
     "light": {
@@ -68,6 +84,7 @@ TOKENS = {
         "start": "#2e7d32", "start_border": "#256b29", "stop": "#c62828", "stop_border": "#a32020",
         "action_ink": "#ffffff", "start_off": "#9e9e9e", "stop_off": "#bdbdbd", "off_bg": "#eceef1",
         "swatch_border": "#555555",
+        "support": "#c97a12",         # the coffee cup of "Support the project" (buycoffee.to's orange, darker on white)
     },
     "dark": {
         "window": "#30343a", "panel": "#2b2f34", "top_bar": "#2b2f35", "bar_light": "#2b2f34",
@@ -83,6 +100,7 @@ TOKENS = {
         "start": "#2e7d32", "start_border": "#1f5a23", "stop": "#c62828", "stop_border": "#8e1c1c",
         "action_ink": "#ffffff", "start_off": "#4a4f56", "stop_off": "#4a4f56", "off_bg": "#383d44",
         "swatch_border": "#9aa1ab",
+        "support": "#f2a33a",         # the coffee cup of "Support the project" (buycoffee.to's orange)
     },
 }
 
@@ -112,12 +130,14 @@ QPushButton#start:disabled, QPushButton#stop:disabled, QPushButton#pause:disable
     background: $off_bg; color: $caption; border: 1px solid $separator; }
 QPushButton#start { font-size: 13px; }
 
-/* the left panel (docs/ui-mockups/Main, LaserTab): flat, white, tabs underlined, the job's bar at the bottom */
+/* the left panel (docs/ui-mockups/PanelCombined): flat, white, one column of sections (Elements, Layers,
+   Laser), each list in a frame, the job's bar at the bottom */
 QWidget#left_panel { background: $panel; }
-QTabWidget#panel_tabs::pane { border: 0px; border-top: 1px solid $separator; }
-QTabWidget#panel_tabs QTabBar::tab { background: transparent; border: 0px; padding: 8px 12px; color: $hint;
-                                     font-size: 13px; }
-QTabWidget#panel_tabs QTabBar::tab:selected { color: $ink; font-weight: 600; border-bottom: 2px solid $accent; }
+QWidget[role="panel_section"][divider="true"] { border-top: 1px solid $divider; }
+QFrame#panel_frame { border: 1px solid $separator; border-radius: ${radius}px; background: $panel; }
+QWidget#layer_columns { background: $bar_light; border-bottom: 1px solid $divider; }
+QWidget[panel_font="small"] { font-size: ${font_small}px; }
+QWidget[panel_font="label"] { font-size: ${font_label}px; }
 QFrame#run_footer { background: $bar_light; border-top: 1px solid $separator; }
 QLabel[role="dot"] { background: $disabled; border-radius: 4px; }
 QLabel[role="dot"][state="ok"] { background: $ok; }
@@ -225,7 +245,8 @@ def canvas(key):
 
 
 def style_sheet(resolved=None):
-    return STYLE.substitute(TOKENS[resolved or _current], radius=RADIUS)
+    return STYLE.substitute(TOKENS[resolved or _current], radius=RADIUS, font_small=FONT_PANEL_SMALL,
+                            font_label=FONT_PANEL_LABEL)
 
 
 def make_style():

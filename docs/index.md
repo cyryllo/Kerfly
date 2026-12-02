@@ -158,7 +158,7 @@ description: Kerfly is free laser control software for K40 CO2 lasers with Lihui
 </div>
 
 <div class="showcase">
-  <div class="shot-col small"><a href="{{ img }}laser.png"><img loading="lazy" src="{{ img }}laser.png" alt="Laser tab with connect, home, jog arrows and corner buttons"></a></div>
+  <div class="shot-col small"><a href="{{ img }}laser.png"><img loading="lazy" src="{{ img }}laser.png" alt="The Laser section with connect, home, jog arrows and corner buttons"></a></div>
   <div class="text-col">
     <h3>Full control of the machine</h3>
     <ul>

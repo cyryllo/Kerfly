@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-11-30 22:57+0100\n"
+"POT-Creation-Date: 2026-12-02 19:01+0100\n"
 "PO-Revision-Date: 2026-11-03 21:00+0000\n"
 "Last-Translator: Kerfly contributors\n"
 "Language: fr\n"
@@ -218,6 +218,9 @@ msgstr "&Simuler la tâche…"
 
 msgid "&Snap to grid"
 msgstr "&Aimanter à la grille"
+
+msgid "&Support the project (buy me a coffee)…"
+msgstr "&Soutenir le projet (offrez-moi un café)…"
 
 msgid "&Undo"
 msgstr "&Annuler"
@@ -998,9 +1001,6 @@ msgstr "Profondeur"
 msgid "Depth of the box (front to back)"
 msgstr "Profondeur de la boîte (de l'avant à l'arrière)"
 
-msgid "Design"
-msgstr "Dessin"
-
 msgid "Design &follows the head"
 msgstr "Le dessin &suit la tête"
 
@@ -1019,9 +1019,6 @@ msgid ""
 msgstr ""
 "Détail : de combien le contour peut s'écarter des bords des pixels (moins"
 " : plus de nœuds, plus proche de l'image)"
-
-msgid "Device"
-msgstr "Appareil"
 
 #, python-format
 msgid "Diagnostic report saved: %s"
@@ -1377,6 +1374,12 @@ msgstr "Retourner les éléments sélectionnés de gauche à droite"
 msgid "Flip the selected elements top to bottom"
 msgstr "Retourner les éléments sélectionnés de haut en bas"
 
+msgid "Fold or unfold this section"
+msgstr "Replier ou déplier cette section"
+
+msgid "Fold this section"
+msgstr "Replier cette section"
+
 msgid "Font"
 msgstr "Police"
 
@@ -1510,9 +1513,6 @@ msgstr "Génération des données laser…"
 msgctxt "toolbar"
 msgid "Generators"
 msgstr "Générateurs"
-
-msgid "Go"
-msgstr "Aller"
 
 msgid "Go to"
 msgstr "Aller à"
@@ -1913,6 +1913,13 @@ msgid "Kerfly could not be added: %s"
 msgstr "Kerfly n'a pas pu être ajouté : %s"
 
 msgid ""
+"Kerfly is free and stays free. If it is useful to you, you can buy its "
+"author a coffee (buycoffee.to, opens in the browser)"
+msgstr ""
+"Kerfly est gratuit et le restera. S'il vous est utile, vous pouvez offrir"
+" un café à son auteur (buycoffee.to, s'ouvre dans le navigateur)"
+
+msgid ""
 "Kerfly is in the applications menu, and .kerfly projects open in Kerfly "
 "with a double click.\n"
 "\n"
@@ -2070,6 +2077,9 @@ msgstr "Longueur du peigne avant la coupe"
 
 msgid "Length of the scale"
 msgstr "Longueur de l'échelle"
+
+msgid "Length of the test fire"
+msgstr "Durée du tir d'essai"
 
 msgid "Letter spacing"
 msgstr "Espacement des lettres"
@@ -2913,6 +2923,9 @@ msgstr "Puissance de la première ligne"
 
 msgid "Power of the last row"
 msgstr "Puissance de la dernière ligne"
+
+msgid "Power of the test fire"
+msgstr "Puissance du tir d'essai"
 
 msgid "Power to (%)"
 msgstr "Puissance à (%)"
@@ -3809,6 +3822,10 @@ msgstr "Style"
 msgid "Sunburst"
 msgstr "Rayons"
 
+msgctxt "toolbar"
+msgid "Support the project"
+msgstr "Soutenir le projet"
+
 msgid "Symmetric"
 msgstr "Symétrique"
 
@@ -3910,6 +3927,9 @@ msgstr ""
 
 msgid "Text; press Enter for a new line"
 msgstr "Texte ; Entrée pour une nouvelle ligne"
+
+msgid "Thank you! The support page opens in the browser."
+msgstr "Merci ! La page de soutien s'ouvre dans le navigateur."
 
 msgid "That corner of the design is outside the laser bed."
 msgstr "Ce coin du dessin est en dehors du plateau du laser."
@@ -4085,9 +4105,6 @@ msgstr "Le laser ne répond pas (%s tentatives). Appuyez sur Arrêt pour abandon
 
 msgid "The laser did something wrong"
 msgstr "Le laser a fait quelque chose de travers"
-
-msgid "The laser in use"
-msgstr "Le laser utilisé"
 
 msgid ""
 "The laser in use: choosing another one puts its settings (board, bed, "
@@ -4485,6 +4502,9 @@ msgstr "Souligné (Ctrl+U)"
 msgctxt "toolbar"
 msgid "Undo"
 msgstr "Annuler"
+
+msgid "Unfold this section"
+msgstr "Déplier cette section"
 
 msgid "Unfreeze complete"
 msgstr "Laser débloqué"
@@ -5714,4 +5734,16 @@ msgstr ""
 #~ "Annuler toutes les modifications faites "
 #~ "dans cette barre depuis qu'elle montre"
 #~ " cette forme ou cet outil"
+
+#~ msgid "Design"
+#~ msgstr "Dessin"
+
+#~ msgid "Device"
+#~ msgstr "Appareil"
+
+#~ msgid "Go"
+#~ msgstr "Aller"
+
+#~ msgid "The laser in use"
+#~ msgstr "Le laser utilisé"
 

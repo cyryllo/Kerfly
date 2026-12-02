@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-11-30 22:57+0100\n"
+"POT-Creation-Date: 2026-12-02 19:01+0100\n"
 "PO-Revision-Date: 2026-11-03 21:00+0000\n"
 "Last-Translator: Kerfly contributors\n"
 "Language: es\n"
@@ -218,6 +218,9 @@ msgstr "&Simular trabajo…"
 
 msgid "&Snap to grid"
 msgstr "A&justar a la cuadrícula"
+
+msgid "&Support the project (buy me a coffee)…"
+msgstr "&Apoyar el proyecto (invítame a un café)…"
 
 msgid "&Undo"
 msgstr "&Deshacer"
@@ -996,9 +999,6 @@ msgstr "Profundidad"
 msgid "Depth of the box (front to back)"
 msgstr "Profundidad de la caja (de delante a atrás)"
 
-msgid "Design"
-msgstr "Diseño"
-
 msgid "Design &follows the head"
 msgstr "El diseño &sigue al cabezal"
 
@@ -1017,9 +1017,6 @@ msgid ""
 msgstr ""
 "Detalle: cuánto puede alejarse el contorno de los bordes de los píxeles "
 "(menos: más nodos, más fiel a la imagen)"
-
-msgid "Device"
-msgstr "Dispositivo"
 
 #, python-format
 msgid "Diagnostic report saved: %s"
@@ -1375,6 +1372,12 @@ msgstr "Reflejar los elementos seleccionados de izquierda a derecha"
 msgid "Flip the selected elements top to bottom"
 msgstr "Reflejar los elementos seleccionados de arriba abajo"
 
+msgid "Fold or unfold this section"
+msgstr "Contraer o expandir esta sección"
+
+msgid "Fold this section"
+msgstr "Contraer esta sección"
+
 msgid "Font"
 msgstr "Fuente"
 
@@ -1506,9 +1509,6 @@ msgstr "Generando datos del láser…"
 msgctxt "toolbar"
 msgid "Generators"
 msgstr "Generadores"
-
-msgid "Go"
-msgstr "Ir"
 
 msgid "Go to"
 msgstr "Ir a"
@@ -1904,6 +1904,13 @@ msgid "Kerfly could not be added: %s"
 msgstr "No se pudo añadir Kerfly: %s"
 
 msgid ""
+"Kerfly is free and stays free. If it is useful to you, you can buy its "
+"author a coffee (buycoffee.to, opens in the browser)"
+msgstr ""
+"Kerfly es gratuito y lo seguirá siendo. Si te resulta útil, puedes "
+"invitar a su autor a un café (buycoffee.to, se abre en el navegador)"
+
+msgid ""
 "Kerfly is in the applications menu, and .kerfly projects open in Kerfly "
 "with a double click.\n"
 "\n"
@@ -2059,6 +2066,9 @@ msgstr "Longitud del peine antes de cortar"
 
 msgid "Length of the scale"
 msgstr "Longitud de la escala"
+
+msgid "Length of the test fire"
+msgstr "Duración del disparo de prueba"
 
 msgid "Letter spacing"
 msgstr "Espaciado de letras"
@@ -2900,6 +2910,9 @@ msgstr "Potencia de la primera fila"
 
 msgid "Power of the last row"
 msgstr "Potencia de la última fila"
+
+msgid "Power of the test fire"
+msgstr "Potencia del disparo de prueba"
 
 msgid "Power to (%)"
 msgstr "Potencia hasta (%)"
@@ -3784,6 +3797,10 @@ msgstr "Estilo"
 msgid "Sunburst"
 msgstr "Rayos"
 
+msgctxt "toolbar"
+msgid "Support the project"
+msgstr "Apoyar el proyecto"
+
 msgid "Symmetric"
 msgstr "Simétrico"
 
@@ -3887,6 +3904,9 @@ msgstr ""
 
 msgid "Text; press Enter for a new line"
 msgstr "Texto; Intro para una línea nueva"
+
+msgid "Thank you! The support page opens in the browser."
+msgstr "¡Gracias! La página de apoyo se abre en el navegador."
 
 msgid "That corner of the design is outside the laser bed."
 msgstr "Esa esquina del diseño está fuera del área de trabajo."
@@ -4066,9 +4086,6 @@ msgstr ""
 
 msgid "The laser did something wrong"
 msgstr "El láser hizo algo mal"
-
-msgid "The laser in use"
-msgstr "El láser en uso"
 
 msgid ""
 "The laser in use: choosing another one puts its settings (board, bed, "
@@ -4459,6 +4476,9 @@ msgstr "Subrayado (Ctrl+U)"
 msgctxt "toolbar"
 msgid "Undo"
 msgstr "Deshacer"
+
+msgid "Unfold this section"
+msgstr "Expandir esta sección"
 
 msgid "Unfreeze complete"
 msgstr "Láser descongelado"
@@ -5676,4 +5696,16 @@ msgstr ""
 #~ "Deshacer todos los cambios hechos en "
 #~ "esta barra desde que muestra esta "
 #~ "forma o herramienta"
+
+#~ msgid "Design"
+#~ msgstr "Diseño"
+
+#~ msgid "Device"
+#~ msgstr "Dispositivo"
+
+#~ msgid "Go"
+#~ msgstr "Ir"
+
+#~ msgid "The laser in use"
+#~ msgstr "El láser en uso"
 

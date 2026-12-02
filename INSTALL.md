@@ -124,7 +124,7 @@ Keep a hand on the laser's power switch.
    and the **home corner** (a picture of the bed: the corner the head goes to
    when homing, usually the upper left), then **Save**; the units are in
    Settings → Settings… → View.
-2. **Laser** tab → **Connect** (plug icon). The head homes to the home
+2. **Connect** (plug icon) in the **Laser** section of the left panel. The head homes to the home
    corner.
 3. Jog the head with the arrows and check the directions.
 4. Draw a 20 × 20 mm rectangle and run **Trace boundary** with the laser off.

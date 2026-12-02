@@ -13,10 +13,10 @@ from PySide6.QtCore import QItemSelectionModel, QSize, Qt, QTimer
 from PySide6.QtCore import QLocale
 from PySide6.QtGui import QAction, QColor, QIcon, QKeySequence, QPixmap
 from PySide6.QtGui import QActionGroup
-from PySide6.QtWidgets import (QAbstractItemView, QApplication, QComboBox, QDockWidget, QDoubleSpinBox, QFileDialog,
-                               QGridLayout, QHBoxLayout, QInputDialog, QLabel,
+from PySide6.QtWidgets import (QAbstractItemView, QAbstractSpinBox, QApplication, QComboBox, QDockWidget,
+                               QDoubleSpinBox, QFileDialog, QGridLayout, QHBoxLayout, QInputDialog, QLabel,
                                QMainWindow, QMenu, QMessageBox, QProgressBar,
-                               QPushButton, QScrollArea, QSpinBox, QTabWidget, QToolBar, QToolButton,
+                               QPushButton, QSpinBox, QToolBar, QToolButton,
                                QVBoxLayout, QWidget, QFrame, QSizePolicy)
 
 from kerfly import __version__
@@ -50,10 +50,7 @@ from kerfly.gui.layers_panel import LayersPanel
 from kerfly.gui.materials_dialog import MaterialsDialog
 from kerfly.gui.worker import EgvSendWorker, GrblJobWorker, JobWorker, LayersJobWorker, RasterLayersWorker
 
-# jog pad: 3 rows as tall as the machine column beside it (4 buttons of 56 px, spacing 4)
-# the jog pad's buttons: its three rows as tall as the column of the four machine buttons beside it
-JOG_BUTTON = (4 * theme.HEIGHT_ACTION + 3 * theme.SPACE_S - 2 * theme.SPACE_S) // 3
-JOG_ICON = theme.ICON_LARGE
+SUPPORT_URL = "https://buycoffee.to/cyryllo"      # supporting the project (README, the website, Help menu)
 _PERCENT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%\s*$")   # progress percentage at the end of a message
 IMAGE_PATTERNS = " ".join("*" + e for e in loaders.IMAGE_EXTENSIONS)
 
@@ -426,6 +423,10 @@ class MainWindow(QMainWindow):
         self.act_report_problem = self._action(
             _("Report a &problem on GitHub\u2026"), self.report_problem, None,
             _("Save the diagnostic report and open the bug report form on GitHub"))
+        self.act_support = self._action(
+            _("&Support the project (buy me a coffee)\u2026"), self.support_project, None,
+            _("Kerfly is free and stays free. If it is useful to you, you can buy its author a coffee "
+              "(buycoffee.to, opens in the browser)"))
 
         mb = self.menuBar()
         m = mb.addMenu(_("&File"))
@@ -522,6 +523,7 @@ class MainWindow(QMainWindow):
         m.addAction(self.act_report)
         m.addAction(self.act_log_folder)
         m.addSeparator()
+        m.addAction(self.act_support)
         m.addAction(self.act_about)
 
         self._build_toolbar()
@@ -670,7 +672,29 @@ class MainWindow(QMainWindow):
             v.addWidget(caption)
             self._ribbon_groups.append(group)
             tb.addWidget(group)
+        # Support the project: small, at the right end of the ribbon, out of the way of the work (the user's
+        # wish 2026-12-02); its coffee cup in buycoffee.to's orange
+        spacer = QWidget()
+        spacer.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+        tb.addWidget(spacer)
+        self.act_support.setIcon(icons.tabler("coffee", theme.token("support")))
+        self.act_support.setIconText(C_("toolbar", "Support the project"))
+        self.btn_support = QToolButton()
+        self.btn_support.setObjectName("support_button")
+        self.btn_support.setDefaultAction(self.act_support)
+        self.btn_support.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+        self.btn_support.setIconSize(QSize(theme.ICON, theme.ICON))
+        self.btn_support.setAutoRaise(True)
+        self.btn_support.setToolTip(self.act_support.statusTip())
+        tb.addWidget(self.btn_support)
         self.addToolBar(tb)
+
+    def support_project(self):
+        """Help → Support the project: the author's page on buycoffee.to, in the browser."""
+        from PySide6.QtCore import QUrl
+        from PySide6.QtGui import QDesktopServices
+        QDesktopServices.openUrl(QUrl(SUPPORT_URL))
+        self.status(_("Thank you! The support page opens in the browser."))
 
     def _build_tool_strip(self):
         """Vertical strip of drawing tools on the right of the bed view (like LightBurn's)."""
@@ -2031,43 +2055,91 @@ class MainWindow(QMainWindow):
             fit_spin(w, samples[kind])
         return w
 
-    def _panel_header(self, title, *extra):
-        """A section's header in the left panel: its bold title, then other widgets (HEIGHT_OPTION_ROW)."""
+    def _panel_section(self, key, title, *extra, divider=True):
+        """A section's header in the left panel (docs/ui-mockups/PanelCombined): its fold arrow, bold title,
+        then other widgets (PANEL_HEADER tall); `divider`: a line above it. The section's body is folded with
+        _set_fold(key) (the bodies are given in _panel_folds)."""
         box = QWidget()
-        box.setFixedHeight(theme.HEIGHT_OPTION_ROW)
+        box.setFixedHeight(theme.PANEL_HEADER)
+        box.setAttribute(Qt.WA_StyledBackground, True)          # (its line on top comes from the style sheet)
+        widgets.set_role(box, "panel_section")
+        box.setProperty("divider", divider)
         h = QHBoxLayout(box)
-        h.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_M, 0)
-        h.setSpacing(theme.SPACE_M)
+        h.setContentsMargins(theme.SPACE_S, 0, theme.SPACE_M, 0)
+        h.setSpacing(theme.SPACE_S)
+        arrow = widgets.icon_button("chevron-down", _("Fold or unfold this section"))
+        arrow.setObjectName("fold_" + key)
+        arrow.clicked.connect(lambda _c=False, k=key: self._set_fold(k, not self._folded.get(k, False)))
+        h.addWidget(arrow)
         h.addWidget(widgets.section_title(title))
         for w in extra:
             h.addWidget(w)
         if not extra:
             h.addStretch(1)
+        self._fold_arrows[key] = arrow
         return box
 
+    def _set_fold(self, key, folded, remember=True):
+        """Fold a section of the left panel (its header alone, the Laser one still showing the connection and
+        the head's position) or unfold it; remembered between sessions (window.ini)."""
+        self._folded[key] = folded
+        arrow = self._fold_arrows[key]
+        arrow.setIcon(icons.tabler("chevron-right" if folded else "chevron-down"))
+        arrow.setToolTip(_("Unfold this section") if folded else _("Fold this section"))
+        for w in self._panel_folds.get(key, ()):
+            if w is self.element_list_box or w is self.empty_state:
+                self._show_element_list()                # (which of the two shows depends on the design)
+            else:
+                w.setVisible(not folded and not getattr(w, "_hidden_by_state", False))
+        QTimer.singleShot(0, self, self._fit_window_minimum)      # a folded section needs less height
+        if remember:
+            try:
+                settings = self._window_settings()
+                settings.setValue("panel/folded_" + key, folded)
+                settings.sync()
+            except Exception:
+                pass
+
+    def _show_element_list(self):
+        """The element list, or the empty state when nothing is on the bed; neither while the section is
+        folded."""
+        folded = self._folded.get("elements", False)
+        self.element_list_box.setVisible(not folded and bool(self.elements))
+        self.empty_state.setVisible(not folded and not self.elements)
+        self._fit_element_list()
+
+    def _fit_element_list(self):
+        """The element list's frame as tall as its shown rows (groups folded or not), at least
+        PANEL_ELEMENT_ROWS_MIN rows; the room under it goes to the panel's spacer above the Laser section."""
+        from PySide6.QtWidgets import QTreeWidgetItemIterator
+        lst = self.element_list
+        shown = 0
+        it = QTreeWidgetItemIterator(lst)
+        while it.value() is not None:                       # the rows shown now: inside unfolded groups only
+            item, parent = it.value(), it.value().parent()
+            while parent is not None and parent.isExpanded():
+                parent = parent.parent()
+            shown += parent is None and not item.isHidden()
+            it += 1
+        row = lst.sizeHintForRow(0) if lst.topLevelItemCount() else 0
+        height = max(lst.minimumHeight(), shown * max(row, 1) + 2 * lst.frameWidth())
+        margins = self.element_list_box.layout().contentsMargins()
+        self.element_list_box.setMaximumHeight(height + margins.top() + margins.bottom())
+
     def _build_panel(self):
-        # the left panel (docs/ui-mockups/Main and LaserTab): flat, two tabs, Design (elements, layers) and
-        # Laser (the device, moving the head); the job's buttons in a bar at its bottom, under both tabs
+        # the left panel (docs/ui-mockups/PanelCombined): one column without tabs, so the elements, the layers
+        # and the laser's controls are seen together. Elements and Layers on top (only their lists scroll,
+        # each in its frame), the Laser section pinned below them, then the job's buttons at the bottom
         panel = QWidget()
         panel.setObjectName("left_panel")
         panel.setAttribute(Qt.WA_StyledBackground, True)
         layout = QVBoxLayout(panel)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
-        self.tabs = QTabWidget()
-        self.tabs.setObjectName("panel_tabs")
-        self.tabs.setDocumentMode(True)
-        design_page, laser_page = QWidget(), QWidget()
-        design_layout = QVBoxLayout(design_page)
-        laser_layout = QVBoxLayout(laser_page)
-        for lay in (design_layout, laser_layout):
-            lay.setContentsMargins(0, 0, 0, theme.SPACE_L)
-            lay.setSpacing(0)
-        self.tabs.addTab(design_page, _("Design"))
-        self.tabs.addTab(laser_page, _("Laser"))
-        layout.addWidget(self.tabs, 1)
+        self.left_panel = panel
+        self._folded, self._fold_arrows, self._panel_folds = {}, {}, {}
 
-        # --- Elements: the count and size of the design, the job order buttons, the list
+        # --- Elements: the count and size of the design, the job order buttons, the list (all the free height)
         self.design_label = widgets.hint(_("No design loaded"), wrap=False)
         self.design_label.setMinimumWidth(0)
         order_buttons = []
@@ -2079,14 +2151,13 @@ class MainWindow(QMainWindow):
             b.setToolTip("%s (%s)\n%s" % (act.text().replace("&", ""), act.shortcut().toString(),
                                           act.statusTip()))
             order_buttons.append(b)
-        self.element_header = self._panel_header(_("Elements"), self.design_label, *order_buttons)
-        design_layout.addWidget(self.element_header)
+        self.element_header = self._panel_section("elements", _("Elements"), self.design_label, *order_buttons,
+                                                  divider=False)
+        layout.addWidget(self.element_header)
         self.design_label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.design_label.parentWidget().layout().setStretchFactor(self.design_label, 1)
         from kerfly.gui.element_tree import ElementTree
         self.element_list = ElementTree()
-        # fills the free height of the Design tab
-        self.element_list.setMinimumHeight(self.element_list.fontMetrics().lineSpacing() * 4 + 8)
         self.element_list.setToolTip(_("Untick an element to leave it out of the job"))
         self.element_list.itemChanged.connect(self._element_item_changed)
         self.element_list.setSelectionMode(QAbstractItemView.ExtendedSelection)   # Ctrl / Shift: several
@@ -2101,9 +2172,21 @@ class MainWindow(QMainWindow):
         self.element_list.viewport().installEventFilter(self)
         self.element_list_box = QWidget()
         lb = QHBoxLayout(self.element_list_box)
-        lb.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_L, 0)
+        lb.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_L, theme.SPACE_M)
         lb.addWidget(self.element_list, 1)
-        design_layout.addWidget(self.element_list_box, 1)
+        # as tall as its rows (no empty frame: the user's wish), at most the panel's free height, then it
+        # scrolls inside its frame; on a short window it gives way first: its size hint is ignored, so the
+        # layout shrinks it before the layers' frame (whose hint is its rows), down to PANEL_ELEMENT_ROWS_MIN
+        # rows. Its height cap follows the rows (_fit_element_list)
+        row_height = max(self.element_list.fontMetrics().height(), self.element_list.iconSize().height()) \
+            + 2 * theme.SPACE_S
+        self.element_list.setMinimumHeight(theme.PANEL_ELEMENT_ROWS_MIN * row_height
+                                           + 2 * self.element_list.frameWidth())
+        self.element_list_box.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Ignored)
+        self.element_list_box.setMinimumHeight(self.element_list.minimumHeight() + theme.SPACE_M)
+        layout.addWidget(self.element_list_box, 1)
+        self.element_list.itemExpanded.connect(lambda _i: self._fit_element_list())
+        self.element_list.itemCollapsed.connect(lambda _i: self._fit_element_list())
         # nothing on the bed yet: what to do, in the list's place (instead of an empty panel)
         self.empty_state = QWidget()
         ev = QVBoxLayout(self.empty_state)
@@ -2138,7 +2221,12 @@ class MainWindow(QMainWindow):
         row.addStretch(1)
         ev.addLayout(row)
         ev.addStretch(1)
-        design_layout.addWidget(self.empty_state, 1)
+        # the same room as the list: on a short window it gives way first too (its picture and buttons may be
+        # cut, but the Laser section and Start stay in sight)
+        self.empty_state.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Ignored)
+        self.empty_state.setMinimumHeight(self.element_list_box.minimumHeight())
+        layout.addWidget(self.empty_state, 1)
+        self._panel_folds["elements"] = (self.element_list_box, self.empty_state)
 
         # --- the options bar's first row, always the same: the selection's position and size, rotation, layer
         self.selection_box = QWidget()
@@ -2198,75 +2286,193 @@ class MainWindow(QMainWindow):
         sb.addStretch(1)
         self.selection_row.layout().addWidget(self.selection_box, 1)
 
-        # --- Laser tab, Device: the laser in use (one at a time: its profile sets the board, bed, power, ...),
-        # whether it is connected, the machine's buttons
-        laser_layout.addWidget(self._panel_header(_("Device")))
-        profile_row = QHBoxLayout()
-        profile_row.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_L, 0)
-        profile_row.setSpacing(theme.SPACE_M)
+        # --- Layers: the material and its library in the header, then the layers' frame (its column headers
+        # fixed, the rows scrolling inside it past PANEL_LAYER_ROWS_MAX), "+ Add layer" and the total time
+        self.layers_panel = LayersPanel()
+        self.layers_panel.changed.connect(self._layer_changed)
+        self.layers_panel.structure_changed.connect(self._layers_structure_changed)
+        self.layers_panel.add_layer.connect(self.add_layer)
+        self.layers_panel.remove_layer.connect(self.remove_layer)
+        self.layers_panel.material_chosen.connect(self.apply_material)
+        self.layers_panel.manage_materials.connect(self.edit_materials)
+        self.layers_panel.calc_raster.connect(self.calculate_raster_time)
+        # longer headers (other languages) or a power column: the panel as wide as the table needs
+        self.layers_panel.columns_changed.connect(lambda: QTimer.singleShot(0, self, self._fit_panel_width))
+        self.layers_panel.set_materials([m.name for m in self.materials])
+        self.btn_calc_time = self.layers_panel.add_button       # disabled while busy, like before
+        material = self.layers_panel.material
+        material.setMinimumContentsLength(6)                  # it shares the header with the title
+        self.layers_header = self._panel_section("layers", _("Layers"), material,
+                                                 self.layers_panel.manage_button)
+        self.layers_header.layout().setStretchFactor(material, 1)
+        layout.addWidget(self.layers_header)
+        layers_box = QWidget()
+        lv = QVBoxLayout(layers_box)
+        lv.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_L, theme.SPACE_M)
+        lv.addWidget(self.layers_panel)
+        layers_box.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
+        layout.addWidget(layers_box)
+        self._panel_folds["layers"] = (layers_box,)
+        # the room left when Elements is folded (the Laser section stays at the bottom); none otherwise, as
+        # the element list has a stretch and this spacer none
+        layout.addStretch(0)
+
+        # --- Laser, pinned: the header says whether it is connected and where the head is; below, the
+        # machine's controls on the left and the jog pad on the right, as tall as each other
+        self.laser_dot = widgets.status_dot()
+        self.laser_label = widgets.hint("", wrap=False)
+        self.laser_label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self.head_label = widgets.hint("", wrap=False)
+        self.head_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        self.head_label.setProperty("panel_font", "label")
+        laser_header = self._panel_section("laser", _("Laser"), self.laser_dot, self.laser_label, self.head_label)
+        laser_header.layout().setStretchFactor(self.laser_label, 1)
+        laser_header.layout().insertSpacing(2, theme.SPACE_S)      # the dot a little apart from the title
+        self.laser_header = laser_header
+
+        def machine_button(icon, tip, slot, size):
+            """A square, icon-only button of the machine (its name and key in the tooltip)."""
+            b = QPushButton(icons.tabler(icon), "")
+            b.setIconSize(QSize(theme.ICON, theme.ICON))
+            b.setFixedSize(size, size)
+            b.setToolTip(tip)
+            b.clicked.connect(slot)
+            return b
+        small = theme.PANEL_FIELD_SMALL
+        # row a: connect, the laser in use (one at a time: its profile sets the board, bed, power, ...), its
+        # settings
+        self.btn_connect = machine_button("plug-connected", _("Connect to the laser") + " (Ctrl+I)",
+                                          self.connect_laser, theme.PANEL_COMBO)
         self.profile_box = QComboBox()
         self.profile_box.setToolTip(_("The laser in use: choosing another one puts its settings (board, bed, "
                                       "power, rotary, ...) into the window"))
         self.profile_box.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
-        self.profile_box.setMinimumContentsLength(14)
+        self.profile_box.setMinimumContentsLength(8)
+        self.profile_box.setFixedHeight(theme.PANEL_COMBO)
+        self.profile_box.setProperty("panel_font", "label")
         self.profile_box.activated.connect(lambda _i: self.switch_profile(self.profile_box.currentText()))
-        profile_row.addWidget(widgets.icon_pixmap_label("laser", _("The laser in use")))
-        profile_row.addWidget(self.profile_box, 1)
         # the cog: the action's own icon (a button's icon would give way to the action's empty one, showing
         # its text cut to "L…y" instead)
         self.act_profiles.setIcon(icons.tabler("settings"))
         manage = widgets.icon_button(action=self.act_profiles)
         manage.setToolTip(_("Your lasers and their settings (board, bed, homing, power, trace, rotary, USB)"))
+        manage.setFixedSize(theme.PANEL_COMBO, theme.PANEL_COMBO)
         self.btn_profiles = manage
-        profile_row.addWidget(manage)
-        laser_layout.addLayout(profile_row)
+        row_a = QHBoxLayout()
+        row_a.setSpacing(theme.SPACE_S)
+        row_a.addWidget(self.btn_connect)
+        row_a.addWidget(self.profile_box, 1)
+        row_a.addWidget(manage)
         self._refresh_profile_box()
-        state = QHBoxLayout()
-        state.setContentsMargins(theme.SPACE_L, theme.SPACE_M, theme.SPACE_L, 0)
-        state.setSpacing(theme.SPACE_M)
-        self.laser_dot = widgets.status_dot()
-        self.laser_label = widgets.hint("", wrap=False)
-        state.addWidget(self.laser_dot)
-        state.addWidget(self.laser_label, 1)
-        laser_layout.addLayout(state)
-        # the machine's buttons: square, icons only (their names and keys in the tooltips), in a column left
-        # of the jog pad (they are added there, below)
-        def machine_button(icon, tip, slot):
-            b = QPushButton(icons.tabler(icon), "")
-            b.setIconSize(QSize(theme.ICON_LARGE, theme.ICON_LARGE))
-            b.setFixedSize(theme.HEIGHT_ACTION, theme.HEIGHT_ACTION)
-            b.setToolTip(tip)
-            b.clicked.connect(slot)
-            return b
-        self.btn_connect = machine_button("plug-connected", _("Connect to the laser") + " (Ctrl+I)",
-                                          self.connect_laser)
-        self.btn_home = machine_button("home", _("Home: move the head to the home corner"), self.home)
+        # row b: Home, Unlock, Design follows the head; the step of the arrows at the right
+        self.btn_home = machine_button("home", _("Home: move the head to the home corner"), self.home,
+                                       theme.PANEL_MACHINE_BUTTON)
         self.btn_unlock = machine_button("lock-open", _("Unlock rail: release the motors so the head can be moved "
-                                                        "by hand"), self.unlock)
+                                                        "by hand"), self.unlock, theme.PANEL_MACHINE_BUTTON)
         # design follows the head: a toggle (highlighted when on), its meaning in the tooltip
         self.btn_follow_head = QToolButton()
         self.btn_follow_head.setDefaultAction(self.act_follow_head)
         self.btn_follow_head.setToolButtonStyle(Qt.ToolButtonIconOnly)
-        self.btn_follow_head.setIconSize(QSize(theme.ICON_LARGE, theme.ICON_LARGE))
-        self.btn_follow_head.setFixedSize(theme.HEIGHT_ACTION, theme.HEIGHT_ACTION)
+        self.btn_follow_head.setIconSize(QSize(theme.ICON, theme.ICON))
+        self.btn_follow_head.setFixedSize(theme.PANEL_MACHINE_BUTTON, theme.PANEL_MACHINE_BUTTON)
         self.btn_follow_head.setAutoRaise(False)          # a button like the others beside it (pressed when on)
         self.act_follow_head.setToolTip("%s (Ctrl+Alt+H)\n%s" % (_("Design follows the head"),
                                                                     self.act_follow_head.statusTip()))
-        machine = QVBoxLayout()
-        machine.setSpacing(theme.SPACE_S)
-        for b in (self.btn_connect, self.btn_home, self.btn_unlock, self.btn_follow_head):
-            machine.addWidget(b)
-        laser_layout.addSpacing(theme.SPACE_L)
-
-        # --- Head movement: where the head is, the jog pad (arrows move the head by a step; corners and
-        # centre move it to that point of the design, the design stays where it is), the step, go to X / Y
-        self.head_label = widgets.hint("", wrap=False)
-        self.head_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
-        header = self._panel_header(_("Head movement"), self.head_label)
-        header.layout().setStretchFactor(self.head_label, 1)
-        laser_layout.addWidget(widgets.separator(vertical=False))
-        laser_layout.addWidget(header)
+        self.jog_step = self._spin("jog_step", "len", 0.01, 1000, 2)
+        self.jog_step.setToolTip(_("Distance moved by one arrow click"))
+        # its arrows change the step by 1 (mm, or inch as before); any other value can be typed in
+        self.jog_step.setSingleStep(1.0)
+        self.jog_step.setButtonSymbols(QAbstractSpinBox.UpDownArrows)
+        self.jog_step.setAlignment(Qt.AlignRight)
+        self.jog_step.setProperty("panel_font", "small")
+        self.jog_step.setFixedSize(theme.PANEL_STEP_FIELD, small)
+        step_caption = QLabel(_("Step"))
+        step_caption.setToolTip(self.jog_step.toolTip())
+        step_caption.setProperty("panel_font", "small")
+        widgets.set_role(step_caption, "hint")
+        row_b = QHBoxLayout()
+        row_b.setSpacing(theme.SPACE_S)
+        for b in (self.btn_home, self.btn_unlock, self.btn_follow_head):
+            row_b.addWidget(b)
+        row_b.addStretch(1)
+        row_b.addWidget(step_caption)
+        row_b.addWidget(self.jog_step)
+        # row c: go to an absolute position (from home), at the right under the step
+        self.goto_x = QDoubleSpinBox()
+        self.goto_y = QDoubleSpinBox()
+        for w, key, sign in ((self.goto_x, "gotoX", 1.0), (self.goto_y, "gotoY", -1.0)):
+            w.setRange(0.0, 10000.0)
+            w.setDecimals(2)
+            w.setPrefix("X " if w is self.goto_x else "Y ")
+            w.setButtonSymbols(QDoubleSpinBox.NoButtons)       # typed in
+            w.setAlignment(Qt.AlignRight)
+            w.setProperty("panel_font", "small")
+            w.setFixedSize(theme.PANEL_GOTO_FIELD, small)
+            # a length in the units of the window, without " mm" (the narrow field of the mockup)
+            self._unit_widgets.append((w, "bare", key, sign))
+        try:
+            self.goto_x.setValue(float(self.values.get("gotoX") or 0))
+            self.goto_y.setValue(max(0.0, -float(self.values.get("gotoY") or 0)))
+        except ValueError:
+            pass
+        self.goto_x.valueChanged.connect(lambda v: self._set_value("gotoX", _num_text(v)))
+        # gotoY is stored like K40 Whisperer (up is positive); shown as distance down
+        self.goto_y.valueChanged.connect(lambda v: self._set_value("gotoY", _num_text(-v)))
+        self.goto_x.setToolTip(_("Distance right from home"))
+        self.goto_y.setToolTip(_("Distance down from home"))
+        self.btn_goto = QPushButton(icons.tabler("arrow-right"), "")
+        self.btn_goto.setIconSize(QSize(theme.ICON_SMALL, theme.ICON_SMALL))
+        self.btn_goto.setToolTip(_("Home the head, then move to X/Y (%s)")
+                                % self.act_goto.shortcut().toString(QKeySequence.NativeText))
+        self.btn_goto.clicked.connect(self.goto_position)
+        self.btn_goto.setFixedSize(small, small)
+        goto_caption = QLabel(_("Go to"))
+        goto_caption.setToolTip(self.btn_goto.toolTip())
+        goto_caption.setProperty("panel_font", "small")
+        widgets.set_role(goto_caption, "hint")
+        self.goto_caption = goto_caption       # left out beside the test fire (the fields and tooltips say it)
+        # test fire (M3 boards; shown as before, see _update_machine_fields), at the left of Go to and as small
+        # as its fields (the user's wish): the flame alone (its name in the tooltip), the power, the time
+        self.test_fire_row = QWidget()
+        tf = QHBoxLayout(self.test_fire_row)
+        tf.setContentsMargins(0, 0, 0, 0)
+        tf.setSpacing(theme.SPACE_S)
+        self.btn_test_fire = QPushButton(icons.tabler("flame", theme.token("fire")), "")
+        self.btn_test_fire.setIconSize(QSize(theme.ICON_SMALL, theme.ICON_SMALL))
+        self.btn_test_fire.setToolTip(_("Test fire") + ": " + _("Fire the laser briefly (M3 boards)"))
+        self.btn_test_fire.setFixedSize(small, small)
+        self.btn_test_fire.clicked.connect(self.test_fire)
+        tf.addWidget(self.btn_test_fire)
+        test_power = self._spin("test_power", "power", 0, 100, 0)
+        test_time = self._spin("test_time", "int", 0, 1000)
+        test_time.setSuffix(" ms")
+        test_power.setToolTip(_("Power of the test fire"))
+        test_time.setToolTip(_("Length of the test fire"))
+        for w in (test_power, test_time):
+            w.setButtonSymbols(QAbstractSpinBox.NoButtons)
+            w.setAlignment(Qt.AlignRight)
+            w.setProperty("panel_font", "small")
+            w.setFixedSize(theme.PANEL_TEST_POWER if w is test_power else theme.PANEL_TEST_TIME, small)
+            tf.addWidget(w)
+        row_c = QHBoxLayout()
+        row_c.setSpacing(theme.SPACE_S)
+        row_c.addWidget(self.test_fire_row)
+        row_c.addStretch(1)
+        for w in (goto_caption, self.goto_x, self.goto_y, self.btn_goto):
+            row_c.addWidget(w)
+        controls = QWidget()
+        cv = QVBoxLayout(controls)
+        cv.setContentsMargins(0, 0, 0, 0)
+        cv.setSpacing(0)
+        for n, row in enumerate((row_a, row_b, row_c)):      # spread over the jog pad's height
+            if n:
+                cv.addStretch(1)
+            cv.addLayout(row)
+        controls.setFixedHeight(theme.PANEL_LASER_HEIGHT)
+        # the jog pad: arrows move the head by a step; corners and centre move it to that point of the design
+        # (the design stays where it is)
         grid = QGridLayout()
+        grid.setContentsMargins(0, 0, 0, 0)
         grid.setSpacing(theme.SPACE_S)
         arrows = {(0, 1): ("up", 0, 1, "Ctrl+Up", N_("Move the laser head up by one step")),
                   (-1, 0): ("left", 1, 0, "Ctrl+Left", N_("Move the laser head left by one step")),
@@ -2275,8 +2481,8 @@ class MainWindow(QMainWindow):
         for d, (name, r, c, sc, tip) in arrows.items():
             b = QPushButton()
             b.setIcon(icons.arrow_icon(name))
-            b.setIconSize(QSize(JOG_ICON, JOG_ICON))
-            b.setFixedSize(JOG_BUTTON, JOG_BUTTON)
+            b.setIconSize(QSize(theme.ICON, theme.ICON))
+            b.setFixedSize(theme.PANEL_JOG, theme.PANEL_JOG)
             b.setToolTip("%s (%s)" % (_(tip), sc))
             b.clicked.connect(lambda _checked=False, d=d: self.jog(*d))
             grid.addWidget(b, r, c)
@@ -2293,119 +2499,41 @@ class MainWindow(QMainWindow):
         for key, r, c, tip, sc in corners:
             b = QPushButton()
             b.setIcon(icons.centre_icon() if key == "CC" else icons.corner_icon(key))
-            b.setIconSize(QSize(JOG_ICON, JOG_ICON))
-            b.setFixedSize(JOG_BUTTON, JOG_BUTTON)
+            b.setIconSize(QSize(theme.ICON, theme.ICON))
+            b.setFixedSize(theme.PANEL_JOG, theme.PANEL_JOG)
             b.setToolTip("%s (%s).\n%s" % (_(tip), sc, _("The design does not move.")))
             b.clicked.connect(lambda _checked=False, k=key: self.move_to_corner(k))
             grid.addWidget(b, r, c)
             self.corner_buttons.append(b)
-        pad = QHBoxLayout()
-        pad.setContentsMargins(0, theme.SPACE_S, 0, theme.SPACE_L)
-        pad.addStretch(1)
-        pad.addLayout(machine)
-        pad.addSpacing(theme.PAD_DIALOG + theme.SPACE_M)  # the machine's buttons apart from the jog pad
-        pad.addLayout(grid)
-        pad.addStretch(1)
-        laser_layout.addLayout(pad)
+        laser_body = QWidget()
+        lh = QHBoxLayout(laser_body)
+        lh.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_L, theme.SPACE_L)
+        lh.setSpacing(theme.SPACE_L)
+        lh.addWidget(controls, 1)
+        lh.addLayout(grid)
+        laser_section = QWidget()
+        ls_ = QVBoxLayout(laser_section)
+        ls_.setContentsMargins(0, 0, 0, 0)
+        ls_.setSpacing(0)
+        ls_.addWidget(laser_header)
+        ls_.addWidget(laser_body)
+        laser_section.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)   # never shrinks nor scrolls
+        layout.addWidget(laser_section)
+        self.laser_section = laser_section
+        self._panel_folds["laser"] = (laser_body,)
+        for key in ("elements", "layers", "laser"):
+            try:
+                folded = str(self._window_settings().value("panel/folded_" + key, False)).lower() == "true"
+            except Exception:
+                folded = False
+            self._set_fold(key, folded, remember=False)
 
-        moves = QGridLayout()
-        moves.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_L, 0)
-        moves.setHorizontalSpacing(theme.SPACE_M)
-        moves.setVerticalSpacing(theme.SPACE_M)
-        self.jog_step = self._spin("jog_step", "len", 0.01, 1000, 2)
-        self.jog_step.setToolTip(_("Distance moved by one arrow click"))
-        fit_spin(self.jog_step, 999.99)
-        moves.addWidget(widgets.caption("arrows-horizontal", _("Step"), self.jog_step.toolTip()), 0, 0)
-        moves.addWidget(self.jog_step, 0, 1, 1, 2)
-        # go to an absolute position (from home)
-        self.goto_x = QDoubleSpinBox()
-        self.goto_y = QDoubleSpinBox()
-        for w, key, sign in ((self.goto_x, "gotoX", 1.0), (self.goto_y, "gotoY", -1.0)):
-            w.setRange(0.0, 10000.0)
-            w.setDecimals(2)
-            w.setPrefix("X " if w is self.goto_x else "Y ")      # (docs/ui-mockups/LaserTab)
-            w.setButtonSymbols(QDoubleSpinBox.NoButtons)       # typed in; they share the row's width
-            w.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-            w.setMinimumWidth(theme.BUTTON_MIN_WIDTH)
-            self._unit_widgets.append((w, "len", key, sign))
-        try:
-            self.goto_x.setValue(float(self.values.get("gotoX") or 0))
-            self.goto_y.setValue(max(0.0, -float(self.values.get("gotoY") or 0)))
-        except ValueError:
-            pass
-        self.goto_x.valueChanged.connect(lambda v: self._set_value("gotoX", _num_text(v)))
-        # gotoY is stored like K40 Whisperer (up is positive); shown as distance down
-        self.goto_y.valueChanged.connect(lambda v: self._set_value("gotoY", _num_text(-v)))
-        self.goto_x.setToolTip(_("Distance right from home"))
-        self.goto_y.setToolTip(_("Distance down from home"))
-        self.btn_goto = QPushButton(_("Go"))
-        self.btn_goto.setIcon(icons.tabler("arrow-right"))
-        self.btn_goto.setToolTip(_("Home the head, then move to X/Y (%s)")
-                                % self.act_goto.shortcut().toString(QKeySequence.NativeText))
-        self.btn_goto.clicked.connect(self.goto_position)
-        widgets.DialogFooter.style_button(self.btn_goto, "secondary")
-        self.btn_goto.setMinimumWidth(0)
-        self.btn_goto.setFixedHeight(theme.HEIGHT_FIELD)
-        moves.addWidget(widgets.caption("current-location", _("Go to"), self.btn_goto.toolTip()), 1, 0)
-        moves.addWidget(self.goto_x, 1, 1)
-        moves.addWidget(self.goto_y, 1, 2)
-        moves.addWidget(self.btn_goto, 1, 3)
-        moves.setColumnStretch(1, 1)
-        moves.setColumnStretch(2, 1)
-        laser_layout.addLayout(moves)
-
-        # test fire (M3 boards)
-        self.test_fire_row = QWidget()
-        row = QHBoxLayout(self.test_fire_row)
-        row.setContentsMargins(theme.SPACE_L, theme.SPACE_L, theme.SPACE_L, 0)
-        row.setSpacing(theme.SPACE_M)
-        self.btn_test_fire = QPushButton(_("Test fire"))
-        self.btn_test_fire.setIcon(icons.tabler("flame", theme.token("fire")))
-        self.btn_test_fire.setToolTip(_("Fire the laser briefly (M3 boards)"))
-        self.btn_test_fire.clicked.connect(self.test_fire)
-        row.addWidget(self.btn_test_fire)
-        row.addWidget(self._spin("test_power", "power", 0, 100, 0))
-        t = self._spin("test_time", "int", 0, 1000)
-        t.setSuffix(" ms")
-        fit_spin(t, 1000)
-        row.addWidget(t)
-        row.addStretch(1)
-        laser_layout.addWidget(self.test_fire_row)
-        laser_layout.addStretch(1)
-
-        # --- Design tab, Layers: the material, the layers' table, add a layer, the total time
-        design_layout.addWidget(self._panel_header(_("Layers")))
-        self.layers_panel = LayersPanel()
-        self.layers_panel.changed.connect(self._layer_changed)
-        self.layers_panel.structure_changed.connect(self._layers_structure_changed)
-        self.layers_panel.add_layer.connect(self.add_layer)
-        self.layers_panel.remove_layer.connect(self.remove_layer)
-        self.layers_panel.material_chosen.connect(self.apply_material)
-        self.layers_panel.manage_materials.connect(self.edit_materials)
-        self.layers_panel.calc_raster.connect(self.calculate_raster_time)
-        self.layers_panel.set_materials([m.name for m in self.materials])
-        self.btn_calc_time = self.layers_panel.add_button       # disabled while busy, like before
-        layers_box = QWidget()
-        lv = QVBoxLayout(layers_box)
-        lv.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_L, 0)
-        lv.addWidget(self.layers_panel)
-        design_layout.addWidget(layers_box)
-
-        scroll = QScrollArea()
-        scroll.setWidget(panel)
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.NoFrame)
-        # only up and down: the panel is as wide as its content needs (PANEL_ROOM more than that, at least PANEL_WIDTH)
-        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.panel_scroll = scroll
-        # Trace, Start, Pause and Stop stay at the bottom, outside the scrolling part: on a small screen
-        # (1366 x 768) the panel scrolls, and reaching Start with the wheel changed the speed fields
-        # the wheel passed over (a user's report 2026-11-12)
+        # the panel and, under it, Trace, Start, Pause and Stop; nothing scrolls but the two lists
         body = QWidget()
         body_layout = QVBoxLayout(body)
         body_layout.setContentsMargins(0, 0, 0, 0)
         body_layout.setSpacing(0)
-        body_layout.addWidget(scroll, 1)
+        body_layout.addWidget(panel, 1)
         footer = QFrame()
         footer.setObjectName("run_footer")
         footer_layout = QVBoxLayout(footer)
@@ -2482,6 +2610,7 @@ class MainWindow(QMainWindow):
         dock.setFeatures(QDockWidget.NoDockWidgetFeatures)
         dock.setTitleBarWidget(QWidget())             # no title bar: the tabs say what it is
         dock.setWidget(body)
+        body.installEventFilter(self)              # its layout changes: the window minimum follows
         self.addDockWidget(Qt.LeftDockWidgetArea, dock)
         self.resizeDocks([dock], [theme.PANEL_WIDTH], Qt.Horizontal)       # then _fit_panel_width: its content and PANEL_ROOM
         self.job_dock = dock
@@ -2596,6 +2725,8 @@ class MainWindow(QMainWindow):
         laser (Start, Trace) until they are moved back."""
         off = self._off_bed_elements()
         busy = self.worker is not None
+        if self.bed_warning.isVisibleTo(self) != bool(off):
+            QTimer.singleShot(0, self, self._fit_window_minimum)      # the warning makes the job bar taller
         self.bed_warning.setVisible(bool(off))
         if off:
             names = ", ".join(e.name for e in off[:3]) + ("…" if len(off) > 3 else "")
@@ -2767,6 +2898,10 @@ class MainWindow(QMainWindow):
         from PySide6.QtCore import QEvent
         if obj is getattr(self, "top_bar", None) and event.type() in (QEvent.Resize, QEvent.LayoutRequest):
             self._fit_bar_height()
+            self._refit_minimum_soon()                   # the options bar in more lines: the window taller
+        if event.type() == QEvent.LayoutRequest and getattr(self, "job_dock", None) is not None \
+                and obj is self.job_dock.widget():
+            self._refit_minimum_soon()                   # Engrave / Outline / Cut only, a warning, a fold
         if event.type() == QEvent.Leave and hasattr(self, "element_list") and obj is self.element_list.viewport():
             self._show_path(None)                        # left the list: back to the selected design
         return super().eventFilter(obj, event)
@@ -2797,8 +2932,7 @@ class MainWindow(QMainWindow):
         lst.fill(rows)
         lst.blockSignals(False)
         self._sync_list_selection()
-        self.element_list_box.setVisible(bool(self.elements))      # also for a single element
-        self.empty_state.setVisible(not self.elements)
+        self._show_element_list()                                   # (also for a single element)
 
     def _layer_swatch(self, colors):
         """Icon with a small square in each layer colour (like LightBurn's list)."""
@@ -4099,19 +4233,20 @@ class MainWindow(QMainWindow):
     def _update_power_visibility(self):
         """Layer rows for the loaded design; power column for M3 boards with power control."""
         grbl = self.values.get("machine") == "grbl"
-        self.test_fire_row.setVisible(self.values.get("board_name") == "LASER-M3" and not grbl
-                                      and is_true(self.values.get("show_test", "1")))
+        test_fire = self.values.get("board_name") == "LASER-M3" and not grbl \
+            and is_true(self.values.get("show_test", "1"))
+        self.test_fire_row.setVisible(test_fire)
+        self.goto_caption.setVisible(not test_fire)     # (room for the test fire in the Go to row)
         for action in (self.act_save_egv, self.act_send_egv):   # EGV: a K40's data only
             action.setVisible(not grbl)
         self._rebuild_layers_panel()
         self._fit_panel_width()
 
     def _fit_window_height(self):
-        """Grow the window so the whole job panel fits without scrolling
-        (limited to the screen; the panel scrolls on small screens)."""
-        scroll = self.panel_scroll
-        panel = scroll.widget()
-        chrome = self.height() - scroll.viewport().height()   # menus, toolbar, dock title, status bar
+        """Grow the window so the left panel fits with its lists at their usual height (limited to the screen;
+        on a small screen the element list, then the layers' frame give way)."""
+        panel = self.left_panel
+        chrome = self.height() - panel.height()               # menus, ribbon, options bar, status bar, job bar
         needed = chrome + panel.sizeHint().height() + 2
         screen = self.screen().availableGeometry() if self.screen() else None
         if screen is not None:
@@ -4166,6 +4301,8 @@ class MainWindow(QMainWindow):
         units = self.values.get("units", "mm")
         speed = "mm/s" if units == "mm" else "in/min"
         for w, kind, _key, _sign in self._unit_widgets:
+            if kind == "bare":                # converted with the units, shown without them (Go to X / Y)
+                continue
             w.setSuffix(" " + (units if kind == "len" else speed))
             refit_spin(w)
         self._fit_panel_width()
@@ -4173,12 +4310,51 @@ class MainWindow(QMainWindow):
     def _fit_panel_width(self):
         """The left panel a little wider than its content needs (at least PANEL_WIDTH), never scrolling
         sideways."""
-        scroll = getattr(self, "panel_scroll", None)
-        if scroll is not None:
-            for i in range(self.tabs.count()):
-                self.tabs.widget(i).ensurePolished()     # a hidden tab gets its style only when shown
-            scroll.setMinimumWidth(max(theme.PANEL_WIDTH, scroll.widget().minimumSizeHint().width()
-                                       + scroll.verticalScrollBar().sizeHint().width() + theme.PANEL_ROOM))
+        panel = getattr(self, "left_panel", None)
+        if panel is not None:
+            panel.ensurePolished()
+            panel.setMinimumWidth(0)                      # (measured without the last fit's own minimum)
+            width = max(theme.PANEL_WIDTH, panel.minimumSizeHint().width() + theme.PANEL_ROOM)
+            panel.setMinimumWidth(width)
+            # narrower again too when the content needs less (a wider table before, another language, a test
+            # fire left out); only when the need changes, so a width dragged by hand stays
+            if width != getattr(self, "_panel_fit_width", None) and getattr(self, "job_dock", None) is not None:
+                self._panel_fit_width = width
+                self.resizeDocks([self.job_dock], [width], Qt.Horizontal)
+        self._fit_window_minimum()
+
+    def _refit_minimum_soon(self):
+        """_fit_window_minimum once the layouts settled (many changes come together: one fit)."""
+        if not getattr(self, "_minimum_pending", False):
+            self._minimum_pending = True
+
+            def fit():
+                self._minimum_pending = False
+                self._fit_window_minimum()
+            QTimer.singleShot(0, self, fit)
+
+    def _fit_window_minimum(self):
+        """The window never smaller than the left panel needs: its lists at their fewest rows, the Laser
+        section and Trace, Start, Pause and Stop whole (a smaller window hid them: the user's report); at least
+        MIN_WIDTH x MIN_HEIGHT, at most the screen."""
+        dock = getattr(self, "job_dock", None)
+        if dock is None or not self.isVisible():
+            return                                         # (measured once shown: the bars have their size)
+        body = dock.widget()
+        # menu, ribbon, options bar (in as many lines as it needs now), status bar: around the bed's area,
+        # which is as tall as the dock's should be (the dock itself may stick out of a window too small)
+        chrome_h = self.height() - self.centralWidget().height()
+        chrome_w = self.width() - dock.width()                # the bed and the tools strip
+        # the layers' headers wrap (a height that depends on the width): their real height at this width
+        lay = body.layout()
+        panel_h = lay.minimumHeightForWidth(body.width()) if lay.hasHeightForWidth() else -1
+        need_h = chrome_h + max(body.minimumSizeHint().height(), panel_h)
+        need_w = body.minimumSizeHint().width() + min(chrome_w, MIN_WIDTH // 2)
+        screen = self.screen().availableGeometry() if self.screen() else None
+        h, w = max(MIN_HEIGHT, need_h), max(MIN_WIDTH, need_w)
+        if screen is not None:
+            h, w = min(h, screen.height() - 40), min(w, screen.width())
+        self.setMinimumSize(w, h)
 
     def _reload_spin_values(self):
         """Re-read unit-dependent fields after the units changed."""
