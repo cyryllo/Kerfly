@@ -2063,6 +2063,7 @@ class MainWindow(QMainWindow):
                 self._show_element_list()                # (which of the two shows depends on the design)
             else:
                 w.setVisible(not folded and not getattr(w, "_hidden_by_state", False))
+        QTimer.singleShot(0, self, self._fit_window_minimum)      # a folded section needs less height
         if remember:
             try:
                 settings = self._window_settings()
@@ -2401,8 +2402,33 @@ class MainWindow(QMainWindow):
         goto_caption.setToolTip(self.btn_goto.toolTip())
         goto_caption.setProperty("panel_font", "small")
         widgets.set_role(goto_caption, "hint")
+        self.goto_caption = goto_caption       # left out beside the test fire (the fields and tooltips say it)
+        # test fire (M3 boards; shown as before, see _update_machine_fields), at the left of Go to and as small
+        # as its fields (the user's wish): the flame alone (its name in the tooltip), the power, the time
+        self.test_fire_row = QWidget()
+        tf = QHBoxLayout(self.test_fire_row)
+        tf.setContentsMargins(0, 0, 0, 0)
+        tf.setSpacing(theme.SPACE_S)
+        self.btn_test_fire = QPushButton(icons.tabler("flame", theme.token("fire")), "")
+        self.btn_test_fire.setIconSize(QSize(theme.ICON_SMALL, theme.ICON_SMALL))
+        self.btn_test_fire.setToolTip(_("Test fire") + ": " + _("Fire the laser briefly (M3 boards)"))
+        self.btn_test_fire.setFixedSize(small, small)
+        self.btn_test_fire.clicked.connect(self.test_fire)
+        tf.addWidget(self.btn_test_fire)
+        test_power = self._spin("test_power", "power", 0, 100, 0)
+        test_time = self._spin("test_time", "int", 0, 1000)
+        test_time.setSuffix(" ms")
+        test_power.setToolTip(_("Power of the test fire"))
+        test_time.setToolTip(_("Length of the test fire"))
+        for w in (test_power, test_time):
+            w.setButtonSymbols(QAbstractSpinBox.NoButtons)
+            w.setAlignment(Qt.AlignRight)
+            w.setProperty("panel_font", "small")
+            w.setFixedSize(theme.PANEL_TEST_POWER if w is test_power else theme.PANEL_TEST_TIME, small)
+            tf.addWidget(w)
         row_c = QHBoxLayout()
         row_c.setSpacing(theme.SPACE_S)
+        row_c.addWidget(self.test_fire_row)
         row_c.addStretch(1)
         for w in (goto_caption, self.goto_x, self.goto_y, self.btn_goto):
             row_c.addWidget(w)
@@ -2457,33 +2483,16 @@ class MainWindow(QMainWindow):
         lh.setSpacing(theme.SPACE_L)
         lh.addWidget(controls, 1)
         lh.addLayout(grid)
-        # test fire (M3 boards)
-        self.test_fire_row = QWidget()
-        row = QHBoxLayout(self.test_fire_row)
-        row.setContentsMargins(theme.SPACE_L, 0, theme.SPACE_L, theme.SPACE_L)
-        row.setSpacing(theme.SPACE_M)
-        self.btn_test_fire = QPushButton(_("Test fire"))
-        self.btn_test_fire.setIcon(icons.tabler("flame", theme.token("fire")))
-        self.btn_test_fire.setToolTip(_("Fire the laser briefly (M3 boards)"))
-        self.btn_test_fire.clicked.connect(self.test_fire)
-        row.addWidget(self.btn_test_fire)
-        row.addWidget(self._spin("test_power", "power", 0, 100, 0))
-        t = self._spin("test_time", "int", 0, 1000)
-        t.setSuffix(" ms")
-        fit_spin(t, 1000)
-        row.addWidget(t)
-        row.addStretch(1)
         laser_section = QWidget()
         ls_ = QVBoxLayout(laser_section)
         ls_.setContentsMargins(0, 0, 0, 0)
         ls_.setSpacing(0)
         ls_.addWidget(laser_header)
         ls_.addWidget(laser_body)
-        ls_.addWidget(self.test_fire_row)
         laser_section.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)   # never shrinks nor scrolls
         layout.addWidget(laser_section)
         self.laser_section = laser_section
-        self._panel_folds["laser"] = (laser_body, self.test_fire_row)
+        self._panel_folds["laser"] = (laser_body,)
         for key in ("elements", "layers", "laser"):
             try:
                 folded = str(self._window_settings().value("panel/folded_" + key, False)).lower() == "true"
@@ -2687,6 +2696,8 @@ class MainWindow(QMainWindow):
         laser (Start, Trace) until they are moved back."""
         off = self._off_bed_elements()
         busy = self.worker is not None
+        if self.bed_warning.isVisibleTo(self) != bool(off):
+            QTimer.singleShot(0, self, self._fit_window_minimum)      # the warning makes the job bar taller
         self.bed_warning.setVisible(bool(off))
         if off:
             names = ", ".join(e.name for e in off[:3]) + ("…" if len(off) > 3 else "")
@@ -4189,8 +4200,10 @@ class MainWindow(QMainWindow):
     def _update_power_visibility(self):
         """Layer rows for the loaded design; power column for M3 boards with power control."""
         grbl = self.values.get("machine") == "grbl"
-        self.test_fire_row.setVisible(self.values.get("board_name") == "LASER-M3" and not grbl
-                                      and is_true(self.values.get("show_test", "1")))
+        test_fire = self.values.get("board_name") == "LASER-M3" and not grbl \
+            and is_true(self.values.get("show_test", "1"))
+        self.test_fire_row.setVisible(test_fire)
+        self.goto_caption.setVisible(not test_fire)     # (room for the test fire in the Go to row)
         for action in (self.act_save_egv, self.act_send_egv):   # EGV: a K40's data only
             action.setVisible(not grbl)
         self._rebuild_layers_panel()
@@ -4267,7 +4280,33 @@ class MainWindow(QMainWindow):
         panel = getattr(self, "left_panel", None)
         if panel is not None:
             panel.ensurePolished()
-            panel.setMinimumWidth(max(theme.PANEL_WIDTH, panel.minimumSizeHint().width() + theme.PANEL_ROOM))
+            panel.setMinimumWidth(0)                      # (measured without the last fit's own minimum)
+            width = max(theme.PANEL_WIDTH, panel.minimumSizeHint().width() + theme.PANEL_ROOM)
+            panel.setMinimumWidth(width)
+            # narrower again too when the content needs less (a wider table before, another language, a test
+            # fire left out); only when the need changes, so a width dragged by hand stays
+            if width != getattr(self, "_panel_fit_width", None) and getattr(self, "job_dock", None) is not None:
+                self._panel_fit_width = width
+                self.resizeDocks([self.job_dock], [width], Qt.Horizontal)
+        self._fit_window_minimum()
+
+    def _fit_window_minimum(self):
+        """The window never smaller than the left panel needs: its lists at their fewest rows, the Laser
+        section and Trace, Start, Pause and Stop whole (a smaller window hid them: the user's report); at least
+        MIN_WIDTH x MIN_HEIGHT, at most the screen."""
+        dock = getattr(self, "job_dock", None)
+        if dock is None or not self.isVisible():
+            return                                         # (measured once shown: the bars have their size)
+        body = dock.widget()
+        chrome_h = self.height() - dock.height()              # menu, ribbon, options bar, status bar
+        chrome_w = self.width() - dock.width()                # the bed and the tools strip
+        need_h = chrome_h + body.minimumSizeHint().height()
+        need_w = body.minimumSizeHint().width() + min(chrome_w, MIN_WIDTH // 2)
+        screen = self.screen().availableGeometry() if self.screen() else None
+        h, w = max(MIN_HEIGHT, need_h), max(MIN_WIDTH, need_w)
+        if screen is not None:
+            h, w = min(h, screen.height() - 40), min(w, screen.width())
+        self.setMinimumSize(w, h)
 
     def _reload_spin_values(self):
         """Re-read unit-dependent fields after the units changed."""

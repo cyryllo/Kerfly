@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerfly VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/cyryllo/Kerfly/issues\n"
-"POT-Creation-Date: 2026-12-02 18:20+0100\n"
+"POT-Creation-Date: 2026-12-02 18:44+0100\n"
 "PO-Revision-Date: 2026-11-03 21:00+0000\n"
 "Last-Translator: Kerfly contributors\n"
 "Language: es\n"
@@ -2057,6 +2057,9 @@ msgstr "Longitud del peine antes de cortar"
 msgid "Length of the scale"
 msgstr "Longitud de la escala"
 
+msgid "Length of the test fire"
+msgstr "Duración del disparo de prueba"
+
 msgid "Letter spacing"
 msgstr "Espaciado de letras"
 
@@ -2897,6 +2900,9 @@ msgstr "Potencia de la primera fila"
 
 msgid "Power of the last row"
 msgstr "Potencia de la última fila"
+
+msgid "Power of the test fire"
+msgstr "Potencia del disparo de prueba"
 
 msgid "Power to (%)"
 msgstr "Potencia hasta (%)"

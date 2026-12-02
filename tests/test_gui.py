@@ -2823,6 +2823,21 @@ def main():
     lp = pw2.layers_panel
     four = lp.rows_area.maximumHeight() == lp._rows_height(_pth.PANEL_LAYER_ROWS_MAX) and lp.row_count > 4 \
         and lp.rows_area.minimumHeight() == lp._rows_height(_pth.PANEL_LAYER_ROWS_MIN)
+    for _i in range(5):
+        app.processEvents()
+    # the fixed column headers stand over their columns (a user's report: they were shifted), also with the
+    # rows' scroll bar shown and an empty column (no delete button on the first rows)
+    from PySide6.QtCore import QPoint as _QPt
+
+    def _left(widget):
+        return widget.mapTo(lp.frame, _QPt(0, 0)).x()
+    pairs = []
+    for c, header in lp.headers.items():
+        item = lp.grid.itemAtPosition(0, c)
+        if item is not None and item.widget() is not None and item.widget().sizeHint().isValid():
+            pairs.append((c, _left(header), _left(item.widget())))
+    aligned = len(pairs) >= 4 and all(abs(a - b) <= 1 for _c, a, b in pairs) \
+        and lp.rows_area.verticalScrollBar().maximum() > 0
     row = next(r for r in lp.rows.values() if "kerf" in r)
     passes = [w_ for w_ in lp.grid_box.findChildren(_ASB) if w_.buttonSymbols() == _ASB.UpDownArrows]
     arrows = bool(passes) and row["speed"].buttonSymbols() == _ASB.NoButtons \
@@ -2843,10 +2858,11 @@ def main():
     unfolded = pw3.btn_connect.isVisibleTo(pw3) and pw3.empty_state.isVisibleTo(pw3)
     pw3._dirty = False
     pw3.close()
-    check("left panel without tabs: the element frame grows with its rows, the layers' frame up to 4 rows; "
+    check("left panel without tabs: the element frame grows with its rows, the layers' frame up to 4 rows "
+          "(headers over their columns); "
           "arrows on Passes and Step (1 mm) only; sections fold and stay folded at the next start",
-          grows and four and arrows and folded and remembered and unfolded,
-          "(%s)" % [grows, frame_one, frame_many, four, arrows, folded, remembered, unfolded])
+          grows and four and aligned and arrows and folded and remembered and unfolded,
+          "(%s)" % [grows, frame_one, frame_many, four, aligned, pairs, arrows, folded, remembered, unfolded])
 
     # 51. the "window tells the truth" checks find what they should: a field not refreshed, an element
     # drawn elsewhere, a stale list row, a wrong layer list, a missing field; and a saved and reopened
@@ -2995,8 +3011,15 @@ def main():
     pinned = all(_in_window(b) for b in (sw.btn_start, sw.btn_stop, sw.btn_connect, sw.corner_buttons[-1],
                                          sw.btn_goto))
     no_tabs = not hasattr(sw, "tabs") and not hasattr(sw, "panel_scroll")
+    # the window cannot be made smaller than the panel needs (the job's buttons were hidden: the user's report)
+    sw.resize(800, 500)
+    for _i in range(10):
+        app.processEvents()
+    pinned = pinned and sw.height() >= sw.minimumHeight() > 500 and all(
+        _in_window(b) for b in (sw.btn_start, sw.btn_stop, sw.btn_trace, sw.corner_buttons[-1]))
     check("wheel over a number field not clicked leaves it; clicked, it changes the value; a 768 px window "
-          "shows the Laser section and Start, Pause, Stop whole (no tabs, no scrolling panel)",
+          "shows the Laser section and Start, Pause, Stop whole (no tabs, no scrolling panel); the window cannot "
+          "be made smaller than that",
           untouched and clicked and pinned and no_tabs, "(%s)" % [untouched, clicked, pinned, no_tabs])
     sw._dirty = False
     sw.close()

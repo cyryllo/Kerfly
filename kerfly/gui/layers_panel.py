@@ -51,9 +51,10 @@ class _RowsArea(QScrollArea):
         return QSize(super().sizeHint().width(), self.hint_height)
 
     def minimumSizeHint(self):
-        # as wide as its rows need (it never scrolls sideways), and the scroll bar beside them
+        # as wide as its rows need (it never scrolls sideways); with more rows its scroll bar takes room from
+        # the names' column, which stretches
         rows = self.widget().minimumSizeHint().width() if self.widget() is not None else 0
-        return QSize(rows + self.verticalScrollBar().sizeHint().width(), self.minimumHeight())
+        return QSize(rows, self.minimumHeight())
 
 
 ROW_MARGIN = 6          # above the first row and below the last one, inside the frame (the mockup's padding)
@@ -177,7 +178,13 @@ class LayersPanel(QWidget):
         self.headers = {}
         for col, text in enumerate(headers):
             if text:
-                self.headers[col] = widgets.label(text, "caption", wrap=False)
+                # small, as in the mockup, and in two lines when longer than its column's fields (a long
+                # header must not widen the panel: "Prędkość (mm/s)")
+                self.headers[col] = widgets.label(text, "caption", wrap=True)
+                self.headers[col].setProperty("panel_font", "small")
+                # as wide as its column (set from the fields by _sync_columns), never wider: with room to
+                # spare a wrapped label would take its own width and shift the columns after it
+                self.headers[col].setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
                 self.head_grid.addWidget(self.headers[col], 0, col)
         self.headers[6].setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         self.speed_header = self.headers[2]
@@ -209,16 +216,30 @@ class LayersPanel(QWidget):
     def _sync_columns(self):
         """The headers' columns as wide as the rows' (two grids: the headers do not scroll); the rows' area
         as tall as up to PANEL_LAYER_ROWS_MAX rows, at least PANEL_LAYER_ROWS_MIN when the panel is short."""
+        # a column with nothing in it gets no spacing in a QGridLayout: an empty one in either grid (no box
+        # in the headers, no kerf on any row, no delete button) would shift the columns after it, so every
+        # column gets at least an empty placeholder in both grids (retired with the rows on a rebuild)
+        for grid in (self.grid, self.head_grid):
+            for col in range(8):
+                if not any(grid.itemAtPosition(r, col) is not None for r in range(grid.rowCount())):
+                    grid.addWidget(QWidget(), 0, col)
+
+        def width(widget):
+            if isinstance(widget, QLabel) and widget.wordWrap():
+                return widget.minimumSizeHint().width()        # a header: its longest word, the rest wraps
+            # a time cell is wider than its hint (room for "0:00:00"): the largest of hint and minimum
+            return max(widget.sizeHint().width(), widget.minimumSizeHint().width(), widget.minimumWidth(), 0)
         for col in range(8):
-            width = 0
+            needed = 0
             for grid in (self.grid, self.head_grid):
                 for r in range(grid.rowCount()):
                     item = grid.itemAtPosition(r, col)
-                    if item is not None and item.widget() is not None and grid.getItemPosition(
-                            grid.indexOf(item.widget()))[3] == 1:
-                        width = max(width, item.widget().sizeHint().width())
+                    if item is None or item.widget() is None:
+                        continue
+                    if grid.getItemPosition(grid.indexOf(item.widget()))[3] == 1:      # (not the hint row)
+                        needed = max(needed, width(item.widget()))
             for grid in (self.grid, self.head_grid):
-                grid.setColumnMinimumWidth(col, width)
+                grid.setColumnMinimumWidth(col, needed)
         n = self.row_count
         self.rows_area.hint_height = self._rows_height(min(n, theme.PANEL_LAYER_ROWS_MAX))
         self.rows_area.setMaximumHeight(self.rows_area.hint_height)

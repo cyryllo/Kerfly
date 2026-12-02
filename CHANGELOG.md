@@ -26,7 +26,8 @@ Version numbers:
   under it as before. Each section folds to its header with the arrow in
   front of its title, remembered between sessions. On a short window the
   element list gives way first, then the layers' rows; the Laser section and
-  the job's buttons always stay whole.
+  the job's buttons always stay whole, and the window cannot be made smaller
+  than that. The test fire (M3 boards) sits small at the left of Go to.
 
 ## 2.0.0 (2026-11-30)
 

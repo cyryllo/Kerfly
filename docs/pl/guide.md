@@ -597,7 +597,7 @@ sprawdza, czy głowica przez całe zadanie i objazd zostaje na stole. Jeśli
 wyjechałaby poza stół o więcej niż 1 mm, nic nie zostanie wysłane, a pasek
 stanu poda krawędź i odległość.
 
-**Strzał testowy** (płyty M3, pod sekcją Laser): krótko odpala laser z mocą i
+**Strzał testowy** (płyty M3; przycisk z płomieniem po lewej od Idź do w sekcji Laser): krótko odpala laser z mocą i
 czasem ustawionymi obok przycisku.
 
 **Pliki EGV.** **Plik → Zapisz plik EGV…** zapisuje zadanie do pliku (nie

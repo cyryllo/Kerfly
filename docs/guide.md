@@ -578,7 +578,7 @@ on the bed during the whole job and the trace. If it would leave the bed by
 more than 1 mm, nothing is sent and the status bar says which edge and by how
 much.
 
-**Test fire** (M3 boards, under the Laser section): fires the laser briefly with the power
+**Test fire** (M3 boards; the flame button at the left of Go to in the Laser section): fires the laser briefly with the power
 and time set next to the button.
 
 **EGV files.** **File → Save EGV file…** writes the job to a file (not with

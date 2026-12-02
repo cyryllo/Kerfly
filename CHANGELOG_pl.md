@@ -22,7 +22,8 @@ Polska wersja opisów wydań, od 1.4.0. Pełna historia jest w
   się do nagłówka strzałką przed jej nazwą, a stan jest pamiętany między
   uruchomieniami. W niskim oknie najpierw kurczy się lista elementów, potem
   wiersze warstw; sekcja Laser i przyciski zadania zawsze są widoczne w
-  całości.
+  całości, a okna nie da się zmniejszyć bardziej. Strzał testowy (płyty M3)
+  jest mały, po lewej od Idź do.
 
 ## 2.0.0 (2026-11-30)
 
