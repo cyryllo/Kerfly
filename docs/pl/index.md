@@ -35,6 +35,17 @@ description: Kerfly to darmowy program do sterowania laserami CO2 K40 z płytami
   <div><strong>1:1</strong><span>dane dla lasera sprawdzane bajt po bajcie</span></div>
 </div>
 
+## Kerfly w akcji
+
+<p>Krótki film o tym, jak działa Kerfly: od rysowania i układania projektów na stole po wysłanie zadania do lasera.</p>
+
+<div class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/r8sJZIUVRDY" title="Kerfly: film o programie" loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-link"><a href="https://www.youtube.com/watch?v=r8sJZIUVRDY">Obejrzyj na YouTube</a></p>
+
 ## Nowości w Kerfly 2.0
 
 <div class="features">

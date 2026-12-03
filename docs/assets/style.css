@@ -154,3 +154,9 @@ main.wrap.wide { max-width: 1180px; }
 }
 .kawa-box .kawa-przycisk:hover,
 .kawa-box .kawa-przycisk:focus { background: #FFB84F; }
+
+/* a film embedded in a page (YouTube, privacy-enhanced): 16 : 9, as wide as the text column */
+.video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 16px 0 8px; border: 1px solid var(--line);
+         box-shadow: 0 6px 24px rgba(20, 30, 45, 0.12); background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-link { margin-top: 0; font-size: 0.95em; }
